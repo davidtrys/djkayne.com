@@ -1,8 +1,9 @@
-# Lets GitHub Actions deploy without stored AWS keys. Only jobs running in the
-# var.deploy_environment environment of var.github_repo can assume the role
-# (GitHub sets the token subject to repo:<owner>@<id>/<name>@<id>:environment:<env>), and
-# that environment only accepts the main branch. The role can only write this
-# one bucket and clear this one distribution's cache.
+# Lets GitHub Actions deploy without stored AWS keys. The repo's OIDC subject
+# template includes repo, context and ref (see infra/README.md), so the token
+# subject reads repo:<owner>@<id>/<name>@<id>:environment:<env>:ref:refs/heads/<branch>.
+# IAM requires that exact subject: only the production environment on main can
+# deploy, even if the GitHub environment settings were loosened. The role can
+# only write this one bucket and clear this one distribution's cache.
 
 resource "aws_iam_openid_connect_provider" "github" {
   count          = var.create_github_oidc_provider ? 1 : 0
@@ -18,7 +19,7 @@ data "aws_iam_openid_connect_provider" "github" {
 locals {
   github_owner     = split("/", var.github_repo)[0]
   github_repo_name = split("/", var.github_repo)[1]
-  github_subject   = "repo:${local.github_owner}@${var.github_owner_id}/${local.github_repo_name}@${var.github_repo_id}:environment:${var.deploy_environment}"
+  github_subject   = "repo:${local.github_owner}@${var.github_owner_id}/${local.github_repo_name}@${var.github_repo_id}:environment:${var.deploy_environment}:ref:refs/heads/${var.deploy_branch}"
 
   github_oidc_arn = (var.create_github_oidc_provider
     ? aws_iam_openid_connect_provider.github[0].arn

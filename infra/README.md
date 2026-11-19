@@ -38,9 +38,17 @@ gh variable set S3_BUCKET                  --repo davidtrys/djkayne.com --body "
 gh variable set CLOUDFRONT_DISTRIBUTION_ID --repo davidtrys/djkayne.com --body "$(terraform output -raw cloudfront_distribution_id)"
 ```
 
-### Lock the environment to main
+### Lock deploys to main (two layers)
 
-The deploy job runs in the GitHub environment `production`, and the AWS role trusts that environment. Restrict it to `main` so no other branch can deploy:
+The AWS role only trusts tokens whose subject is exactly `…:environment:production:ref:refs/heads/main`. GitHub only puts the branch in the subject if the repo's OIDC subject template includes it:
+
+```sh
+gh api -X PUT repos/davidtrys/djkayne.com/actions/oidc/customization/sub --input - <<'JSON'
+{"use_default": false, "include_claim_keys": ["repo", "context", "ref"]}
+JSON
+```
+
+As a second layer, the `production` environment itself only accepts `main`:
 
 ```sh
 gh api -X PUT repos/davidtrys/djkayne.com/environments/production -F "deployment_branch_policy[protected_branches]=false" -F "deployment_branch_policy[custom_branch_policies]=true"

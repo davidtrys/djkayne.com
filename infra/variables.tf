@@ -25,6 +25,12 @@ variable "github_repo_id" {
   default     = 1463633360
 }
 
+variable "deploy_branch" {
+  description = "Only this branch can deploy. Enforced in IAM through the ref in the OIDC subject."
+  type        = string
+  default     = "main"
+}
+
 variable "deploy_environment" {
   description = "GitHub environment the deploy job runs in. Its deployment branch policy limits it to main."
   type        = string
