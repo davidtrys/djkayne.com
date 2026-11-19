@@ -21,7 +21,8 @@ const projects = defineCollection({
     built: z.array(z.string()),
     stack: z.array(z.string()),
     scale: z.string(),
-    learned: z.string(),
+    /** Only David's own words. Leave it out rather than guess; the row is then hidden. */
+    learned: z.string().optional(),
     featured: z.boolean().default(false),
     /** Drafts render in dev only (the deployment sheet waits for launch). */
     draft: z.boolean().default(false),

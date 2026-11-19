@@ -24,7 +24,7 @@ npm run preview  # serve the production build
 
 - `src/components/ScriptedChat.astro`: the ATLAS chat is placeholder dialogue. Replace it with an exchange you're happy to show.
 - `src/config/site.ts` → `showConsultingNote`: set it to `true` to show the Pittsburgh consulting line.
-- `src/content/projects/site-deploy.md` is `draft: true`. Publish it once the site is live and the sheet matches what was built.
+- `src/content/projects/site-deploy.md` has no "What I learned" yet. Add it in your own words and the row appears.
 
 ## Infrastructure
 

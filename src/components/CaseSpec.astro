@@ -26,10 +26,12 @@ const { data } = Astro.props.entry;
     <dt class="label">Status</dt>
     <dd><Status status={data.status} label={data.statusLabel} /></dd>
   </div>
-  <div class="spec__row">
-    <dt class="label">What I learned</dt>
-    <dd>{data.learned}</dd>
-  </div>
+  {data.learned && (
+    <div class="spec__row">
+      <dt class="label">What I learned</dt>
+      <dd>{data.learned}</dd>
+    </div>
+  )}
 </dl>
 
 <style>

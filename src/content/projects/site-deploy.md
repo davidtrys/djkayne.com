@@ -2,22 +2,26 @@
 title: How this site is deployed
 short: This site's deployment
 order: 5
-draft: true
-pitch: djkayne.com is itself a small cloud project, hosted on AWS and deployed automatically.
-status: planned
-statusLabel: Planned
+pitch: djkayne.com is itself a small cloud project, defined in Terraform and deployed by GitHub Actions without a single stored AWS key.
+status: running
+statusLabel: Live since November 2026
 problem: I wanted a portfolio that also shows the cloud and infrastructure skills I'm applying for.
 built:
-  - A static site served from Amazon S3 behind CloudFront, with a free TLS certificate from AWS Certificate Manager and DNS for djkayne.com, deployed by a GitHub Actions workflow on every change.
+  - The static Astro site lives in a private S3 bucket. Only CloudFront can read it, through origin access control. CloudFront serves it over HTTPS and HTTP/3 with AWS-managed security headers.
+  - A CloudFront Function redirects www to the bare domain and maps clean URLs such as /projects/ to their index pages. The site's own 404 page handles anything missing.
+  - A free ACM certificate is validated through Route 53, which also holds the A and AAAA alias records for both names.
+  - All 19 AWS resources are defined in Terraform.
+  - GitHub Actions type-checks and builds every pull request. Every push to main uploads the build to S3 and clears the CloudFront cache.
+  - No AWS keys are stored anywhere. The workflow signs in with GitHub's short-lived OIDC token. The IAM role trusts only the production environment on main, matched on GitHub's immutable repository and owner IDs, and can only write one bucket and clear one distribution's cache.
 stack:
   - Astro
   - TypeScript
   - Amazon S3
-  - CloudFront
+  - CloudFront and CloudFront Functions
   - AWS Certificate Manager
+  - Route 53
+  - IAM with GitHub OIDC
   - GitHub Actions
-  - Route 53 if DNS moves there
-  - Possibly Terraform or AWS CDK
-scale: A $0 a month hosting plan, using a domain I already own.
-learned: To fill in after launch.
+  - Terraform
+scale: Built for CloudFront's $0 flat-rate plan, on a domain I already own. A deploy takes about 40 seconds from push to live.
 ---
