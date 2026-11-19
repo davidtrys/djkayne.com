@@ -10,6 +10,21 @@ variable "github_repo" {
   default     = "davidtrys/djkayne.com"
 }
 
+# GitHub's OIDC subject carries immutable IDs (repo:owner@ownerId/name@repoId:...),
+# so a renamed or re-created repo with the same name can't deploy.
+# Look them up with: gh api repos/<owner>/<name> --jq '{owner_id: .owner.id, repo_id: .id}'
+variable "github_owner_id" {
+  description = "Numeric GitHub ID of the repo owner."
+  type        = number
+  default     = 124215989
+}
+
+variable "github_repo_id" {
+  description = "Numeric GitHub ID of the repository."
+  type        = number
+  default     = 1463633360
+}
+
 variable "deploy_environment" {
   description = "GitHub environment the deploy job runs in. Its deployment branch policy limits it to main."
   type        = string
