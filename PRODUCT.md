@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Astro and TypeScript, as a static site. Case studies live in plain Markdown files. There's no CMS and no database. It's hosted on Amazon S3 behind CloudFront on the free flat-rate plan, with a TLS certificate from AWS Certificate Manager (us-east-1), and a GitHub Actions workflow deploys every change. Route 53 is used only if djkayne.com's DNS moves there. Terraform or AWS CDK is wanted but not decided. Contact starts as a mailto link; a form (a small Lambda or a free form service) may come later. Source: `Portfolio Website Plan.md`.
+Astro and TypeScript, as a static site. Case studies live in plain Markdown files. There's no CMS and no database. It's hosted on Amazon S3 behind CloudFront on the free flat-rate plan, with a TLS certificate from AWS Certificate Manager (us-east-1), and a GitHub Actions workflow deploys every change. DNS is on Route 53, and the AWS resources are defined in Terraform. Contact starts as a mailto link; a form (a small Lambda or a free form service) may come later. Source: `Portfolio Website Plan.md`.
 
 ## Users
 
@@ -46,7 +46,7 @@ What makes it his: automation used in paid production work (calibration at Meta 
 2. Multi-agent orchestration layer (in progress).
 3. Hermes agents and the AI Dojo workspace.
 4. ATLAS, conversational agent.
-5. How this site is deployed (planned; publish only once the site is live, updated to match what was built).
+5. How this site is deployed (live since November 2026; keep it matched to `infra/` and `.github/workflows/`).
 
 **Showcase panels:** each project opens as a panel in place. Planned panels:
 
@@ -58,11 +58,11 @@ What makes it his: automation used in paid production work (calibration at Meta 
 
 **Hard constraints:**
 
-- No links out to repos, live services, server names, IPs or invite links.
+- No links out to project repos, live services, server names, IPs or invite links. The only outside links are David's LinkedIn and GitHub profiles, for contact.
 - Nothing on the site calls David's agents or servers.
 - Meta work: no screenshots, internal names, tools, data or process details.
 - Scale figures must keep their wording. For example, "~200 calibrations daily" is a capacity, not a total.
-- In-progress and planned work stays labeled that way. The orchestration layer is "designed to", and the site deployment is "planned".
+- In-progress and planned work stays labeled that way. The orchestration layer is "designed to". The site deployment is live, so it isn't labeled "planned".
 
 **Hermes agents (confirmed 2026-11-18, supersedes the case-studies file):** the AWS Lightsail agent works in AI Dojo and uses Honcho for memory (migrated from Hindsight). The Nous Cloud agent uses Hermes' standard memory and skill management system and works on ATLAS.
 

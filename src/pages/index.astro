@@ -69,7 +69,7 @@ const cal = diagrams.calibration;
     <section class="sheet register" aria-labelledby="register-h">
       <div class="register__head">
         <h2 id="register-h">Projects</h2>
-        <p>Each project opens as an interactive drawing that shows how it works, with no links out to repos or live services.</p>
+        <p>Each project opens as an interactive drawing that shows how it works. The drawings don’t link to project repos or live services.</p>
       </div>
       <table class="register__table">
         <caption class="visually-hidden">Projects, with what each one is, its status and its stated scale</caption>
@@ -95,7 +95,7 @@ const cal = diagrams.calibration;
           ))}
         </tbody>
       </table>
-      <TitleBlock sheet="2 of 4" drawing="Projects register" cells={[{ k: 'Drawings', v: `${projects.length} in the set`, href: '/projects/' }]} />
+      <TitleBlock sheet="2 of 4" drawing="Projects register" cells={[{ k: 'Project drawings', v: `${projects.length} on the Projects page`, href: '/projects/' }]} />
     </section>
 
     <section class="sheet bg" aria-labelledby="bg-h">
