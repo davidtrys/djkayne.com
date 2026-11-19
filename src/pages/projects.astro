@@ -1,0 +1,230 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Diagram from '../components/Diagram.astro';
+import DiagramNotes from '../components/DiagramNotes.astro';
+import CaseSpec from '../components/CaseSpec.astro';
+import MockDashboard from '../components/MockDashboard.astro';
+import ScriptedChat from '../components/ScriptedChat.astro';
+import Status from '../components/Status.astro';
+import Legend from '../components/Legend.astro';
+import { diagrams } from '../data/diagrams';
+
+const projects = (await getCollection('projects', ({ data }) => import.meta.env.DEV || !data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+const total = projects.length;
+---
+<Base
+  title="Projects"
+  current="projects"
+  description="Interactive architecture drawings of David Kayne's projects: calibration automation, a multi-agent orchestration layer, Hermes agents on AWS Lightsail, and the ATLAS conversational agent."
+>
+  <div class="wrap">
+    <header class="pj-intro">
+      <h1>Projects</h1>
+      <p>
+        Each project is drawn as an architecture sheet. Select a component to read its note, or play the numbered
+        flow. Nothing here connects to my live agents or servers.
+      </p>
+    </header>
+
+    <div class="pj">
+      <nav class="pj__index" aria-label="Project drawings">
+        <p class="label">Drawing set</p>
+        <ol>
+          {projects.map((p) => (
+            <li>
+              <a href={`#${p.id}`} data-index-link={p.id}>
+                <span class="pj__title">{p.data.short}</span>
+                <Status status={p.data.status} label={p.data.statusLabel} />
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <div class="pj__sheets" data-sheets>
+        {projects.map((p, i) => {
+          const d = diagrams[p.id];
+          return (
+            <article class="sheet psheet" id={p.id} data-sheet aria-labelledby={`${p.id}-h`}>
+              {p.data.draft && (
+                <p class="psheet__draft" role="note">Draft. This sheet is hidden in production until the site is live.</p>
+              )}
+              <header class="psheet__head">
+                <div>
+                  <h2 id={`${p.id}-h`} tabindex="-1">{p.data.title}</h2>
+                  <p class="psheet__pitch">{p.data.pitch}</p>
+                  {p.data.context && <p class="psheet__context">{p.data.context}</p>}
+                </div>
+                <Status status={p.data.status} label={p.data.statusLabel} />
+              </header>
+
+              {d && (
+                <div class={`psheet__draw ${p.id === 'atlas' ? 'psheet__draw--chat' : ''}`}>
+                  <div class="psheet__drawing">
+                    <Diagram diagram={d} />
+                    <Legend flow={!!d.steps?.length} />
+                  </div>
+                  <div class="psheet__side">
+                    <DiagramNotes diagram={d} />
+                  </div>
+                  {p.id === 'atlas' && <ScriptedChat diagramId={d.id} />}
+                </div>
+              )}
+
+              {p.id === 'calibration' && <div class="psheet__extra"><MockDashboard /></div>}
+
+              <div class="psheet__spec"><CaseSpec entry={p} /></div>
+
+              <dl class="titleblock">
+                <div><dt class="label">Sheet</dt><dd>{i + 1} of {total}</dd></div>
+                <div><dt class="label">Drawing</dt><dd>{p.data.short}</dd></div>
+                <div><dt class="label">Status</dt><dd>{p.data.statusLabel}</dd></div>
+                <div><dt class="label">Drawn by</dt><dd>David Kayne</dd></div>
+              </dl>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Progressive enhancement: without JS every sheet is stacked; with JS the
+  // index flips between sheets like a drawing set, and the URL hash deep-links.
+  const wrap = document.querySelector<HTMLElement>('[data-sheets]');
+  if (wrap) {
+    const sheets = [...wrap.querySelectorAll<HTMLElement>('[data-sheet]')];
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-index-link]')];
+    wrap.classList.add('is-set');
+
+    const open = (id: string, focus: boolean) => {
+      const target = sheets.find((s) => s.id === id) ?? sheets[0];
+      sheets.forEach((s) => (s.hidden = s !== target));
+      links.forEach((l) => {
+        if (l.dataset.indexLink === target.id) l.setAttribute('aria-current', 'true');
+        else l.removeAttribute('aria-current');
+      });
+      if (focus) {
+        target.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
+        const top = wrap.getBoundingClientRect().top + window.scrollY - 16;
+        if (window.scrollY > top) window.scrollTo({ top });
+      }
+    };
+
+    open(location.hash.slice(1), false);
+    if (location.hash) {
+      requestAnimationFrame(() => {
+        const top = wrap.getBoundingClientRect().top + window.scrollY - 16;
+        window.scrollTo({ top });
+      });
+    }
+    window.addEventListener('hashchange', () => open(location.hash.slice(1), true));
+  }
+</script>
+
+<style>
+  .pj-intro {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-3) var(--space-7);
+    align-items: end;
+    margin-bottom: var(--space-6);
+  }
+  .pj-intro h1 { font-size: var(--step-4); font-stretch: 118%; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .pj-intro p { max-width: 62ch; color: var(--ink-2); }
+
+  .pj { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+
+  .pj__index {
+    position: sticky;
+    top: var(--space-5);
+    background: var(--sheet);
+    border: 1px solid var(--frame);
+    padding: var(--space-4) 0 var(--space-2);
+  }
+  .pj__index > .label { padding: 0 var(--space-4) var(--space-3); }
+  .pj__index ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+  .pj__index li { border-bottom: 1px solid var(--rule-soft); }
+  .pj__index li:last-child { border-bottom: 0; }
+  .pj__index a {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color 160ms var(--ease-out);
+  }
+  .pj__index a:hover { background: var(--group); }
+  .pj__index a[aria-current='true'] { background: var(--ink); color: var(--sheet); }
+  .pj__index a[aria-current='true'] :global(.status) { color: #d4d9e1; }
+  .pj__index a[aria-current='true'] :global(.status__line) { border-top-color: var(--sheet); }
+  .pj__title { font-weight: 700; font-stretch: 104%; line-height: 1.25; }
+  .pj__index :global(.status) { font-size: 0.8125rem; font-weight: 520; white-space: normal; }
+
+  .pj__sheets { display: grid; gap: var(--space-7); min-width: 0; }
+  .pj__sheets.is-set { gap: 0; }
+
+  .psheet { min-width: 0; }
+  .psheet__draft {
+    padding: var(--space-2) var(--space-5);
+    background: var(--mark-wash);
+    border-bottom: 1px solid var(--mark-rule);
+    font-size: var(--step--1);
+    font-weight: 620;
+    position: relative;
+  }
+  .psheet__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-3) var(--space-6);
+    padding: var(--space-6) var(--space-6) var(--space-5);
+  }
+  .psheet__head h2 { font-size: var(--step-3); }
+  .psheet__head h2:focus { outline: none; }
+  .psheet__pitch { margin-top: var(--space-3); font-size: var(--step-1); line-height: 1.4; max-width: 56ch; }
+  .psheet__context { margin-top: var(--space-3); font-size: var(--step--1); color: var(--ink-2); max-width: 70ch; }
+  .psheet__head > :global(.status) { margin-top: 0.6rem; }
+
+  .psheet__draw {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-6);
+    border-top: 1px solid var(--rule-soft);
+  }
+  .psheet__drawing { display: grid; gap: var(--space-5); align-content: start; min-width: 0; }
+  .psheet__side { min-width: 0; }
+  .psheet__side :global(.dn) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--space-6); align-items: start; }
+  @media (max-width: 52rem) { .psheet__side :global(.dn) { grid-template-columns: 1fr; } }
+  /* ATLAS: the scripted chat plays beside the drawing so both stay in view */
+  .psheet__draw--chat { grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 1fr); align-items: center; }
+  .psheet__draw--chat .psheet__side { grid-column: 1 / -1; grid-row: 2; }
+  @media (max-width: 64rem) {
+    .psheet__draw--chat { grid-template-columns: minmax(0, 1fr); }
+    .psheet__draw--chat .psheet__side { grid-row: auto; }
+  }
+
+  .psheet__extra { padding: 0 var(--space-6) var(--space-5); }
+  .psheet__spec { padding: var(--space-5) var(--space-6) var(--space-6); }
+
+  @media (max-width: 72rem) {
+    .psheet__draw { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 60rem) {
+    .pj { grid-template-columns: 1fr; }
+    .pj__index { position: static; }
+    .pj__index ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
+    .pj__index li { border-right: 1px solid var(--rule-soft); }
+  }
+  @media (max-width: 48rem) {
+    .pj-intro { grid-template-columns: 1fr; }
+    .psheet__head { flex-direction: column; padding: var(--space-5) var(--space-4) var(--space-4); }
+    .psheet__draw { padding: var(--space-4); }
+    .psheet__extra { padding: 0 var(--space-4) var(--space-4); }
+    .psheet__spec { padding: var(--space-4); }
+  }
+</style>

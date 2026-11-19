@@ -1,0 +1,196 @@
+import type { Diagram } from '../lib/diagram';
+
+/**
+ * One architecture sheet per project. Every label and note uses David's own
+ * wording from the case studies; nothing here names internal systems.
+ */
+export const diagrams: Record<string, Diagram> = {
+  calibration: {
+    id: 'calibration',
+    title: 'Calibration automation and live dashboard',
+    summary:
+      'Calibration runs offline. AI automation collects and processes the results and uploads them to a SQL database that preserves the original data. An import job runs drift tracking, and the customer view combines the drift results with the database, using the charts and graphs most useful to the customer.',
+    width: 960,
+    height: 470,
+    flowTitle: 'Flow',
+    groups: [
+      { label: 'Automated pipeline', x: 236, y: 46, w: 486, h: 168 },
+      { label: 'Drift analysis', x: 376, y: 286, w: 580, h: 168 },
+    ],
+    nodes: [
+      { id: 'runs', label: 'Calibration runs', sub: 'Offline, off the station', icon: 'cpu', x: 20, y: 86, w: 192, h: 96, status: 'running',
+        note: 'Calibration used to run on station, blocking research studies in flight. Now it runs offline.' },
+      { id: 'auto', label: 'AI automation', sub: 'Collects and processes', icon: 'workflow', x: 256, y: 86, w: 196, h: 96, status: 'running',
+        note: 'AI automation collects and processes every result, with automation built into each step so processing runs continuously.' },
+      { id: 'db', label: 'SQL database', sub: 'Original data preserved', icon: 'database', x: 506, y: 86, w: 196, h: 96, status: 'running',
+        note: 'Processed results upload to a SQL database, and the original data is preserved alongside them.' },
+      { id: 'customer', label: 'Customer view', sub: 'Live TypeScript dashboard', icon: 'layout-dashboard', x: 752, y: 86, w: 196, h: 96, status: 'running',
+        note: 'The live dashboard customers see, built from the drift tracking and the database. Its charts and graphs are chosen for what’s useful to the customer. Built to handle up to ~200 calibrations a day (capacity, not a daily total).' },
+      { id: 'import', label: 'Import job', sub: 'Runs drift tracking', icon: 'clipboard-list', x: 506, y: 326, w: 196, h: 96, status: 'running',
+        note: 'An import job picks up the new data and runs the drift tracking.' },
+      { id: 'drift', label: 'Drift tracking', sub: 'Agentic analysis', icon: 'activity', x: 752, y: 326, w: 196, h: 96, status: 'running',
+        note: 'Agentic systems isolate the changes that caused drift over time and judge whether each change helped or should pause a new deployment.' },
+    ],
+    edges: [
+      { from: 'runs', to: 'auto', step: 1 },
+      { from: 'auto', to: 'db', step: 2 },
+      { from: 'db', to: 'import', step: 3 },
+      { from: 'import', to: 'drift' },
+      { from: 'drift', to: 'customer', step: 4, verb: 'Feeds' },
+      { from: 'db', to: 'customer' },
+    ],
+    steps: [
+      { caption: 'Calibration runs offline, and AI automation collects and processes the results.', nodes: ['runs', 'auto'], edges: [0] },
+      { caption: 'Results upload to the SQL database, with the original data preserved.', nodes: ['db'], edges: [1] },
+      { caption: 'An import job runs the drift tracking on the new data.', nodes: ['import', 'drift'], edges: [2, 3] },
+      { caption: 'Drift results and database data feed the customer view.', nodes: ['customer'], edges: [4, 5] },
+      { caption: 'Its charts and graphs are chosen for what’s useful to the customer.', nodes: ['customer'], edges: [] },
+    ],
+  },
+
+  orchestration: {
+    id: 'orchestration',
+    title: 'Multi-agent orchestration layer',
+    summary:
+      'A private GitHub repository serves as a shared task board. Hermes is designed to read each task and delegate it to the most capable agent, who posts the result back. Automated pickup is not built yet.',
+    width: 960,
+    height: 540,
+    flowTitle: 'How it’s designed to work, one sample task',
+    groups: [{ label: 'Agents', x: 40, y: 372, w: 880, h: 148 }],
+    nodes: [
+      { id: 'board', label: 'Task board', sub: 'Private GitHub repo', icon: 'kanban', x: 370, y: 36, w: 220, h: 100, status: 'running',
+        note: 'A private GitHub repository acting as a shared task board the agents read and post to. Today it can create and receive readable requests from multiple agents.' },
+      { id: 'hermes', label: 'Hermes', sub: 'Orchestrator', icon: 'network', x: 370, y: 212, w: 220, h: 100, status: 'progress',
+        note: 'Hermes is the orchestrator, designed to delegate “to the most capable agent”. There is no automated process yet for agents to pick up or respond to requests.' },
+      { id: 'claude', label: 'Claude Duet', sub: 'Agent', icon: 'bot', x: 90, y: 404, w: 200, h: 96, status: 'running',
+        note: 'One of the agents Hermes is designed to delegate to.' },
+      { id: 'dots', label: 'OpenAI Dots', sub: 'Agent', icon: 'bot', x: 380, y: 404, w: 200, h: 96, status: 'running',
+        note: 'One of the agents Hermes is designed to delegate to.' },
+      { id: 'muse', label: 'Muse AI', sub: 'Agent', icon: 'bot', x: 670, y: 404, w: 200, h: 96, status: 'running',
+        note: 'One of the agents Hermes is designed to delegate to.' },
+    ],
+    edges: [
+      { from: 'board', to: 'hermes', status: 'progress', step: 1 },
+      { from: 'hermes', to: 'claude', status: 'progress', mode: 'vhv', via: 352, step: 2 },
+      { from: 'hermes', to: 'dots', status: 'progress' },
+      { from: 'hermes', to: 'muse', status: 'progress', mode: 'vhv', via: 352 },
+      { from: 'claude', to: 'board', mode: 'vh', step: 3, verb: 'Posts back to' },
+      { from: 'muse', to: 'board', mode: 'vh' },
+    ],
+    steps: [
+      { caption: 'A sample task lands on the board, and Hermes reads it.', nodes: ['board', 'hermes'], edges: [0] },
+      { caption: 'Hermes hands it to the best-suited agent. This pickup isn’t automated yet.', nodes: ['hermes', 'claude'], edges: [1] },
+      { caption: 'The agent posts its result back to the board.', nodes: ['claude', 'board'], edges: [4] },
+      { caption: 'The task closes.', nodes: ['board'], edges: [] },
+    ],
+  },
+
+  'ai-dojo': {
+    id: 'ai-dojo',
+    title: 'Hermes agents and the AI Dojo workspace',
+    summary:
+      'Two Hermes agents. The one on AWS Lightsail works in AI Dojo, a Discord server, and uses Honcho as its memory provider (migrated from Hindsight). The one on Nous Cloud uses Hermes’ standard memory and skill management system and works on the ATLAS project.',
+    width: 960,
+    height: 520,
+    groups: [
+      { label: 'AWS Lightsail', x: 290, y: 36, w: 646, h: 180 },
+      { label: 'Nous Cloud', x: 290, y: 300, w: 646, h: 180 },
+    ],
+    nodes: [
+      { id: 'discord', label: 'AI Dojo', sub: 'Discord server · 6 people', icon: 'message-square', x: 24, y: 76, w: 210, h: 100, status: 'running',
+        note: 'A Discord server for “6 people including myself”, where the shared AI workspace lives.' },
+      { id: 'hermesL', label: 'Hermes on Lightsail', sub: 'Mainly Sol 6.2', icon: 'server', x: 320, y: 76, w: 260, h: 100, status: 'running',
+        note: 'Nous Research’s Hermes Agent “On AWS Lightsail”. It works in AI Dojo, running “an AI workspace for me and my friends” since September 2026.' },
+      { id: 'honcho', label: 'Honcho', sub: 'Memory, migrated from Hindsight', icon: 'brain', x: 646, y: 76, w: 260, h: 100, status: 'running',
+        note: 'The Lightsail agent uses Honcho as its memory provider. It was migrated from Hindsight.' },
+      { id: 'hermesN', label: 'Hermes on Nous Cloud', sub: 'Mainly Sol 6.2', icon: 'cloud', x: 320, y: 340, w: 260, h: 100, status: 'running',
+        note: 'The second Hermes agent, running “Through Nous Cloud”. It works on the ATLAS project with me.' },
+      { id: 'mem', label: 'Hermes memory', sub: 'Standard memory and skills', icon: 'brain', x: 646, y: 340, w: 260, h: 100, status: 'running',
+        note: 'The Nous Cloud agent uses Hermes’ standard memory and skill management system.' },
+      { id: 'atlas', label: 'ATLAS project', sub: 'Built together', icon: 'bot', x: 24, y: 340, w: 210, h: 100, status: 'running',
+        note: 'The Nous Cloud agent works on the ATLAS project with me.' },
+    ],
+    edges: [
+      { from: 'discord', to: 'hermesL', both: true },
+      { from: 'hermesL', to: 'honcho', both: true },
+      { from: 'hermesN', to: 'mem', both: true },
+      { from: 'hermesN', to: 'atlas' },
+    ],
+  },
+
+  atlas: {
+    id: 'atlas',
+    title: 'ATLAS, conversational agent',
+    summary:
+      'Each Discord message goes to a classifier, which sends it either to an ATLAS LLM call on Luna 6 or to a Python script. Both paths pull from the SQLite database, and ATLAS replies in the Discord chat.',
+    width: 940,
+    height: 430,
+    flowTitle: 'Behind each message',
+    nodes: [
+      { id: 'discord', label: 'Discord chat', sub: '12 people role-play', icon: 'message-square', x: 10, y: 165, w: 190, h: 100, status: 'running',
+        note: '“Atlas has 12 people who role play with him in that server”.' },
+      { id: 'classifier', label: 'Classifier', sub: 'Routes messages', icon: 'git-branch', x: 250, y: 165, w: 190, h: 100, status: 'running',
+        note: 'Every message goes to a classifier first. It decides whether the message needs an ATLAS LLM call or a Python script.' },
+      { id: 'llm', label: 'ATLAS LLM call', sub: 'Luna 6', icon: 'bot', x: 496, y: 40, w: 200, h: 100, status: 'running',
+        note: 'The “AI configured role play bot”, called on Luna 6 when the classifier sends a message its way.' },
+      { id: 'script', label: 'Python script', sub: 'Handles the rest', icon: 'square-terminal', x: 496, y: 290, w: 200, h: 100, status: 'running',
+        note: '“Lots of supporting python scripts” handle messages without an LLM call, for cost savings and always-on architecture.' },
+      { id: 'sqlite', label: 'SQLite', sub: 'Memory and context', icon: 'database', x: 746, y: 165, w: 190, h: 100, status: 'running',
+        note: 'A SQLite database holds memory and conversation context. Both the LLM call and the scripts pull from it.' },
+    ],
+    edges: [
+      { from: 'discord', to: 'classifier', step: 1 },
+      { from: 'classifier', to: 'llm', mode: 'hvh', via: 468, step: 2 },
+      { from: 'classifier', to: 'script', mode: 'hvh', via: 468 },
+      { from: 'sqlite', to: 'llm', mode: 'hvh', via: 721, step: 3, verb: 'Read by' },
+      { from: 'sqlite', to: 'script', mode: 'hvh', via: 721 },
+    ],
+    steps: [
+      { caption: 'A message arrives from the Discord chat.', nodes: ['discord', 'classifier'], edges: [0] },
+      { caption: 'The classifier sends it to an ATLAS LLM call (Luna 6) or a Python script.', nodes: ['classifier', 'llm', 'script'], edges: [1, 2] },
+      { caption: 'Either path pulls what it needs from the SQLite database.', nodes: ['sqlite', 'llm', 'script'], edges: [3, 4] },
+      { caption: 'ATLAS replies in the Discord chat.', nodes: ['discord'], edges: [] },
+    ],
+  },
+
+  'site-deploy': {
+    id: 'site-deploy',
+    title: 'How this site is deployed',
+    summary:
+      'Planned: a git push triggers GitHub Actions, which builds the site, uploads it to S3 and clears the CloudFront cache, so the visitor gets the page over HTTPS.',
+    width: 960,
+    height: 420,
+    flowTitle: 'From git push to the live page (planned)',
+    groups: [{ label: 'AWS', x: 410, y: 122, w: 380, h: 284 }],
+    nodes: [
+      { id: 'push', label: 'git push', icon: 'git-commit-horizontal', x: 20, y: 150, w: 150, h: 90, status: 'planned',
+        note: 'Every change starts with a push to the repository.' },
+      { id: 'actions', label: 'GitHub Actions', sub: 'Builds the site', icon: 'workflow', x: 216, y: 150, w: 168, h: 90, status: 'planned',
+        note: 'A GitHub Actions workflow builds the Astro site on every change.' },
+      { id: 's3', label: 'Amazon S3', sub: 'Stores the files', icon: 'hard-drive', x: 434, y: 150, w: 150, h: 90, status: 'planned',
+        note: 'The built files are uploaded to an S3 bucket.' },
+      { id: 'cf', label: 'CloudFront', sub: 'Serves over HTTPS', icon: 'globe', x: 620, y: 150, w: 150, h: 90, status: 'planned',
+        note: 'CloudFront serves the site; each deploy clears its cache.' },
+      { id: 'visitor', label: 'Visitor', icon: 'monitor', x: 820, y: 150, w: 120, h: 90, status: 'planned',
+        note: 'The visitor gets the page over HTTPS.' },
+      { id: 'acm', label: 'Certificate Manager', sub: 'Free TLS certificate', icon: 'shield-check', x: 600, y: 298, w: 170, h: 90, status: 'planned',
+        note: 'A free TLS certificate from AWS Certificate Manager, issued in us-east-1 for CloudFront.' },
+      { id: 'dns', label: 'DNS', sub: 'Route 53 or registrar', icon: 'network', x: 620, y: 16, w: 150, h: 80, status: 'planned',
+        note: 'DNS for djkayne.com points at CloudFront, through Route 53 or the registrar.' },
+    ],
+    edges: [
+      { from: 'push', to: 'actions', status: 'planned', step: 1 },
+      { from: 'actions', to: 's3', status: 'planned', step: 2 },
+      { from: 's3', to: 'cf', status: 'planned', step: 3 },
+      { from: 'cf', to: 'visitor', status: 'planned', step: 4 },
+      { from: 'acm', to: 'cf', status: 'planned' },
+      { from: 'dns', to: 'cf', status: 'planned' },
+    ],
+    steps: [
+      { caption: 'A git push starts the GitHub Actions workflow.', nodes: ['push', 'actions'], edges: [0] },
+      { caption: 'The workflow builds the site and uploads it to S3.', nodes: ['s3'], edges: [1] },
+      { caption: 'The CloudFront cache is cleared.', nodes: ['cf'], edges: [2] },
+      { caption: 'The visitor gets the page over HTTPS.', nodes: ['visitor'], edges: [3] },
+    ],
+  },
+};

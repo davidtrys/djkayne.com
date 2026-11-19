@@ -1,0 +1,22 @@
+---
+/**
+ * Inlines a Lucide icon (ISC licence) at build time, so no icon font or
+ * runtime script ships. Stroke is set to the sheet's 1.75 weight.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props { name: string; class?: string; size?: number }
+const { name, class: cls = '', size = 20 } = Astro.props;
+
+const file = path.join(process.cwd(), 'node_modules', 'lucide-static', 'icons', `${name}.svg`);
+let svg = fs.readFileSync(file, 'utf8')
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/\sclass="[^"]*"/, '')
+  .replace(/width="24"/, `width="${size}"`)
+  .replace(/height="24"/, `height="${size}"`)
+  .replace(/stroke-width="2"/, 'stroke-width="1.75"')
+  .replace('<svg', `<svg aria-hidden="true" focusable="false" class="icon ${cls}"`)
+  .trim();
+---
+<Fragment set:html={svg} />

@@ -1,0 +1,124 @@
+---
+import Icon from './Icon.astro';
+import type { Diagram } from '../lib/diagram';
+
+interface Props {
+  diagram: Diagram;
+  /** Show the full numbered step list (Projects). Home shows steps in the note box. */
+  showSteps?: boolean;
+  hint?: string;
+}
+const {
+  diagram: d,
+  showSteps = true,
+  hint = 'Select any component in the drawing to read its note.',
+} = Astro.props;
+const uid = `dg-${d.id}`;
+const hasSteps = !!d.steps?.length;
+---
+<div class="dn" data-notes-for={d.id}>
+  <div class="dn__note">
+    {hasSteps && (
+    <div class="dn__head">
+        <button type="button" class="btn btn--line btn--small dn__play" data-play-for={d.id} aria-controls={uid} aria-pressed="false">
+          <Icon name="play" size={16} class="dn__play-i" />
+          <Icon name="rotate-ccw" size={16} class="dn__replay-i" />
+          <span data-play-label>Play the flow</span>
+        </button>
+    </div>
+    )}
+    <div aria-live="polite">
+      <p class="dn__title" data-note-title hidden></p>
+      <p class="dn__body" data-note-body data-hint={hint}>{hint}</p>
+    </div>
+  </div>
+
+  {hasSteps && showSteps && (
+    <div class="dn__flow">
+      <p class="label" id={`${uid}-flow`}>{d.flowTitle ?? 'Flow'}</p>
+      <ol class="dn__steps" aria-labelledby={`${uid}-flow`}>
+        {d.steps!.map((s, i) => (
+          <li>
+            <button type="button" class="dn__step" data-step-for={d.id} data-step={i}>
+              <span class="dn__n" aria-hidden="true">{i + 1}</span>
+              <span>{s.caption}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )}
+  {hasSteps && !showSteps && (
+    <ol class="visually-hidden" aria-label={d.flowTitle ?? 'Flow'}>
+      {d.steps!.map((s) => <li>{s.caption}</li>)}
+    </ol>
+  )}
+</div>
+
+<style>
+  .dn { display: grid; gap: var(--space-5); align-content: start; }
+
+  .dn__note {
+    min-height: 8.25rem;
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    background: var(--group);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+  }
+  .dn__head {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    min-height: 2.25rem;
+    margin-bottom: var(--space-1);
+  }
+  .dn__title {
+    margin-top: var(--space-2);
+    font-weight: 720;
+    font-stretch: 104%;
+    font-size: var(--step-1);
+    line-height: 1.2;
+  }
+  .dn__body { margin-top: var(--space-1); color: var(--ink-2); max-width: 60ch; }
+
+  :global(.dn__replay-i) { display: none; }
+  .dn__play[data-state='done'] :global(.dn__play-i) { display: none; }
+  .dn__play[data-state='done'] :global(.dn__replay-i) { display: block; }
+
+  .dn__flow .label { margin-bottom: var(--space-2); }
+  .dn__steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule-soft); }
+  .dn__steps li { border-bottom: 1px solid var(--rule-soft); }
+  .dn__step {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: var(--space-3);
+    align-items: start;
+    width: 100%;
+    padding: var(--space-2) var(--space-1);
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--step--1);
+    line-height: 1.45;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out);
+  }
+  .dn__step:hover { background: var(--group); }
+  .dn__n {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--flow);
+    color: var(--flow);
+    font-size: 0.75rem;
+    font-weight: 760;
+    transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+  }
+  .dn__step[aria-current='step'] { background: var(--flow-wash); }
+  .dn__step[aria-current='step'] .dn__n { background: var(--flow); color: #fff; }
+</style>

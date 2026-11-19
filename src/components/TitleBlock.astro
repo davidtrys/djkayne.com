@@ -1,0 +1,14 @@
+---
+/** Bottom title-block strip shared by every sheet in the set. */
+interface Cell { k: string; v: string; href?: string }
+interface Props { sheet: string; drawing: string; cells?: Cell[] }
+const { sheet, drawing, cells = [] } = Astro.props;
+const revised = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+---
+<dl class="titleblock">
+  <div><dt class="label">Sheet</dt><dd>{sheet}</dd></div>
+  <div><dt class="label">Drawing</dt><dd>{drawing}</dd></div>
+  {cells.map((c) => <div><dt class="label">{c.k}</dt><dd>{c.href ? <a href={c.href}>{c.v}</a> : c.v}</dd></div>)}
+  <div><dt class="label">Drawn by</dt><dd>David Kayne</dd></div>
+  <div><dt class="label">Revised</dt><dd>{revised}</dd></div>
+</dl>

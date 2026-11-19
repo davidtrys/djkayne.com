@@ -1,0 +1,21 @@
+# dependencies and build output
+node_modules/
+dist/
+.astro/
+
+# secrets and local env
+.env
+.env.*
+
+# terraform: state and plans can hold sensitive values
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/*.tfplan
+infra/crash.log
+
+# impeccable: local-only files (runtime folders ignore themselves)
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/tmp/
+.impeccable/sketches/

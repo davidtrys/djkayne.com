@@ -1,0 +1,239 @@
+---
+/**
+ * A mock of the calibration dashboard, drawn from made-up sample numbers.
+ * Nothing here is real employer data; every surface says so.
+ */
+import Icon from './Icon.astro';
+
+const W = 560, H = 230;
+const m = { l: 6, r: 6, t: 10, b: 6 };
+const plotW = W - m.l - m.r, plotH = H - m.t - m.b;
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
+
+// Sample: calibrations completed per day over two weeks (made up).
+const daily = [128, 142, 151, 137, 163, 171, 149, 158, 176, 165, 144, 181, 169, 174];
+const cap = 200;
+const band = plotW / daily.length;
+const barW = Math.min(22, band * 0.6);
+const yC = (v: number) => m.t + plotH - (v / cap) * plotH;
+const bars = daily.map((v, i) => {
+  const x = m.l + i * band + (band - barW) / 2;
+  const y = yC(v), base = m.t + plotH, r = 4;
+  return {
+    v, i, x, y,
+    d: `M${x} ${base} V${y + r} Q${x} ${y} ${x + r} ${y} H${x + barW - r} Q${x + barW} ${y} ${x + barW} ${y + r} V${base} Z`,
+    hit: { x: m.l + i * band, w: band },
+  };
+});
+
+// Sample: one metric's offset from target over 30 runs, with two changes (made up).
+const drift = [0.42, 0.44, 0.43, 0.47, 0.46, 0.49, 0.5, 0.52, 0.38, 0.3, 0.24, 0.2, 0.18, 0.17, 0.16, 0.15, 0.15, 0.14, 0.15, 0.14,
+  0.22, 0.29, 0.35, 0.41, 0.46, 0.5, 0.53, 0.55, 0.58, 0.6];
+const dMax = 0.7;
+const step = plotW / (drift.length - 1);
+const xD = (i: number) => m.l + i * step;
+const yD = (v: number) => m.t + plotH - (v / dMax) * plotH;
+const line = drift.map((v, i) => `${i ? 'L' : 'M'}${xD(i).toFixed(1)} ${yD(v).toFixed(1)}`).join(' ');
+const area = `${line} L${xD(drift.length - 1)} ${m.t + plotH} L${xD(0)} ${m.t + plotH} Z`;
+const changes = [
+  { at: 8, name: 'Change A', verdict: 'Helpful', kind: 'good', icon: 'check' },
+  { at: 20, name: 'Change B', verdict: 'Pause deployment', kind: 'warn', icon: 'triangle-alert' },
+];
+const yTicksC = [0, 50, 100, 150, 200];
+const yTicksD = [0, 0.2, 0.4, 0.6];
+---
+<section class="mock" aria-labelledby="mock-h" data-mock>
+  <header class="mock__head">
+    <h3 id="mock-h">Mock dashboard</h3>
+    <p class="mock__stamp"><Icon name="flask-conical" size={16} />Mock with made-up sample data. Not real results, and not the real dashboard.</p>
+  </header>
+
+  <div class="mock__grid">
+    <figure class="chart">
+      <figcaption>
+        <span class="chart__title">Calibrations per day</span>
+        <span class="chart__sub">Two sample weeks against the built capacity of up to ~200 a day</span>
+      </figcaption>
+      <div class="chart__plot" style={`aspect-ratio:${W}/${H}`}>
+        <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+          {yTicksC.map((t) => <line x1={m.l} x2={W - m.r} y1={yC(t)} y2={yC(t)} class={t === 0 ? 'axis' : 'grid'} />)}
+          <line x1={m.l} x2={W - m.r} y1={yC(cap)} y2={yC(cap)} class="cap" />
+          {bars.map((b) => <path d={b.d} class="bar" data-i={b.i} />)}
+          {bars.map((b) => (
+            <rect class="hit" x={b.hit.x} y={m.t} width={b.hit.w} height={plotH} data-i={b.i}
+              data-tip={`Sample day ${b.i + 1}: ${b.v} calibrations`} data-tx={pct(b.x + barW / 2, W)} data-ty={pct(m.t + plotH * 0.55, H)} data-below="true" />
+          ))}
+        </svg>
+        {yTicksC.slice(1).map((t) => <span class="tick" style={`top:${pct(yC(t), H)}`}>{t}</span>)}
+        <span class="cap-label" style={`top:${pct(yC(cap), H)}`}>Capacity, up to ~200</span>
+        <div class="tip" role="presentation" hidden></div>
+      </div>
+      <div class="chart__x"><span>Sample day 1</span><span>Day 14</span></div>
+    </figure>
+
+    <figure class="chart">
+      <figcaption>
+        <span class="chart__title">Drift in one sample metric</span>
+        <span class="chart__sub">Offset from target over 30 sample runs, lower is better (arbitrary units)</span>
+      </figcaption>
+      <div class="chart__plot" style={`aspect-ratio:${W}/${H}`}>
+        <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+          {yTicksD.map((t) => <line x1={m.l} x2={W - m.r} y1={yD(t)} y2={yD(t)} class={t === 0 ? 'axis' : 'grid'} />)}
+          {changes.map((c) => <line x1={xD(c.at)} x2={xD(c.at)} y1={m.t} y2={m.t + plotH} class={`chg chg--${c.kind}`} />)}
+          <path d={area} class="area" />
+          <path d={line} class="line" />
+          {changes.map((c) => <circle cx={xD(c.at)} cy={yD(drift[c.at])} r="5" class={`dot dot--${c.kind}`} />)}
+          {drift.map((v, i) => (
+            <rect class="hit" x={xD(i) - step / 2} y={m.t} width={step} height={plotH}
+              data-tip={`Sample run ${i + 1}: offset ${v.toFixed(2)}`} data-tx={pct(xD(i), W)} data-ty={pct(yD(v), H)} />
+          ))}
+        </svg>
+        {yTicksD.slice(1).map((t) => <span class="tick" style={`top:${pct(yD(t), H)}`}>{t.toFixed(1)}</span>)}
+        {changes.map((c) => (
+          <span class={`flag flag--${c.kind}`} style={`left:${pct(xD(c.at), W)}`}>
+            <Icon name={c.icon} size={14} />{c.name}: {c.verdict}
+          </span>
+        ))}
+        <div class="tip" role="presentation" hidden></div>
+      </div>
+      <div class="chart__x"><span>Sample run 1</span><span>Run 30</span></div>
+    </figure>
+  </div>
+
+  <details class="mock__table">
+    <summary>Show the sample data as a table</summary>
+    <div class="mock__tables">
+      <table>
+        <caption>Calibrations per day (sample)</caption>
+        <thead><tr><th scope="col">Day</th><th scope="col">Calibrations</th></tr></thead>
+        <tbody>{daily.map((v, i) => <tr><td>{i + 1}</td><td>{v}</td></tr>)}</tbody>
+      </table>
+      <table>
+        <caption>Drift offset per run (sample)</caption>
+        <thead><tr><th scope="col">Run</th><th scope="col">Offset</th><th scope="col">Change</th></tr></thead>
+        <tbody>{drift.map((v, i) => {
+          const c = changes.find((x) => x.at === i);
+          return <tr><td>{i + 1}</td><td>{v.toFixed(2)}</td><td>{c ? `${c.name}: ${c.verdict}` : ''}</td></tr>;
+        })}</tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-mock] .chart__plot').forEach((plot) => {
+    const tip = plot.querySelector<HTMLElement>('.tip')!;
+    plot.querySelectorAll<SVGRectElement>('.hit').forEach((r) => {
+      r.addEventListener('pointerenter', () => {
+        tip.textContent = r.dataset.tip ?? '';
+        tip.style.left = r.dataset.tx ?? '0';
+        tip.style.top = r.dataset.ty ?? '0';
+        tip.classList.toggle('tip--in', r.dataset.below === 'true');
+        tip.hidden = false;
+        const i = r.dataset.i;
+        if (i !== undefined) plot.querySelectorAll<SVGElement>('.bar').forEach((bar) => bar.classList.toggle('is-dim', bar.dataset.i !== i));
+      });
+      r.addEventListener('pointerleave', () => {
+        tip.hidden = true;
+        plot.querySelectorAll('.bar').forEach((b) => b.classList.remove('is-dim'));
+      });
+    });
+  });
+</script>
+
+<style>
+  .mock { border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--space-5); background: var(--sheet); }
+  .mock__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); margin-bottom: var(--space-5); }
+  .mock__head h3 { font-size: var(--step-1); }
+  .mock__stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    border: 2px solid var(--ink);
+    background: var(--mark-wash);
+    font-size: var(--step--1);
+    font-weight: 620;
+  }
+  .mock__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+  .chart { margin: 0; min-width: 0; }
+  .chart figcaption { display: grid; gap: 2px; margin-bottom: var(--space-4); }
+  .chart__title { font-weight: 700; font-stretch: 104%; }
+  .chart__sub { font-size: var(--step--1); color: var(--ink-2); }
+  .chart__plot { position: relative; margin-left: 2.25rem; margin-top: 3.1rem; }
+  .chart__plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .grid { stroke: var(--rule-soft); stroke-width: 1; }
+  .axis { stroke: var(--rule); stroke-width: 1; }
+  .cap { stroke: var(--ink); stroke-width: 1.5; }
+  .bar { fill: #3d5a78; transition: opacity 160ms var(--ease-out); }
+  .bar.is-dim { opacity: 0.45; }
+  .area { fill: #3d5a78; opacity: 0.1; }
+  .line { fill: none; stroke: #3d5a78; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .chg { stroke-width: 1; stroke: var(--ink-3); }
+  .dot { stroke: var(--sheet); stroke-width: 2; }
+  .dot--good { fill: var(--good); }
+  .dot--warn { fill: var(--warn); stroke: var(--ink); stroke-width: 1.5; }
+  .hit { fill: transparent; cursor: crosshair; }
+  .tick {
+    position: absolute;
+    right: calc(100% + 0.5rem);
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    color: var(--ink-3);
+  }
+  .cap-label {
+    position: absolute;
+    right: 0;
+    transform: translateY(-120%);
+    font-size: 0.75rem;
+    font-weight: 620;
+    color: var(--ink);
+    background: var(--sheet);
+    padding: 0 0.25rem;
+  }
+  .flag {
+    position: absolute;
+    bottom: calc(100% + 0.35rem);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    transform: translateX(-0.6rem);
+    font-size: 0.75rem;
+    font-weight: 650;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+  .flag :global(svg) { flex: none; }
+  .flag--good :global(svg) { color: var(--good); }
+  .flag--warn :global(svg) { color: var(--mark-ink); }
+  .flag--good { bottom: calc(100% + 1.75rem); }
+  .flag--warn { transform: translateX(calc(-100% + 0.8rem)); }
+  .chg { stroke-dasharray: none; }
+  .chart__x { display: flex; justify-content: space-between; margin: var(--space-2) 0 0 2.25rem; font-size: 0.75rem; color: var(--ink-3); }
+  .tip {
+    position: absolute;
+    z-index: 2;
+    transform: translate(-50%, calc(-100% - 10px));
+    padding: 0.3rem 0.55rem;
+    background: var(--ink);
+    color: var(--sheet);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    border-radius: 2px;
+    pointer-events: none;
+    box-shadow: 0 4px 12px -4px rgb(28 36 48 / 0.4);
+  }
+  .tip--in { transform: translate(-50%, -50%); }
+  .mock__table { margin-top: var(--space-5); font-size: var(--step--1); }
+  .mock__table summary { cursor: pointer; color: var(--action); font-weight: 620; }
+  .mock__tables { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-top: var(--space-4); }
+  .mock__tables table { border-collapse: collapse; width: 100%; }
+  .mock__tables caption { text-align: left; font-weight: 700; margin-bottom: var(--space-2); }
+  .mock__tables th, .mock__tables td { text-align: left; padding: 0.2rem 0.5rem 0.2rem 0; border-bottom: 1px solid var(--rule-soft); }
+  .mock__tables th { font-weight: 640; color: var(--ink-3); }
+  @media (max-width: 52rem) {
+    .mock__grid, .mock__tables { grid-template-columns: 1fr; }
+    .mock { padding: var(--space-4); }
+  }
+</style>

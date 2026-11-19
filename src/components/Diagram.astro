@@ -1,0 +1,328 @@
+---
+import Icon from './Icon.astro';
+import { layout, statusText, type Diagram } from '../lib/diagram';
+
+interface Props {
+  diagram: Diagram;
+  /** Play the numbered flow once when the drawing scrolls into view. */
+  autoplay?: boolean;
+  class?: string;
+}
+const { diagram: d, autoplay = false, class: cls = '' } = Astro.props;
+const { edges, pct } = layout(d);
+const uid = `dg-${d.id}`;
+// Drawings whose smallest box is wide enough keep subtitles at narrower widths.
+const roomy = Math.min(...d.nodes.map((n) => n.w)) / d.width >= 0.2;
+
+// Mobile list: each node keeps its flow number, group membership and, where
+// the architecture branches, which component it hangs off.
+const inGroup = (n: (typeof d.nodes)[number]) =>
+  d.groups?.find((g) => n.x >= g.x && n.y >= g.y && n.x + n.w <= g.x + g.w && n.y + n.h <= g.y + g.h);
+const linked = (a: string, b: string) =>
+  d.edges.some((e) => (e.from === a && e.to === b) || (e.from === b && e.to === a));
+const order = new Map(d.nodes.map((n, i) => [n.id, i]));
+const labelOf = (id: string) => d.nodes.find((x) => x.id === id)?.label;
+const meta = d.nodes.map((n, i) => {
+  const prev = d.nodes[i - 1];
+  const next = d.nodes[i + 1];
+  const g = inGroup(n);
+  const newGroup = g && g !== (prev && inGroup(prev)) ? g.label : undefined;
+  const joined = !!prev && linked(prev.id, n.id);
+  let from: string | undefined;
+  // The connector this item hangs from: the previous item, or an earlier source.
+  let link = joined
+    ? d.edges.find((x) => (x.from === prev!.id && x.to === n.id) || (x.from === n.id && x.to === prev!.id))
+    : undefined;
+  if (joined && newGroup) from = prev!.label; // a section rule breaks the spine, so name the link
+  if (prev && !joined) {
+    link = d.edges.find((x) => {
+      const other = x.to === n.id ? x.from : x.both && x.from === n.id ? x.to : undefined;
+      return other !== undefined && (order.get(other) ?? 99) < i;
+    });
+    const other = link ? (link.to === n.id ? link.from : link.to) : undefined;
+    from = other ? labelOf(other) : undefined;
+  }
+  // Outgoing numbered steps that point back up the list (e.g. posting to the board).
+  const to = d.edges
+    .filter((x) => x.from === n.id && x.step && x.to !== next?.id && (order.get(x.to) ?? 99) < i)
+    .map((x) => ({ label: labelOf(x.to), step: x.step, verb: x.verb ?? 'Leads to' }));
+  const leftGroup = !g && !!prev && !!inGroup(prev);
+  return { joined, group: newGroup, leftGroup, from, to, step: link?.step, crossed: joined && (!!newGroup || leftGroup) };
+});
+---
+<figure
+  class={`dg ${roomy ? 'dg--roomy' : ''} ${cls}`}
+  id={uid}
+  data-diagram={d.id}
+  data-autoplay={autoplay ? 'true' : undefined}
+  data-steps={JSON.stringify(d.steps ?? [])}
+  aria-labelledby={`${uid}-cap`}
+>
+  <div class="dg__canvas" style={`aspect-ratio: ${d.width} / ${d.height}`}>
+    {d.groups?.map((g) => (
+      <div
+        class="dg__group"
+        style={`left:${pct(g.x, d.width)};top:${pct(g.y, d.height)};width:${pct(g.w, d.width)};height:${pct(g.h, d.height)}`}
+        aria-hidden="true"
+      >
+        <span class="label">{g.label}</span>
+      </div>
+    ))}
+
+    <svg class="dg__wires" viewBox={`0 0 ${d.width} ${d.height}`} aria-hidden="true" focusable="false">
+      <defs>
+        <marker id={`${uid}-a`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#1c2430" />
+        </marker>
+        <marker id={`${uid}-ag`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#626d7c" />
+        </marker>
+        <marker id={`${uid}-al`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#d97a00" />
+        </marker>
+      </defs>
+      {d.groups?.map((g) => (
+        <rect class="dg__gline" x={g.x} y={g.y} width={g.w} height={g.h} rx="3" />
+      ))}
+      {edges.map((e) => {
+        const base = e.status === 'planned' ? `${uid}-ag` : `${uid}-a`;
+        return (
+          <path
+            d={e.d}
+            class={`dg__wire dg__wire--${e.status ?? 'running'}`}
+            data-edge={e.index}
+            data-m={`url(#${base})`}
+            data-ml={`url(#${uid}-al)`}
+            marker-end={`url(#${base})`}
+            marker-start={e.both ? `url(#${base})` : undefined}
+            data-both={e.both ? 'true' : undefined}
+          />
+        );
+      })}
+    </svg>
+
+    {d.nodes.map((n, i) => (
+      <>
+      {meta[i].group && <span class="dg__glabel label" aria-hidden="true">{meta[i].group}</span>}
+      {meta[i].leftGroup && !meta[i].group && <span class="dg__glabel dg__glabel--end" aria-hidden="true"></span>}
+      <button
+        type="button"
+        class={`dg__node dg__node--${n.status ?? 'running'} ${meta[i].joined ? 'dg__node--joined' : ''}`}
+        data-node={n.id}
+        data-note={n.note}
+        data-title={n.label}
+        aria-pressed="false"
+        style={`left:${pct(n.x, d.width)};top:${pct(n.y, d.height)};width:${pct(n.w, d.width)};height:${pct(n.h, d.height)}`}
+      >
+        {meta[i].step && <span class={`dg__n ${meta[i].joined && !meta[i].crossed ? '' : 'dg__n--branch'}`} aria-hidden="true">{meta[i].step}</span>}
+        {n.icon && <Icon name={n.icon} size={20} class="dg__icon" />}
+        <span class="dg__label">{n.label}</span>
+        {n.sub && <span class="dg__sub">{n.sub}</span>}
+        {meta[i].from && <span class="dg__from">From {meta[i].from}</span>}
+        {meta[i].to.map((t) => <span class="dg__from dg__to"><span class="dg__tn" aria-hidden="true">{t.step}</span>{t.verb} {t.label}</span>)}
+        {n.status && n.status !== 'running' && <span class="visually-hidden">({statusText[n.status]})</span>}
+      </button>
+      </>
+    ))}
+
+    {edges.filter((e) => e.step).map((e) => (
+      <span
+        class="dg__disc"
+        data-disc={e.step}
+        aria-hidden="true"
+        style={`left:${pct(e.at[0], d.width)};top:${pct(e.at[1], d.height)}`}
+      >{e.step}</span>
+    ))}
+  </div>
+  <figcaption id={`${uid}-cap`} class="visually-hidden">{d.title}. {d.summary}</figcaption>
+</figure>
+
+<script>
+  import { initDiagrams } from '../scripts/diagram';
+  initDiagrams();
+</script>
+
+<style>
+  .dg {
+    margin: 0;
+    container-type: inline-size;
+    container-name: dg;
+  }
+  .dg__canvas { position: relative; width: 100%; }
+
+  .dg__group {
+    position: absolute;
+    background: var(--group);
+    border-radius: var(--radius);
+  }
+  /* Group boundaries: long dash-dot, a pattern no status uses */
+  .dg__gline { fill: none; stroke: var(--frame); stroke-width: 1.25; stroke-dasharray: 16 4 2 4; }
+  .dg__glabel, .dg__n, .dg__from { display: none; }
+  .dg__group .label {
+    position: absolute;
+    left: 10px;
+    top: 6px;
+    font-size: 0.75rem;
+  }
+
+  .dg__wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .dg__wire {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    transition: stroke 240ms var(--ease-out), stroke-width 240ms var(--ease-out);
+  }
+  .dg__wire--progress { stroke-dasharray: 8 6; stroke-linecap: butt; }
+  .dg__wire--planned { stroke: var(--ink-3); stroke-dasharray: 1.5 6; }
+  .dg__wire.is-live {
+    stroke: var(--flow-bright);
+    stroke-width: 3;
+    stroke-dasharray: 9 7;
+    animation: dg-travel 900ms linear infinite;
+  }
+  @keyframes dg-travel { to { stroke-dashoffset: -32; } }
+
+  .dg__node {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 0.4rem 0.7rem;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--sheet);
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease-out), box-shadow 240ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+  }
+  .dg__node:hover { background: var(--action-wash); }
+  .dg__node--progress { border-style: dashed; }
+  .dg__node--planned { border: 2px dotted var(--ink-3); color: var(--ink-2); }
+  .dg__node[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
+  .dg__node[aria-pressed='true'] .dg__sub { color: #c9d0da; }
+  .dg__node.is-live {
+    border-color: var(--flow-bright);
+    box-shadow: 0 0 0 3px var(--flow-wash), 0 6px 18px -6px rgb(179 90 0 / 0.45);
+  }
+  .dg__node:focus-visible { outline-offset: 2px; }
+
+  :global(.dg__icon) { flex: none; color: currentColor; margin-bottom: 1px; }
+  .dg__label {
+    font-size: clamp(0.875rem, 1.8cqi, 1.1875rem);
+    font-weight: 700;
+    font-stretch: 96%;
+    line-height: 1.15;
+  }
+  .dg__sub {
+    font-size: clamp(0.72rem, 1.4cqi, 0.9375rem);
+    font-weight: 500;
+    font-stretch: 88%;
+    line-height: 1.2;
+    color: var(--ink-2);
+  }
+
+  .dg__disc {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--flow);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 760;
+    box-shadow: 0 0 0 3px var(--sheet);
+    transform: translate(-50%, -50%);
+    transition: transform 280ms var(--ease-out), background-color 200ms var(--ease-out);
+    pointer-events: none;
+  }
+  .dg__disc.is-live { transform: translate(-50%, -50%) scale(1.25); background: var(--flow-bright); }
+
+  @container dg (min-width: 34.01rem) and (max-width: 42rem) {
+    .dg:not(.dg--roomy) .dg__sub { display: none; }
+  }
+  @container dg (max-width: 42rem) {
+    .dg__node { padding: 0.3rem 0.5rem; }
+    :global(.dg__icon) { width: 15px; height: 15px; }
+  }
+
+  /* Narrow sheets: the drawing becomes its own ordered component list */
+  @container dg (max-width: 34rem) {
+    .dg__canvas {
+      aspect-ratio: auto !important;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+    .dg__wires, .dg__group, .dg__disc { display: none; }
+    .dg__node {
+      position: relative;
+      inset: auto !important;
+      width: 100% !important;
+      height: auto !important;
+      min-height: 3.25rem;
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: center;
+      flex-wrap: wrap;
+      column-gap: 0.6rem;
+      padding: 0.6rem 0.8rem;
+    }
+    .dg__node + .dg__node--joined::before {
+      content: '';
+      position: absolute;
+      left: calc(0.8rem + 0.75rem - 1px);
+      top: calc(-0.875rem - 2px);
+      height: 0.875rem;
+      border-left: 2px solid var(--ink);
+    }
+    .dg__sub, .dg__from { display: block; flex-basis: 100%; padding-left: calc(20px + 0.6rem); }
+    .dg__from { font-size: 0.8125rem; color: var(--ink-2); font-weight: 600; }
+    .dg__label { font-size: 1rem; }
+    /* Step numbers ride the connector between items, as on the desktop drawing */
+    .dg__n {
+      position: absolute;
+      left: calc(0.8rem + 0.75rem);
+      top: calc(-0.4375rem - 1px);
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 1.375rem;
+      height: 1.375rem;
+      box-shadow: 0 0 0 2px var(--sheet);
+      border-radius: 50%;
+      background: var(--flow);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 760;
+    }
+    .dg__n--branch { top: 0; left: auto; right: 0.75rem; transform: translateY(-50%); }
+    .dg__to { display: flex; align-items: center; gap: 0.4rem; }
+    .dg__tn {
+      display: inline-grid;
+      place-items: center;
+      width: 1.125rem;
+      height: 1.125rem;
+      border-radius: 50%;
+      background: var(--flow);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 760;
+    }
+    .dg__glabel { display: block; margin: 0.5rem 0 -0.25rem; padding-top: 0.5rem; border-top: 1px solid var(--rule); }
+    .dg__glabel:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+    .dg__glabel--end { padding-top: 0; margin: 0.25rem 0 0; }
+  }
+
+  @media (forced-colors: active) {
+    .dg__wire { stroke: CanvasText; }
+    .dg__node.is-live { outline: 3px solid Highlight; }
+  }
+</style>

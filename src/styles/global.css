@@ -1,0 +1,280 @@
+@import '@fontsource-variable/archivo/wdth.css';
+
+/* ---------------------------------------------------------------
+   djkayne.com · the architecture-sheet world
+   Drafting ground, white sheets, ink components, orange flow (the
+   only thing that moves), blue for action. Status lives in line
+   pattern: solid running, dashed in progress, ghosted planned.
+   --------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  --ground: #f2f4f7;
+  --ground-dot: #d3d9e1;
+  --sheet: #ffffff;
+  --group: #f5f7fa;
+
+  --ink: #1c2430;
+  --ink-2: #47515f;
+  --ink-3: #626d7c;
+  --rule: #c7cdd6;
+  --rule-soft: #e2e6ec;
+  --frame: #9aa3af;
+
+  --action: #2b6cd4;
+  --action-deep: #1f56b0;
+  --action-wash: #e8f0fc;
+
+  --flow: #b35a00;
+  --flow-bright: #d97a00;
+  --flow-wash: #fdf0e2;
+
+  --good: #1d7a3c;
+  --warn: #fab219;
+
+  /* Marker yellow: placeholders, drafts and the mock stamp, nothing else */
+  --mark-wash: #fff7d6;
+  --mark-rule: #c9a227;
+  --mark-ink: #5c4500;
+
+  --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+
+  --step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --step-1: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  --step-2: clamp(1.4rem, 1.25rem + 0.7vw, 1.8rem);
+  --step-3: clamp(1.9rem, 1.55rem + 1.5vw, 2.75rem);
+  --step-4: clamp(2.6rem, 1.9rem + 3vw, 4.5rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  --gutter: clamp(1rem, 0.5rem + 2.4vw, 2.5rem);
+  --max: 88rem;
+  --radius: 3px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--space-6);
+  scrollbar-color: var(--frame) var(--ground);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  font-stretch: 100%;
+  color: var(--ink);
+  background-color: var(--ground);
+  background-image: radial-gradient(circle at 1px 1px, var(--ground-dot) 1px, transparent 1.4px);
+  background-size: 16px 16px;
+  font-variant-numeric: tabular-nums;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--ink); color: var(--sheet); }
+
+img, svg { display: block; max-width: 100%; }
+
+h1, h2, h3, h4 {
+  margin: 0;
+  line-height: 1.1;
+  font-weight: 760;
+  font-stretch: 112%;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+p { margin: 0; text-wrap: pretty; }
+
+a {
+  color: var(--action);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { color: var(--action-deep); text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 10;
+  padding: var(--space-2) var(--space-4);
+  background: var(--ink);
+  color: var(--sheet);
+  font-weight: 650;
+}
+.skip-link:focus { top: var(--space-3); color: var(--sheet); }
+
+/* Drawing-label voice: condensed caps, used for every legend and cell label */
+.label {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  font-weight: 640;
+  font-stretch: 78%;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* --- Sheet: the white drawing on the drafting ground ---------------- */
+.sheet {
+  position: relative;
+  background: var(--sheet);
+  border: 1px solid var(--frame);
+  box-shadow: 0 1px 2px rgb(28 36 48 / 0.05), 0 10px 30px -12px rgb(28 36 48 / 0.16);
+}
+
+/* Title block: label/value cells ruled like the corner of a drawing */
+.titleblock {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  border-top: 1px solid var(--rule);
+  position: relative;
+}
+.titleblock > div {
+  padding: var(--space-3) var(--space-4);
+  border-left: 1px solid var(--rule);
+  min-width: 0;
+}
+.titleblock > div:first-child { border-left: 0; }
+.titleblock dt, .titleblock .tb-k { display: block; margin-bottom: 2px; }
+.titleblock dd, .titleblock .tb-v {
+  margin: 0;
+  font-size: var(--step--1);
+  font-weight: 560;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.titleblock a { font-weight: 650; }
+
+/* --- Buttons: blue is action and nothing else --------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 2.875rem;
+  padding: 0.6rem 1.15rem;
+  border: 2px solid var(--action);
+  border-radius: var(--radius);
+  background: var(--action);
+  color: #fff;
+  font: inherit;
+  font-size: var(--step-0);
+  font-weight: 650;
+  font-stretch: 100%;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.btn:hover { background: var(--action-deep); border-color: var(--action-deep); color: #fff; text-decoration: none; }
+.btn svg { width: 1.15em; height: 1.15em; flex: none; }
+.btn--line { background: transparent; color: var(--action); }
+.btn--line:hover { background: var(--action-wash); color: var(--action-deep); }
+.btn--small { min-height: 2.25rem; padding: 0.35rem 0.8rem; font-size: var(--step--1); }
+.btn[aria-disabled='true'] {
+  border-color: var(--rule);
+  background: var(--group);
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+/* --- Status: drawn by line pattern, never by colour alone ---------- */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.status__line {
+  display: inline-block;
+  width: 1.75rem;
+  height: 0;
+  border-top: 2.5px solid var(--ink);
+}
+.status--progress .status__line { border-top-style: dashed; }
+.status--planned .status__line { border-top: 2.5px dotted var(--ink-3); }
+
+/* Visible placeholder marker for values David still has to supply */
+.ph {
+  display: inline-block;
+  margin-left: 0.4em;
+  padding: 0.05em 0.4em;
+  border: 1px solid var(--mark-rule);
+  border-radius: 2px;
+  background: var(--mark-wash);
+  color: var(--mark-ink);
+  font-size: 0.75rem;
+  font-weight: 650;
+  font-stretch: 85%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  line-height: 1.5;
+}
+
+/* Dev-only placeholder banner */
+.dev-banner {
+  background: var(--mark-wash);
+  border-bottom: 1px solid var(--mark-rule);
+  color: var(--ink);
+  font-size: var(--step--1);
+  padding: var(--space-2) var(--gutter);
+}
+.dev-banner ul { display: inline; margin: 0; padding: 0; list-style: none; }
+.dev-banner li { display: inline; }
+.dev-banner li + li::before { content: ' · '; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .status__line { border-top-color: CanvasText; }
+  .btn { border-color: ButtonText; }
+}

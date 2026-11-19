@@ -1,0 +1,70 @@
+name: Deploy
+
+# Every push to main builds the site and publishes it to S3 + CloudFront.
+# AWS access comes from GitHub's OIDC token: no AWS keys are stored anywhere.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://djkayne.com
+    env:
+      ASTRO_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+
+      - name: Check deploy settings
+        run: |
+          for v in AWS_ROLE_ARN S3_BUCKET CLOUDFRONT_DISTRIBUTION_ID; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Repository variable $v is not set. Run terraform apply in infra/ and set the variables (see infra/README.md)."
+              exit 1
+            fi
+          done
+        env:
+          AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
+          S3_BUCKET: ${{ vars.S3_BUCKET }}
+          CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Upload to S3
+        run: |
+          # Hashed build assets never change, so browsers can keep them for a year.
+          aws s3 sync dist/_astro "s3://${{ vars.S3_BUCKET }}/_astro" \
+            --cache-control "public,max-age=31536000,immutable"
+          # Pages, the resume and everything else revalidate on each visit.
+          aws s3 sync dist "s3://${{ vars.S3_BUCKET }}" \
+            --delete --exclude "_astro/*" \
+            --cache-control "public,max-age=0,must-revalidate"
+
+      - name: Clear the CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}" \
+            --paths "/*"

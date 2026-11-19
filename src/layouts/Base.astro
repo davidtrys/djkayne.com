@@ -1,0 +1,151 @@
+---
+import '../styles/global.css';
+import { site, placeholders } from '../config/site';
+
+interface Props {
+  title?: string;
+  description: string;
+  current?: 'home' | 'projects' | 'about' | 'contact';
+}
+const { title, description, current } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.headline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const isDev = import.meta.env.DEV;
+
+const nav = [
+  { id: 'home', href: '/', label: 'Home' },
+  { id: 'projects', href: '/projects/', label: 'Projects' },
+  { id: 'about', href: '/about/', label: 'About & resume' },
+  { id: 'contact', href: '/contact/', label: 'Contact' },
+] as const;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f2f4f7" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {isDev && placeholders.length > 0 && (
+      <div class="dev-banner" role="note">
+        <strong>Dev only, placeholders to replace:</strong> <ul>{placeholders.map((p) => <li>{p}</li>)}</ul>
+      </div>
+    )}
+    <header class="masthead wrap">
+      <nav class="tb-nav" aria-label="Site">
+        <a class="tb-nav__name" href="/" aria-label={`${site.name}, home`}>
+          <span class="tb-nav__mark">{site.name}</span>
+          <span class="label">{site.domain}</span>
+        </a>
+        <ul class="tb-nav__links">
+          {nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={item.id === current ? 'page' : undefined}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-foot wrap">
+      <div class="site-foot__row">
+        <p>
+          <span class="label">Drawn and built by</span><br />
+          {site.name}, {site.location}
+        </p>
+        <p>
+          <span class="label">Built with</span><br />
+          Astro and TypeScript. Planned hosting: AWS S3 and CloudFront.
+        </p>
+        <p>
+          <span class="label">Reach me</span><br />
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .masthead { padding-top: var(--space-5); padding-bottom: var(--space-5); }
+
+  .tb-nav {
+    display: flex;
+    align-items: stretch;
+    background: var(--sheet);
+    border: 1px solid var(--frame);
+  }
+  .tb-nav__name {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    padding: var(--space-2) var(--space-4);
+    margin-right: auto;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .tb-nav__mark {
+    font-weight: 780;
+    font-stretch: 118%;
+    font-size: var(--step-0);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .tb-nav__links { display: flex; margin: 0; padding: 0; list-style: none; }
+  .tb-nav__links li { display: flex; border-left: 1px solid var(--rule); }
+  .tb-nav__links a {
+    display: flex;
+    align-items: center;
+    padding: var(--space-3) var(--space-5);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: var(--step--1);
+    text-decoration: none;
+    transition: background-color 160ms var(--ease-out);
+  }
+  .tb-nav__links a:hover { background: var(--group); }
+  .tb-nav__links a[aria-current='page'] { background: var(--ink); color: var(--sheet); }
+
+  @media (max-width: 40rem) {
+    .tb-nav { flex-direction: column; }
+    .tb-nav__name { padding: var(--space-3) var(--space-4); }
+    .tb-nav__links { border-top: 1px solid var(--rule); }
+    .tb-nav__links li { flex: 1 1 auto; }
+    .tb-nav__links li:first-child { border-left: 0; }
+    .tb-nav__links a {
+      justify-content: center;
+      width: 100%;
+      padding: var(--space-3) var(--space-2);
+      text-align: center;
+      line-height: 1.2;
+    }
+  }
+
+  main:focus { outline: none; }
+
+  .site-foot { padding-top: var(--space-8); padding-bottom: var(--space-7); }
+  .site-foot__row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--frame);
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+</style>

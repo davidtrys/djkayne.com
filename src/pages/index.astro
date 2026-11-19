@@ -1,0 +1,275 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Diagram from '../components/Diagram.astro';
+import DiagramNotes from '../components/DiagramNotes.astro';
+import Icon from '../components/Icon.astro';
+import Status from '../components/Status.astro';
+import Legend from '../components/Legend.astro';
+import { diagrams } from '../data/diagrams';
+import { site, isPlaceholder } from '../config/site';
+import TitleBlock from '../components/TitleBlock.astro';
+import Placeholder from '../components/Placeholder.astro';
+
+const projects = (await getCollection('projects', ({ data }) => import.meta.env.DEV || !data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+const cal = diagrams.calibration;
+---
+<Base
+  current="home"
+  description="David Kayne, Systems Integrator building AI automation and agent infrastructure. Interactive architecture drawings of calibration automation, multi-agent orchestration and self-hosted AI agents."
+>
+  <div class="wrap">
+    <section class="sheet lead" aria-labelledby="lead-name">
+      <div class="lead__body">
+        <div class="lead__notes">
+          <h1 id="lead-name">{site.name}</h1>
+          <p class="lead__headline">{site.headline}.</p>
+          <p class="lead__intro">
+            As a contract Systems Integrator at Meta Reality Labs, I built automated systems that use AI to run calibration
+            software offline and turn the results into a live, customer-ready dashboard. On my own time I run Hermes agents on
+            AWS Lightsail for a small Discord community, and I’m building a layer that lets AI agents hand work to each other.
+          </p>
+          <div class="lead__actions">
+            <a class="btn" href={`mailto:${site.email}`}><Icon name="mail" />Email David</a>
+            <a class="btn btn--line" href="/about/#resume"><Icon name="file-text" />Resume</a>
+          </div>
+          <p class="lead__addr"><span class="label">Email</span> <a href={`mailto:${site.email}`}>{site.email}</a><Placeholder show={isPlaceholder.email} /></p>
+        </div>
+
+        <div class="lead__drawing">
+          <Diagram diagram={cal} autoplay />
+          <Legend />
+        </div>
+
+        <div class="lead__tb">
+          <dl class="titleblock">
+            <div><dt class="label">Sheet</dt><dd>1 of 4</dd></div>
+            <div><dt class="label">Drawing</dt><dd>Calibration automation and live dashboard</dd></div>
+            <div><dt class="label">Client</dt><dd>Meta Reality Labs, contract through Insight Global</dd></div>
+            <div><dt class="label">Status</dt><dd>In use since July 2026</dd></div>
+            <div><dt class="label">Capacity</dt><dd>Up to ~200 calibrations a day</dd></div>
+            <div><dt class="label">Time saved</dt><dd>~10 min per calibration</dd></div>
+            <div><dt class="label">Full sheet</dt><dd><a href="/projects/#calibration">Open the drawing set</a></dd></div>
+            <div><dt class="label">Drawn by</dt><dd>David Kayne</dd></div>
+          </dl>
+        </div>
+
+        <div class="lead__dn">
+          <DiagramNotes
+            diagram={cal}
+            showSteps={false}
+            hint="This is the calibration pipeline I built. Select any component to read what it does, or play the flow."
+          />
+        </div>
+      </div>
+
+    </section>
+
+    <section class="sheet register" aria-labelledby="register-h">
+      <div class="register__head">
+        <h2 id="register-h">Projects</h2>
+        <p>Each project opens as an interactive drawing that shows how it works, with no links out to repos or live services.</p>
+      </div>
+      <table class="register__table">
+        <caption class="visually-hidden">Projects, with what each one is, its status and its stated scale</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="label">Project</th>
+            <th scope="col" class="label">What it is</th>
+            <th scope="col" class="label">Status</th>
+            <th scope="col" class="label">Scale</th>
+          </tr>
+        </thead>
+        <tbody>
+          {projects.map((p) => (
+            <tr>
+              <th scope="row">
+                <a href={`/projects/#${p.id}`}>{p.data.title}</a>
+                {p.data.draft && <span class="label register__draft">Draft</span>}
+              </th>
+              <td>{p.data.pitch}</td>
+              <td><Status status={p.data.status} label={p.data.statusLabel} /></td>
+              <td class="register__scale">{p.data.scale}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <TitleBlock sheet="2 of 4" drawing="Projects register" cells={[{ k: 'Drawings', v: `${projects.length} in the set`, href: '/projects/' }]} />
+    </section>
+
+    <section class="sheet bg" aria-labelledby="bg-h">
+      <div class="bg__col">
+        <h2 id="bg-h">Background</h2>
+        <p>
+          I come from networking and IT. I earned a BS in Information Technology from WGU in February 2026, and I hold
+          certifications across cloud, operations and security.
+        </p>
+        <dl class="bg__certs">
+          {site.certifications.map((c) => (
+            <div><dt class="label">{c.area}</dt><dd><ul>{c.items.map((x) => <li>{x}</li>)}</ul></dd></div>
+          ))}
+        </dl>
+        <p><a href="/about/">Skills, background and resume</a></p>
+      </div>
+      <div class="bg__col">
+        <h2 class="bg__h3">Roles I’m looking for</h2>
+        <dl class="roles-g">
+          {site.targetRoles.map((g) => (
+            <div><dt class="label">{g.area}</dt><dd><ul>{g.items.map((r) => <li>{r}</li>)}</ul></dd></div>
+          ))}
+        </dl>
+        <p class="bg__remote">{site.workPreference} Based in {site.location}.</p>
+      </div>
+      <div class="bg__tb"><TitleBlock sheet="3 of 4" drawing="Background and target roles" /></div>
+    </section>
+
+    <section class="sheet close" aria-labelledby="close-h">
+      <div>
+        <h2 id="close-h">Hiring for one of these roles?</h2>
+        <p>Email is the fastest way to reach me. My resume and background are on the <a href="/about/">About page</a>.</p>
+        {site.showConsultingNote && <p class="close__consult">{site.consultingNote}</p>}
+      </div>
+      <div class="close__actions">
+        <a class="btn" href={`mailto:${site.email}`}><Icon name="mail" />{site.email}</a>
+        <a class="btn btn--line" href={site.linkedin}>LinkedIn<Placeholder show={isPlaceholder.linkedin} /></a>
+        <a class="btn btn--line" href={site.github}>GitHub<Placeholder show={isPlaceholder.github} /></a>
+      </div>
+      <div class="close__tb"><TitleBlock sheet="4 of 4" drawing="Contact" /></div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .wrap > .sheet + .sheet { margin-top: var(--space-7); }
+
+  /* ---- Lead sheet ---------------------------------------------------- */
+  .lead__body {
+    display: grid;
+    grid-template-columns: minmax(20rem, 36fr) 64fr;
+    grid-template-areas: 'notes drawing' 'dn tb';
+    grid-template-rows: 1fr auto;
+    gap: var(--space-5) var(--space-6);
+    padding: var(--space-6) var(--space-6) var(--space-5);
+  }
+  .lead__notes { grid-area: notes; min-width: 0; }
+  .lead__dn { grid-area: dn; align-self: end; min-width: 0; }
+  .lead__tb { grid-area: tb; align-self: end; min-width: 0; }
+  .lead h1 {
+    font-size: clamp(2.6rem, 1.7rem + 2.4vw, 3.75rem);
+    font-stretch: 118%;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+  }
+  .lead__headline {
+    margin-top: var(--space-4);
+    font-size: var(--step-2);
+    font-weight: 560;
+    font-stretch: 100%;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .lead__intro { margin-top: var(--space-4); color: var(--ink-2); max-width: 46ch; }
+  .lead__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+  .lead__addr { margin-top: var(--space-3); font-size: var(--step--1); }
+
+  .lead__drawing { grid-area: drawing; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+  .lead__tb .titleblock {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid var(--ink);
+  }
+  .lead__tb .titleblock > div:nth-child(4n + 1) { border-left: 0; }
+  .lead__tb .titleblock > div:nth-child(n + 5) { border-top: 1px solid var(--rule); }
+  .lead__tb .titleblock > div:first-child { background: var(--group); }
+
+  /* ---- Projects register --------------------------------------------- */
+  .register { padding: var(--space-6) var(--space-6) 0; }
+  .register > :global(.titleblock) { margin: var(--space-6) calc(var(--space-6) * -1) 0; }
+  .register__head { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3) var(--space-6); align-items: baseline; margin-bottom: var(--space-5); }
+  .register__head h2 { font-size: var(--step-3); }
+  .register__head p { color: var(--ink-2); max-width: 62ch; }
+  .register__table { width: 100%; border-collapse: collapse; }
+  .register__table th, .register__table td {
+    padding: var(--space-4) var(--space-4) var(--space-4) 0;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--rule);
+  }
+  .register__table thead th { padding-top: 0; padding-bottom: var(--space-2); border-bottom: 2px solid var(--ink); }
+  .register__table tbody th { width: 27%; font-weight: 700; font-stretch: 104%; font-size: var(--step-1); line-height: 1.25; }
+  .register__table tbody th a { color: var(--ink); text-decoration-color: var(--rule); }
+  .register__table tbody th a:hover { color: var(--action); text-decoration-color: currentColor; }
+  .register__table td { color: var(--ink-2); font-size: var(--step--1); }
+  .register__table td:nth-child(2) { width: 34%; }
+  .register__scale { width: 22%; }
+  .register__draft { display: inline-block; margin-top: var(--space-1); padding: 0 0.4em; border: 1px solid var(--mark-rule); background: var(--mark-wash); color: var(--mark-ink); }
+
+  /* ---- Background ---------------------------------------------------- */
+  .bg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+    padding: var(--space-6) var(--space-6) 0;
+  }
+  .bg__tb, .close__tb { grid-column: 1 / -1; margin: 0 calc(var(--space-6) * -1); }
+  .bg h2 { font-size: var(--step-2); margin-bottom: var(--space-3); }
+  .bg__col { display: grid; gap: var(--space-3); align-content: start; }
+  .bg__col + .bg__col { border-left: 1px solid var(--rule); padding-left: var(--space-6); }
+  .roles-g { margin: 0; border-top: 1px solid var(--rule-soft); }
+  .roles-g > div { padding: var(--space-3) 0; border-bottom: 1px solid var(--rule-soft); }
+  .roles-g dd { margin: 4px 0 0; }
+  .roles-g ul { display: flex; flex-wrap: wrap; gap: 0.15rem var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .roles-g li { white-space: nowrap; font-weight: 620; font-stretch: 104%; }
+  .roles-g li:not(:last-child)::after { content: '·'; margin-left: var(--space-2); color: var(--ink-3); font-weight: 400; }
+  .bg__remote { color: var(--ink-2); }
+  .bg__certs { margin: 0; display: grid; gap: var(--space-3); padding: var(--space-3) 0; border-top: 1px solid var(--rule-soft); border-bottom: 1px solid var(--rule-soft); }
+  .bg__certs dd { margin: 2px 0 0; font-weight: 560; }
+  .bg__certs ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .bg__certs li { white-space: nowrap; }
+  .bg__certs li:not(:last-child)::after { content: '·'; margin-left: var(--space-2); color: var(--ink-3); }
+
+  /* ---- Close ----------------------------------------------------------- */
+  .close {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-5) var(--space-7);
+    align-items: center;
+    padding: var(--space-7) var(--space-6) 0;
+  }
+  .close h2 { font-size: var(--step-3); margin-bottom: var(--space-3); }
+  .close p { color: var(--ink-2); }
+  .close__consult { margin-top: var(--space-3); }
+  .close__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+  @media (max-width: 64rem) {
+    .lead__body {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'notes' 'drawing' 'dn' 'tb';
+      grid-template-rows: auto;
+    }
+    .lead__intro { max-width: 60ch; }
+    .lead__tb .titleblock { margin-top: var(--space-2); }
+  }
+  @media (max-width: 36rem) {
+    .lead__tb .titleblock { grid-template-columns: 1fr 1fr; }
+    .lead__tb .titleblock > div { border-left: 1px solid var(--rule); border-top: 1px solid var(--rule); }
+    .lead__tb .titleblock > div:nth-child(odd) { border-left: 0; }
+    .lead__tb .titleblock > div:nth-child(-n + 2) { border-top: 0; }
+  }
+
+  @media (max-width: 48rem) {
+    .lead__body { padding: var(--space-5) var(--space-4); }
+    .register, .bg, .close { padding: var(--space-5) var(--space-4) 0; }
+    .register > :global(.titleblock), .bg__tb, .close__tb { margin-inline: calc(var(--space-4) * -1); }
+    .register__head { grid-template-columns: 1fr; }
+    .register__table thead { display: none; }
+    .register__table, .register__table tbody, .register__table tr, .register__table th, .register__table td { display: block; width: auto !important; }
+    .register__table tr { padding: var(--space-4) 0; border-bottom: 1px solid var(--rule); }
+    .register__table th, .register__table td { border: 0; padding: 0; }
+    .register__table td { margin-top: var(--space-2); }
+    .bg { grid-template-columns: 1fr; }
+    .bg__col + .bg__col { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: var(--space-5); }
+    .close { grid-template-columns: 1fr; }
+  }
+</style>

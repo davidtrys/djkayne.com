@@ -1,0 +1,6 @@
+---
+import type { Status } from '../lib/diagram';
+interface Props { status: Status; label: string }
+const { status, label } = Astro.props;
+---
+<span class={`status status--${status}`}><span class="status__line" aria-hidden="true"></span>{label}</span>

@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" description="This page isn't in the drawing set.">
+  <div class="wrap">
+    <section class="sheet nf" aria-labelledby="nf-h">
+      <h1 id="nf-h">This sheet isn’t in the set.</h1>
+      <p>The page you asked for doesn’t exist, or it has moved. The projects are all on one page.</p>
+      <div class="nf__actions">
+        <a class="btn" href="/projects/">See the projects</a>
+        <a class="btn btn--line" href="/">Go to the home page</a>
+      </div>
+      <dl class="titleblock nf__tb">
+        <div><dt class="label">Error</dt><dd>404, not found</dd></div>
+        <div><dt class="label">Sheet</dt><dd>Not in the set</dd></div>
+      </dl>
+    </section>
+  </div>
+</Base>
+<style>
+  .nf { padding: var(--space-8) var(--space-6) 0; }
+  .nf h1 { font-size: var(--step-4); font-stretch: 118%; font-weight: 800; letter-spacing: -0.03em; max-width: 16ch; }
+  .nf p { margin-top: var(--space-4); color: var(--ink-2); max-width: 56ch; font-size: var(--step-1); }
+  .nf__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+  .nf__tb { margin: var(--space-8) calc(var(--space-6) * -1) 0; }
+  @media (max-width: 48rem) { .nf { padding: var(--space-6) var(--space-4) 0; } .nf__tb { margin-inline: calc(var(--space-4) * -1); } }
+</style>

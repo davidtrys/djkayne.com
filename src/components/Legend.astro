@@ -1,0 +1,41 @@
+---
+/** Drawing legend: status by line pattern, orange discs for flow steps. */
+interface Props { flow?: boolean }
+const { flow = true } = Astro.props;
+---
+<ul class="legend" aria-label="Drawing legend">
+  <li><span class="legend__line"></span>Running</li>
+  <li><span class="legend__line legend__line--dash"></span>In progress</li>
+  <li><span class="legend__line legend__line--dot"></span>Planned</li>
+  {flow && <li class="legend__flow"><span class="legend__disc">1</span>Flow step</li>}
+</ul>
+
+<style>
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin: 0;
+    padding: var(--space-3) 0 0;
+    list-style: none;
+    border-top: 1px solid var(--rule-soft);
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .legend li { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .legend__line { width: 1.75rem; border-top: 2px solid var(--ink); }
+  .legend__line--dash { border-top-style: dashed; }
+  .legend__line--dot { border-top: 2px dotted var(--ink-3); }
+  .legend__disc {
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: var(--flow);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 760;
+  }
+  @media (max-width: 36rem) { .legend__flow { display: none !important; } }
+</style>

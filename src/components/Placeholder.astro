@@ -1,0 +1,6 @@
+---
+/** Visible marker on any value still waiting for David's real input. */
+interface Props { show: boolean }
+const { show } = Astro.props;
+---
+{show && <span class="ph">Placeholder</span>}

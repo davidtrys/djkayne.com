@@ -1,0 +1,679 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-19T02:04:44.975Z",
+  "title": "Design System: djkayne.com",
+  "extensions": {
+    "colorMeta": {
+      "drafting-ground": {
+        "role": "neutral",
+        "displayName": "Drafting Ground",
+        "canonical": "#f2f4f7",
+        "cssVar": "--ground",
+        "tonalRamp": [
+          "oklch(15% 0.002 258.3)",
+          "oklch(26% 0.003 258.3)",
+          "oklch(37% 0.004 258.3)",
+          "oklch(48% 0.004 258.3)",
+          "oklch(60% 0.004 258.3)",
+          "oklch(72% 0.004 258.3)",
+          "oklch(84% 0.003 258.3)",
+          "oklch(95% 0.002 258.3)"
+        ]
+      },
+      "ground-dot": {
+        "role": "neutral",
+        "displayName": "Ground Dot",
+        "canonical": "#d3d9e1",
+        "cssVar": "--ground-dot",
+        "tonalRamp": [
+          "oklch(15% 0.006 255.5)",
+          "oklch(26% 0.008 255.5)",
+          "oklch(37% 0.010 255.5)",
+          "oklch(48% 0.012 255.5)",
+          "oklch(60% 0.012 255.5)",
+          "oklch(72% 0.010 255.5)",
+          "oklch(84% 0.008 255.5)",
+          "oklch(95% 0.006 255.5)"
+        ]
+      },
+      "sheet-white": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "#ffffff",
+        "cssVar": "--sheet",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(37% 0.000 89.9)",
+          "oklch(48% 0.000 89.9)",
+          "oklch(60% 0.000 89.9)",
+          "oklch(72% 0.000 89.9)",
+          "oklch(84% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "group-tint": {
+        "role": "neutral",
+        "displayName": "Group Tint",
+        "canonical": "#f5f7fa",
+        "cssVar": "--group",
+        "tonalRamp": [
+          "oklch(15% 0.002 258.3)",
+          "oklch(26% 0.003 258.3)",
+          "oklch(37% 0.003 258.3)",
+          "oklch(48% 0.004 258.3)",
+          "oklch(60% 0.004 258.3)",
+          "oklch(72% 0.004 258.3)",
+          "oklch(84% 0.003 258.3)",
+          "oklch(95% 0.002 258.3)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1c2430",
+        "cssVar": "--ink",
+        "tonalRamp": [
+          "oklch(15% 0.013 258.3)",
+          "oklch(26% 0.016 258.3)",
+          "oklch(37% 0.020 258.3)",
+          "oklch(48% 0.023 258.3)",
+          "oklch(60% 0.024 258.3)",
+          "oklch(72% 0.020 258.3)",
+          "oklch(84% 0.016 258.3)",
+          "oklch(95% 0.013 258.3)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#47515f",
+        "cssVar": "--ink-2",
+        "tonalRamp": [
+          "oklch(15% 0.013 256.8)",
+          "oklch(26% 0.017 256.8)",
+          "oklch(37% 0.020 256.8)",
+          "oklch(48% 0.024 256.8)",
+          "oklch(60% 0.025 256.8)",
+          "oklch(72% 0.021 256.8)",
+          "oklch(84% 0.017 256.8)",
+          "oklch(95% 0.013 256.8)"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#626d7c",
+        "cssVar": "--ink-3",
+        "tonalRamp": [
+          "oklch(15% 0.013 256.2)",
+          "oklch(26% 0.017 256.2)",
+          "oklch(37% 0.021 256.2)",
+          "oklch(48% 0.025 256.2)",
+          "oklch(60% 0.025 256.2)",
+          "oklch(72% 0.021 256.2)",
+          "oklch(84% 0.017 256.2)",
+          "oklch(95% 0.013 256.2)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#c7cdd6",
+        "cssVar": "--rule",
+        "tonalRamp": [
+          "oklch(15% 0.007 258.3)",
+          "oklch(26% 0.009 258.3)",
+          "oklch(37% 0.011 258.3)",
+          "oklch(48% 0.013 258.3)",
+          "oklch(60% 0.013 258.3)",
+          "oklch(72% 0.011 258.3)",
+          "oklch(84% 0.009 258.3)",
+          "oklch(95% 0.007 258.3)"
+        ]
+      },
+      "rule-soft": {
+        "role": "neutral",
+        "displayName": "Rule Soft",
+        "canonical": "#e2e6ec",
+        "cssVar": "--rule-soft",
+        "tonalRamp": [
+          "oklch(15% 0.005 258.3)",
+          "oklch(26% 0.006 258.3)",
+          "oklch(37% 0.007 258.3)",
+          "oklch(48% 0.008 258.3)",
+          "oklch(60% 0.009 258.3)",
+          "oklch(72% 0.007 258.3)",
+          "oklch(84% 0.006 258.3)",
+          "oklch(95% 0.005 258.3)"
+        ]
+      },
+      "frame": {
+        "role": "neutral",
+        "displayName": "Frame",
+        "canonical": "#9aa3af",
+        "cssVar": "--frame",
+        "tonalRamp": [
+          "oklch(15% 0.010 255.6)",
+          "oklch(26% 0.013 255.6)",
+          "oklch(37% 0.016 255.6)",
+          "oklch(48% 0.018 255.6)",
+          "oklch(60% 0.019 255.6)",
+          "oklch(72% 0.016 255.6)",
+          "oklch(84% 0.013 255.6)",
+          "oklch(95% 0.010 255.6)"
+        ]
+      },
+      "action-blue": {
+        "role": "primary",
+        "displayName": "Action Blue",
+        "canonical": "#2b6cd4",
+        "cssVar": "--action",
+        "tonalRamp": [
+          "oklch(15% 0.085 259.6)",
+          "oklch(26% 0.109 259.6)",
+          "oklch(37% 0.134 259.6)",
+          "oklch(48% 0.158 259.6)",
+          "oklch(60% 0.162 259.6)",
+          "oklch(72% 0.136 259.6)",
+          "oklch(84% 0.109 259.6)",
+          "oklch(95% 0.085 259.6)"
+        ]
+      },
+      "action-blue-deep": {
+        "role": "primary",
+        "displayName": "Action Blue Deep",
+        "canonical": "#1f56b0",
+        "cssVar": "--action-deep",
+        "tonalRamp": [
+          "oklch(15% 0.076 260.0)",
+          "oklch(26% 0.098 260.0)",
+          "oklch(37% 0.119 260.0)",
+          "oklch(48% 0.141 260.0)",
+          "oklch(60% 0.145 260.0)",
+          "oklch(72% 0.121 260.0)",
+          "oklch(84% 0.098 260.0)",
+          "oklch(95% 0.076 260.0)"
+        ]
+      },
+      "action-wash": {
+        "role": "primary",
+        "displayName": "Action Wash",
+        "canonical": "#e8f0fc",
+        "cssVar": "--action-wash",
+        "tonalRamp": [
+          "oklch(15% 0.009 258.4)",
+          "oklch(26% 0.012 258.4)",
+          "oklch(37% 0.014 258.4)",
+          "oklch(48% 0.017 258.4)",
+          "oklch(60% 0.017 258.4)",
+          "oklch(72% 0.014 258.4)",
+          "oklch(84% 0.012 258.4)",
+          "oklch(95% 0.009 258.4)"
+        ]
+      },
+      "flow-orange": {
+        "role": "secondary",
+        "displayName": "Flow Orange",
+        "canonical": "#b35a00",
+        "cssVar": "--flow",
+        "tonalRamp": [
+          "oklch(15% 0.069 54.2)",
+          "oklch(26% 0.089 54.2)",
+          "oklch(37% 0.109 54.2)",
+          "oklch(48% 0.129 54.2)",
+          "oklch(60% 0.132 54.2)",
+          "oklch(72% 0.111 54.2)",
+          "oklch(84% 0.089 54.2)",
+          "oklch(95% 0.069 54.2)"
+        ]
+      },
+      "flow-orange-bright": {
+        "role": "secondary",
+        "displayName": "Flow Orange Bright",
+        "canonical": "#d97a00",
+        "cssVar": "--flow-bright",
+        "tonalRamp": [
+          "oklch(15% 0.077 60.3)",
+          "oklch(26% 0.099 60.3)",
+          "oklch(37% 0.121 60.3)",
+          "oklch(48% 0.143 60.3)",
+          "oklch(60% 0.147 60.3)",
+          "oklch(72% 0.123 60.3)",
+          "oklch(84% 0.099 60.3)",
+          "oklch(95% 0.077 60.3)"
+        ]
+      },
+      "flow-wash": {
+        "role": "secondary",
+        "displayName": "Flow Wash",
+        "canonical": "#fdf0e2",
+        "cssVar": "--flow-wash",
+        "tonalRamp": [
+          "oklch(15% 0.011 69.6)",
+          "oklch(26% 0.015 69.6)",
+          "oklch(37% 0.018 69.6)",
+          "oklch(48% 0.021 69.6)",
+          "oklch(60% 0.022 69.6)",
+          "oklch(72% 0.018 69.6)",
+          "oklch(84% 0.015 69.6)",
+          "oklch(95% 0.011 69.6)"
+        ]
+      },
+      "chart-slate": {
+        "role": "tertiary",
+        "displayName": "Chart Slate (mock chart only)",
+        "canonical": "#3d5a78",
+        "cssVar": null,
+        "tonalRamp": [
+          "oklch(15% 0.030 250.1)",
+          "oklch(26% 0.038 250.1)",
+          "oklch(37% 0.046 250.1)",
+          "oklch(48% 0.055 250.1)",
+          "oklch(60% 0.056 250.1)",
+          "oklch(72% 0.047 250.1)",
+          "oklch(84% 0.038 250.1)",
+          "oklch(95% 0.030 250.1)"
+        ]
+      },
+      "chart-good": {
+        "role": "tertiary",
+        "displayName": "Chart Good (mock chart only)",
+        "canonical": "#1d7a3c",
+        "cssVar": "--good",
+        "tonalRamp": [
+          "oklch(15% 0.063 149.8)",
+          "oklch(26% 0.081 149.8)",
+          "oklch(37% 0.098 149.8)",
+          "oklch(48% 0.116 149.8)",
+          "oklch(60% 0.120 149.8)",
+          "oklch(72% 0.100 149.8)",
+          "oklch(84% 0.081 149.8)",
+          "oklch(95% 0.063 149.8)"
+        ]
+      },
+      "chart-warn": {
+        "role": "tertiary",
+        "displayName": "Chart Warn (mock chart only)",
+        "canonical": "#fab219",
+        "cssVar": "--warn",
+        "tonalRamp": [
+          "oklch(15% 0.081 78.5)",
+          "oklch(26% 0.104 78.5)",
+          "oklch(37% 0.127 78.5)",
+          "oklch(48% 0.150 78.5)",
+          "oklch(60% 0.154 78.5)",
+          "oklch(72% 0.129 78.5)",
+          "oklch(84% 0.104 78.5)",
+          "oklch(95% 0.081 78.5)"
+        ]
+      },
+      "mark-wash": {
+        "role": "scoped-marker",
+        "displayName": "Mark Wash (placeholders and drafts only)",
+        "canonical": "#fff7d6",
+        "cssVar": "--mark-wash",
+        "tonalRamp": [
+          "oklch(15% 0.021 95.8)",
+          "oklch(26% 0.028 95.8)",
+          "oklch(37% 0.034 95.8)",
+          "oklch(48% 0.040 95.8)",
+          "oklch(60% 0.041 95.8)",
+          "oklch(72% 0.034 95.8)",
+          "oklch(84% 0.028 95.8)",
+          "oklch(95% 0.021 95.8)"
+        ]
+      },
+      "mark-rule": {
+        "role": "scoped-marker",
+        "displayName": "Mark Rule (placeholders and drafts only)",
+        "canonical": "#c9a227",
+        "cssVar": "--mark-rule",
+        "tonalRamp": [
+          "oklch(15% 0.068 89.7)",
+          "oklch(26% 0.087 89.7)",
+          "oklch(37% 0.106 89.7)",
+          "oklch(48% 0.126 89.7)",
+          "oklch(60% 0.129 89.7)",
+          "oklch(72% 0.108 89.7)",
+          "oklch(84% 0.087 89.7)",
+          "oklch(95% 0.068 89.7)"
+        ]
+      },
+      "mark-ink": {
+        "role": "scoped-marker",
+        "displayName": "Mark Ink (placeholders, drafts, warn flag icon)",
+        "canonical": "#5c4500",
+        "cssVar": "--mark-ink",
+        "tonalRamp": [
+          "oklch(15% 0.041 86.9)",
+          "oklch(26% 0.052 86.9)",
+          "oklch(37% 0.064 86.9)",
+          "oklch(48% 0.075 86.9)",
+          "oklch(60% 0.077 86.9)",
+          "oklch(72% 0.065 86.9)",
+          "oklch(84% 0.052 86.9)",
+          "oklch(95% 0.041 86.9)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page h1. Archivo at 800 weight and 118% width. The Home lead uses clamp(2.6rem, 1.7rem + 2.4vw, 3.75rem) at line-height 0.98."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Sheet titles and section headings. The default for h1 to h4 is 760 at 112% with balanced wrapping."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Headline under the name, About lede."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Register rows, note titles, chart and section h3s."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text, tabular figures, 46 to 72ch."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Table cells, title-block values, nav links, legend, step captions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Condensed caps that name a field, cell, column, or group. Never a decorative kicker."
+      },
+      "node-label": {
+        "displayName": "Node label",
+        "purpose": "Diagram component name, sized with a container-query clamp."
+      },
+      "node-sub": {
+        "displayName": "Node sub-label",
+        "purpose": "Diagram component detail. Hidden below a 42rem container width, except on roomy drawings (smallest box at least 20% of the drawing width), which keep it until list mode at 34rem."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-rest",
+        "value": "0 1px 2px rgb(28 36 48 / 0.05), 0 10px 30px -12px rgb(28 36 48 / 0.16)",
+        "purpose": "Only on sheets resting on the drafting ground."
+      },
+      {
+        "name": "live-glow",
+        "value": "0 0 0 3px #fdf0e2, 0 6px 18px -6px rgb(179 90 0 / 0.45)",
+        "purpose": "The live diagram node during flow playback."
+      },
+      {
+        "name": "live-ring",
+        "value": "0 0 0 3px #fdf0e2",
+        "purpose": "A new scripted-chat message."
+      },
+      {
+        "name": "disc-knockout",
+        "value": "0 0 0 3px #ffffff",
+        "purpose": "Separates a flow disc from the wire under it."
+      },
+      {
+        "name": "list-disc-knockout",
+        "value": "0 0 0 2px #ffffff",
+        "purpose": "Step disc riding the connector in mobile list mode."
+      },
+      {
+        "name": "tooltip",
+        "value": "0 4px 12px -4px rgb(28 36 48 / 0.4)",
+        "purpose": "Mock chart tooltip only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All state transitions."
+      },
+      {
+        "name": "state-fast",
+        "value": "160ms",
+        "purpose": "Buttons, links, nav, step rows, bar dimming."
+      },
+      {
+        "name": "state-node",
+        "value": "180-240ms",
+        "purpose": "Node fill, border, and glow, and wire stroke changes."
+      },
+      {
+        "name": "state-chat",
+        "value": "320ms",
+        "purpose": "Chat message arrival (opacity, 4px rise, ring)."
+      },
+      {
+        "name": "flow-travel",
+        "value": "stroke-dasharray 9 7; stroke-dashoffset to -32 over 900ms linear infinite",
+        "purpose": "The live wire. This is the only looping motion, and it is orange."
+      },
+      {
+        "name": "flow-step",
+        "value": "1700ms",
+        "purpose": "How long each flow step holds during playback."
+      },
+      {
+        "name": "autoplay",
+        "value": "once, 600ms after 55% of the drawing is in view",
+        "purpose": "The Home drawing plays once, then waits. Skipped entirely under prefers-reduced-motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition durations 0.01ms",
+        "purpose": "Manual stepping still shows the live state, but nothing travels."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "diagram-compact (container; sub-labels hide unless roomy)",
+        "value": "42rem"
+      },
+      {
+        "name": "diagram-list (container)",
+        "value": "34rem"
+      },
+      {
+        "name": "legend-flow-hide",
+        "value": "36rem"
+      },
+      {
+        "name": "nav-stack / spec-stack",
+        "value": "40rem"
+      },
+      {
+        "name": "sheet-padding",
+        "value": "48rem"
+      },
+      {
+        "name": "mock-single-column / projects-note-row-stack",
+        "value": "52rem"
+      },
+      {
+        "name": "about-contact-stack / projects-index-unstick",
+        "value": "60rem"
+      },
+      {
+        "name": "home-lead-stack / atlas-chat-beside",
+        "value": "64rem"
+      }
+    ],
+    "strokes": [
+      {
+        "name": "hairline",
+        "value": "1px",
+        "purpose": "Sheet frame, rules, title-block dividers."
+      },
+      {
+        "name": "group-boundary",
+        "value": "1.25px, stroke-dasharray 16 4 2 4, Frame",
+        "purpose": "Group boundaries. Dash-dot because dashes are reserved for status."
+      },
+      {
+        "name": "component",
+        "value": "2px",
+        "purpose": "Nodes, wires, buttons."
+      },
+      {
+        "name": "status-line",
+        "value": "2.5px solid / dashed / dotted",
+        "purpose": "Status chip swatch."
+      },
+      {
+        "name": "wire-progress",
+        "value": "stroke-dasharray 8 6",
+        "purpose": "In-progress connector."
+      },
+      {
+        "name": "wire-planned",
+        "value": "stroke-dasharray 1.5 6, Ink 3",
+        "purpose": "Planned connector."
+      }
+    ],
+    "background": {
+      "value": "radial-gradient(circle at 1px 1px, #d3d9e1 1px, transparent 1.4px) 0 0 / 16px 16px, #f2f4f7",
+      "purpose": "The drafting ground dot grid."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Filled blue action, used for the main contact call to action.",
+      "html": "<a class=\"ds-btn\" href=\"#\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/></svg>Email David</a>",
+      "css": ".ds-btn{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);display:inline-flex;align-items:center;gap:.55em;min-height:2.875rem;padding:.6rem 1.15rem;border:2px solid var(--action,#2b6cd4);border-radius:3px;background:var(--action,#2b6cd4);color:#fff;font-size:1rem;font-weight:650;font-stretch:100%;line-height:1.2;text-decoration:none;transition:background-color 160ms cubic-bezier(.16,1,.3,1),border-color 160ms cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:var(--action-deep,#1f56b0);border-color:var(--action-deep,#1f56b0)}.ds-btn:focus-visible{outline:2px solid var(--action,#2b6cd4);outline-offset:3px}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action with a blue outline, such as Resume or Play the flow.",
+      "html": "<a class=\"ds-btn-line\" href=\"#\">Open the resume</a>",
+      "css": ".ds-btn-line{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);display:inline-flex;align-items:center;gap:.55em;min-height:2.875rem;padding:.6rem 1.15rem;border:2px solid var(--action,#2b6cd4);border-radius:3px;background:transparent;color:var(--action,#2b6cd4);font-size:1rem;font-weight:650;line-height:1.2;text-decoration:none;transition:background-color 160ms cubic-bezier(.16,1,.3,1),color 160ms cubic-bezier(.16,1,.3,1)}.ds-btn-line:hover{background:var(--action-wash,#e8f0fc);color:var(--action-deep,#1f56b0)}.ds-btn-line:focus-visible{outline:2px solid var(--action,#2b6cd4);outline-offset:3px}"
+    },
+    {
+      "name": "Title-block Nav",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "The site nav as a ruled title-block bar, with the current page inverted to ink.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav__name\" href=\"#\"><span class=\"ds-nav__mark\">David Kayne</span><span class=\"ds-label\">djkayne.com</span></a><a class=\"ds-nav__a\" aria-current=\"page\" href=\"#\">Home</a><a class=\"ds-nav__a\" href=\"#\">Projects</a><a class=\"ds-nav__a\" href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);display:flex;align-items:stretch;background:#fff;border:1px solid #9aa3af}.ds-nav__name{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:.5rem 1rem;margin-right:auto;color:#1c2430;text-decoration:none}.ds-nav__mark{font-weight:780;font-stretch:118%;font-size:1rem;line-height:1.1}.ds-label{font-size:.75rem;font-weight:640;font-stretch:78%;letter-spacing:.07em;text-transform:uppercase;color:#626d7c}.ds-nav__a{display:flex;align-items:center;padding:.75rem 1.5rem;border-left:1px solid #c7cdd6;color:#1c2430;font-weight:600;font-size:.875rem;text-decoration:none;transition:background-color 160ms cubic-bezier(.16,1,.3,1)}.ds-nav__a:hover{background:#f5f7fa}.ds-nav__a[aria-current=page]{background:#1c2430;color:#fff}.ds-nav__a:focus-visible{outline:2px solid #2b6cd4;outline-offset:-2px}"
+    },
+    {
+      "name": "Diagram Node",
+      "kind": "custom",
+      "refersTo": "diagram-node",
+      "description": "Ink component boxes in three statuses: running (solid), in progress (dashed), planned (dotted and ghosted), plus the live flow state.",
+      "html": "<div class=\"ds-nodes\"><button class=\"ds-node\">Ingest<span class=\"ds-node__sub\">Running</span></button><button class=\"ds-node ds-node--progress\">Dashboard<span class=\"ds-node__sub\">In progress</span></button><button class=\"ds-node ds-node--planned\">Alerts<span class=\"ds-node__sub\">Planned</span></button><button class=\"ds-node ds-node--live\">Live step<span class=\"ds-node__sub\">Flow</span></button></div>",
+      "css": ".ds-nodes{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);display:flex;flex-wrap:wrap;gap:1rem}.ds-node{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:9rem;padding:.6rem .8rem;border:2px solid #1c2430;border-radius:3px;background:#fff;color:#1c2430;font:inherit;font-size:1rem;font-weight:700;font-stretch:96%;line-height:1.15;text-align:left;cursor:pointer;transition:background-color 180ms cubic-bezier(.16,1,.3,1),box-shadow 240ms cubic-bezier(.16,1,.3,1)}.ds-node:hover{background:#e8f0fc}.ds-node:focus-visible{outline:2px solid #2b6cd4;outline-offset:2px}.ds-node:active{background:#1c2430;color:#fff}.ds-node__sub{font-size:.875rem;font-weight:500;font-stretch:88%;color:#47515f}.ds-node:active .ds-node__sub{color:#c9d0da}.ds-node--progress{border-style:dashed}.ds-node--planned{border:2px dotted #626d7c;color:#47515f}.ds-node--live{border-color:#d97a00;box-shadow:0 0 0 3px #fdf0e2,0 6px 18px -6px rgb(179 90 0 / .45)}"
+    },
+    {
+      "name": "Flow Wire and Disc",
+      "kind": "custom",
+      "refersTo": "flow-disc",
+      "description": "An orthogonal connector with an orange numbered disc. When live, the wire turns bright orange and its dashes travel.",
+      "html": "<svg class=\"ds-wire\" viewBox=\"0 0 240 60\" width=\"240\" height=\"60\" aria-hidden=\"true\"><defs><marker id=\"dsa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#d97a00\"/></marker></defs><path class=\"ds-wire__p\" d=\"M10 20 H120 V45 H230\" marker-end=\"url(#dsa)\"/><circle cx=\"65\" cy=\"20\" r=\"12\" fill=\"#b35a00\" stroke=\"#fff\" stroke-width=\"3\"/><text x=\"65\" y=\"24\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"760\" fill=\"#fff\">1</text></svg>",
+      "css": ".ds-wire{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);overflow:visible}.ds-wire__p{fill:none;stroke:#d97a00;stroke-width:3;stroke-dasharray:9 7;animation:ds-travel 900ms linear infinite}@keyframes ds-travel{to{stroke-dashoffset:-32}}@media (prefers-reduced-motion:reduce){.ds-wire__p{animation:none}}"
+    },
+    {
+      "name": "Status and Legend",
+      "kind": "chip",
+      "refersTo": "status",
+      "description": "Status drawn by line pattern, never by colour.",
+      "html": "<ul class=\"ds-legend\"><li><span class=\"ds-line\"></span>Running</li><li><span class=\"ds-line ds-line--dash\"></span>In progress</li><li><span class=\"ds-line ds-line--dot\"></span>Planned</li><li><span class=\"ds-disc\">1</span>Flow step</li></ul>",
+      "css": ".ds-legend{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:0;padding:.75rem 0 0;list-style:none;border-top:1px solid #e2e6ec;font-size:.875rem;color:#47515f}.ds-legend li{display:inline-flex;align-items:center;gap:.5rem}.ds-line{width:1.75rem;border-top:2.5px solid #1c2430}.ds-line--dash{border-top-style:dashed}.ds-line--dot{border-top:2.5px dotted #626d7c}.ds-disc{display:grid;place-items:center;width:1.25rem;height:1.25rem;border-radius:50%;background:#b35a00;color:#fff;font-size:.6875rem;font-weight:760}"
+    },
+    {
+      "name": "Title Block",
+      "kind": "card",
+      "refersTo": "titleblock-cell",
+      "description": "The ruled label/value strip that closes every sheet: Sheet, Drawing, sheet cells, Drawn by, Revised.",
+      "html": "<dl class=\"ds-tb\"><div><dt class=\"ds-tb__k\">Sheet</dt><dd>1 of 4</dd></div><div><dt class=\"ds-tb__k\">Status</dt><dd>In use since July 2026</dd></div><div><dt class=\"ds-tb__k\">Capacity</dt><dd>Up to ~200 a day</dd></div><div><dt class=\"ds-tb__k\">Full sheet</dt><dd><a href=\"#\">Open the drawing set</a></dd></div></dl>",
+      "css": ".ds-tb{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));border:1px solid #1c2430;background:#fff;font-variant-numeric:tabular-nums}.ds-tb>div{padding:.75rem 1rem;border-left:1px solid #c7cdd6}.ds-tb>div:first-child{border-left:0;background:#f5f7fa}.ds-tb__k{display:block;margin-bottom:2px;font-size:.75rem;font-weight:640;font-stretch:78%;letter-spacing:.07em;text-transform:uppercase;color:#626d7c}.ds-tb dd{margin:0;font-size:.875rem;font-weight:560;line-height:1.35;color:#1c2430}.ds-tb a{color:#2b6cd4;font-weight:650;text-underline-offset:.2em}.ds-tb a:hover{color:#1f56b0;text-decoration-thickness:2px}.ds-tb a:focus-visible{outline:2px solid #2b6cd4;outline-offset:3px}"
+    },
+    {
+      "name": "Note Panel with Steps",
+      "kind": "card",
+      "refersTo": "note-panel",
+      "description": "The panel where the selected component's note appears, with a numbered step list beneath it.",
+      "html": "<div class=\"ds-dn\"><div class=\"ds-note\"><p class=\"ds-note__t\">Ingest service</p><p class=\"ds-note__b\">Reads each calibration run as it lands and writes it to the store.</p></div><ol class=\"ds-steps\"><li><button class=\"ds-step\" aria-current=\"step\"><span class=\"ds-n\">1</span>Run lands</button></li><li><button class=\"ds-step\"><span class=\"ds-n\">2</span>Results stored</button></li></ol></div>",
+      "css": ".ds-dn{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);display:grid;gap:1.5rem;max-width:22rem}.ds-note{padding:.75rem 1rem 1rem;background:#f5f7fa;border:1px solid #c7cdd6;border-radius:3px}.ds-note__t{margin:0;font-weight:720;font-stretch:104%;font-size:1.25rem;line-height:1.2;color:#1c2430}.ds-note__b{margin:.25rem 0 0;color:#47515f}.ds-steps{margin:0;padding:0;list-style:none;border-top:1px solid #e2e6ec}.ds-steps li{border-bottom:1px solid #e2e6ec}.ds-step{display:grid;grid-template-columns:1.5rem 1fr;gap:.75rem;align-items:start;width:100%;padding:.5rem .25rem;border:0;background:none;color:#1c2430;font:inherit;font-size:.875rem;text-align:left;cursor:pointer;transition:background-color 160ms cubic-bezier(.16,1,.3,1)}.ds-step:hover{background:#f5f7fa}.ds-step:focus-visible{outline:2px solid #2b6cd4;outline-offset:2px}.ds-n{display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;border:1.5px solid #b35a00;color:#b35a00;font-size:.75rem;font-weight:760}.ds-step[aria-current=step]{background:#fdf0e2}.ds-step[aria-current=step] .ds-n{background:#b35a00;color:#fff}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Reference Architecture Sheet",
+    "overview": "Every page is a drawing a Solutions Architect would hand a customer. White sheets lie on a cool drafting ground with a faint dot grid. Each sheet holds boxed ink components, orthogonal connectors with arrowheads, numbered flow, a legend, and a ruled title block along its bottom edge. The register is technical and calm, close to a published reference architecture. The work reads as engineering, not as marketing.\n\nHierarchy comes from line weight and ruling, not from colour. Ink carries structure. Two accents have fixed jobs: orange marks the flow and is the only colour that ever animates, and blue marks what you can act on. Status is drawn with line patterns, so a project's state reads correctly in greyscale, in forced-colours mode, and for colour-blind visitors.\n\nThe system is dense but set in columns, like a timetable. Text sits in ruled label/value rows (title blocks, spec rows, registers), and every figure carries its unit and qualifier. One typeface family does all the work. Archivo's width axis moves from expanded for display to condensed for drawing labels.",
+    "keyCharacteristics": [
+      "White sheets with a hairline frame on a dotted drafting ground.",
+      "Ink components with 2px strokes and tight 3px corners.",
+      "Status by line pattern: solid is running, dashed is in progress, dotted and ghosted is planned.",
+      "Orange numbered discs for flow steps. Orange is the only thing that moves.",
+      "Blue is used for actions and nothing else.",
+      "A title-block strip closes every sheet.",
+      "One variable family (Archivo). Width carries the role, and figures are tabular throughout."
+    ],
+    "rules": [
+      {
+        "name": "The One Moving Colour Rule",
+        "body": "Orange is the only thing that moves. Wire travel, the live node, the live disc, and the arrival of a new chat message are all orange. Nothing in ink or blue animates beyond a 160 to 240ms state transition.",
+        "section": "colors"
+      },
+      {
+        "name": "The Action Only Rule",
+        "body": "Blue appears only where a click or tap does something: buttons, links, and the focus ring. If it is blue, it is interactive.",
+        "section": "colors"
+      },
+      {
+        "name": "The Status Is Drawn Rule",
+        "body": "Status is never colour alone. Running is a solid 2 to 2.5px ink line. In progress is the same line dashed. Planned is dotted in Ink 3, and its box text drops to Ink 2. The same three patterns appear on diagram nodes, wires, the Status chip, and the Legend.",
+        "section": "colors"
+      },
+      {
+        "name": "The Width Carries Role Rule",
+        "body": "Change the role by changing width, not by adding a second family. Expanded (112 to 118%) is for titles. 100% is for reading. Condensed (78 to 96%) is for drawing labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Labels Name Fields Rule",
+        "body": "Condensed caps label a field, cell, column, or group that has a value beside or below it. They are never a decorative kicker above a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper On A Table Rule",
+        "body": "Only the sheet casts a resting shadow. Anything else that lifts is lit by the flow and is temporary.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Reserved Dash Rule",
+        "body": "Dashes belong to status. Group boundaries therefore use a long dash-dot SVG stroke (`16 4 2 4`) in Frame over a Group Tint fill, a pattern no status uses.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** draw status with line pattern: solid for running, dashed for in progress, dotted Ink 3 for planned. Use the same patterns on nodes, wires, the Status chip, and the Legend.",
+      "**Do** keep blue for things that act: buttons, links, focus.",
+      "**Do** keep motion orange and tied to the flow. Play once, then wait.",
+      "**Do** close every sheet with a title-block strip of label/value cells.",
+      "**Do** use the dash-dot `16 4 2 4` Frame stroke for group boundaries.",
+      "**Do** change type role by changing Archivo's width and weight, with tabular figures on.",
+      "**Do** give every figure its unit and qualifier (\"Up to ~200 calibrations a day\").",
+      "**Do** give every drawing, chart, and chat a text equivalent that carries the same facts."
+    ],
+    "donts": [
+      "**Don't** convey status with colour alone, or introduce green, amber, or red status chips outside the mock chart.",
+      "**Don't** use dashed strokes for anything except in-progress status.",
+      "**Don't** animate anything in ink or blue, or loop the flow without the visitor asking.",
+      "**Don't** put a resting shadow on anything except a sheet.",
+      "**Don't** add a second typeface family.",
+      "**Don't** set condensed caps as a decorative kicker above a heading. Labels name a field that has a value.",
+      "**Don't** let chart colours (Chart Slate, Chart Good, Chart Warn) leave the mock dashboard.",
+      "**Don't** use marker yellow for anything but placeholders, drafts, and mock stamps. Don't set orange as plain text outside the flow markers (discs and step rings)."
+    ]
+  }
+}
