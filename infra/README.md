@@ -6,7 +6,7 @@ Terraform for djkayne.com:
 - a CloudFront distribution (HTTPS, HTTP/3, security headers, `www` → apex redirect, directory-index rewrite, `404.html`)
 - an ACM certificate validated through Route 53
 - Route 53 alias records for the apex and `www`
-- an IAM role that only GitHub Actions on `davidtrys/djkayne.com`'s `main` branch can assume, allowed only to write this bucket and clear this distribution's cache
+- an IAM role that only GitHub Actions jobs in the `production` environment of `davidtrys/djkayne.com` can assume, allowed only to write this bucket and clear this distribution's cache. The `production` environment only accepts deploys from `main`; see "Lock the environment to main" below.
 
 Day-to-day site edits never touch this folder. Run it once to set up, and again only when the infrastructure itself changes.
 
@@ -36,6 +36,15 @@ Give the deploy workflow the three outputs as repository variables. They're not 
 gh variable set AWS_ROLE_ARN               --repo davidtrys/djkayne.com --body "$(terraform output -raw deploy_role_arn)"
 gh variable set S3_BUCKET                  --repo davidtrys/djkayne.com --body "$(terraform output -raw s3_bucket)"
 gh variable set CLOUDFRONT_DISTRIBUTION_ID --repo davidtrys/djkayne.com --body "$(terraform output -raw cloudfront_distribution_id)"
+```
+
+### Lock the environment to main
+
+The deploy job runs in the GitHub environment `production`, and the AWS role trusts that environment. Restrict it to `main` so no other branch can deploy:
+
+```sh
+gh api -X PUT repos/davidtrys/djkayne.com/environments/production -F "deployment_branch_policy[protected_branches]=false" -F "deployment_branch_policy[custom_branch_policies]=true"
+gh api -X POST repos/davidtrys/djkayne.com/environments/production/deployment-branch-policies -f name=main -f type=branch
 ```
 
 Then go to Actions → Deploy → Run workflow, or push to `main`.

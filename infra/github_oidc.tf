@@ -1,6 +1,8 @@
-# Lets GitHub Actions deploy without stored AWS keys. Only workflows on
-# var.deploy_branch of var.github_repo can assume the role, and the role can
-# only write this one bucket and clear this one distribution's cache.
+# Lets GitHub Actions deploy without stored AWS keys. Only jobs running in the
+# var.deploy_environment environment of var.github_repo can assume the role
+# (GitHub then sets the token subject to repo:<repo>:environment:<name>), and
+# that environment only accepts the main branch. The role can only write this
+# one bucket and clear this one distribution's cache.
 
 resource "aws_iam_openid_connect_provider" "github" {
   count          = var.create_github_oidc_provider ? 1 : 0
@@ -37,7 +39,7 @@ data "aws_iam_policy_document" "deploy_trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_repo}:ref:refs/heads/${var.deploy_branch}"]
+      values   = ["repo:${var.github_repo}:environment:${var.deploy_environment}"]
     }
   }
 }

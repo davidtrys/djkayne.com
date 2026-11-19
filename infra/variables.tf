@@ -10,10 +10,10 @@ variable "github_repo" {
   default     = "davidtrys/djkayne.com"
 }
 
-variable "deploy_branch" {
-  description = "Only workflows running on this branch can assume the deploy role."
+variable "deploy_environment" {
+  description = "GitHub environment the deploy job runs in. Its deployment branch policy limits it to main."
   type        = string
-  default     = "main"
+  default     = "production"
 }
 
 variable "create_github_oidc_provider" {
