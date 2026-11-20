@@ -52,6 +52,22 @@
           "oklch(95% 0.000 89.9)"
         ]
       },
+      "sheet-2": {
+        "role": "neutral",
+        "displayName": "Sheet 2 (secondary text on ink)",
+        "canonical": "#c9d0da",
+        "cssVar": "--sheet-2",
+        "tonalRamp": [
+          "oklch(15% 0.009 257.2)",
+          "oklch(26% 0.011 257.2)",
+          "oklch(37% 0.013 257.2)",
+          "oklch(48% 0.015 257.2)",
+          "oklch(60% 0.016 257.2)",
+          "oklch(72% 0.016 257.2)",
+          "oklch(84% 0.016 257.2)",
+          "oklch(95% 0.012 257.2)"
+        ]
+      },
       "group-tint": {
         "role": "neutral",
         "displayName": "Group Tint",

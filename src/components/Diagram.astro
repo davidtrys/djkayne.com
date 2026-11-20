@@ -72,13 +72,13 @@ const meta = d.nodes.map((n, i) => {
     <svg class="dg__wires" viewBox={`0 0 ${d.width} ${d.height}`} aria-hidden="true" focusable="false">
       <defs>
         <marker id={`${uid}-a`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-          <path d="M0 0 L10 5 L0 10 z" fill="#1c2430" />
+          <path class="dg__mk" d="M0 0 L10 5 L0 10 z" />
         </marker>
         <marker id={`${uid}-ag`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-          <path d="M0 0 L10 5 L0 10 z" fill="#626d7c" />
+          <path class="dg__mk dg__mk--ghost" d="M0 0 L10 5 L0 10 z" />
         </marker>
         <marker id={`${uid}-al`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-          <path d="M0 0 L10 5 L0 10 z" fill="#d97a00" />
+          <path class="dg__mk dg__mk--live" d="M0 0 L10 5 L0 10 z" />
         </marker>
       </defs>
       {d.groups?.map((g) => (
@@ -166,6 +166,9 @@ const meta = d.nodes.map((n, i) => {
   }
 
   .dg__wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .dg__mk { fill: var(--ink); }
+  .dg__mk--ghost { fill: var(--ink-3); }
+  .dg__mk--live { fill: var(--flow-bright); }
   .dg__wire {
     fill: none;
     stroke: var(--ink);
@@ -204,7 +207,7 @@ const meta = d.nodes.map((n, i) => {
   .dg__node--progress { border-style: dashed; }
   .dg__node--planned { border: 2px dotted var(--ink-3); color: var(--ink-2); }
   .dg__node[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
-  .dg__node[aria-pressed='true'] .dg__sub { color: #c9d0da; }
+  .dg__node[aria-pressed='true'] .dg__sub { color: var(--sheet-2); }
   .dg__node.is-live {
     border-color: var(--flow-bright);
     box-shadow: 0 0 0 3px var(--flow-wash), 0 6px 18px -6px rgb(179 90 0 / 0.45);
@@ -234,7 +237,7 @@ const meta = d.nodes.map((n, i) => {
     height: 1.5rem;
     border-radius: 50%;
     background: var(--flow);
-    color: #fff;
+    color: var(--sheet);
     font-size: 0.75rem;
     font-weight: 760;
     box-shadow: 0 0 0 3px var(--sheet);
@@ -242,7 +245,7 @@ const meta = d.nodes.map((n, i) => {
     transition: transform 280ms var(--ease-out), background-color 200ms var(--ease-out);
     pointer-events: none;
   }
-  .dg__disc.is-live { transform: translate(-50%, -50%) scale(1.25); background: var(--flow-bright); }
+  .dg__disc.is-live { transform: translate(-50%, -50%) scale(1.25); box-shadow: 0 0 0 3px var(--sheet), 0 0 0 6px var(--flow-wash); }
 
   @container dg (min-width: 34.01rem) and (max-width: 42rem) {
     .dg:not(.dg--roomy) .dg__sub { display: none; }
@@ -299,7 +302,7 @@ const meta = d.nodes.map((n, i) => {
       box-shadow: 0 0 0 2px var(--sheet);
       border-radius: 50%;
       background: var(--flow);
-      color: #fff;
+      color: var(--sheet);
       font-size: 0.75rem;
       font-weight: 760;
     }
@@ -312,7 +315,7 @@ const meta = d.nodes.map((n, i) => {
       height: 1.125rem;
       border-radius: 50%;
       background: var(--flow);
-      color: #fff;
+      color: var(--sheet);
       font-size: 0.75rem;
       font-weight: 760;
     }
@@ -322,7 +325,10 @@ const meta = d.nodes.map((n, i) => {
   }
 
   @media (forced-colors: active) {
-    .dg__wire { stroke: CanvasText; }
+    .dg__wire, .dg__wire--planned { stroke: CanvasText; }
+    .dg__wire.is-live { stroke: Highlight; }
+    .dg__mk, .dg__mk--ghost { fill: CanvasText; }
+    .dg__mk--live { fill: Highlight; }
     .dg__node.is-live { outline: 3px solid Highlight; }
   }
 </style>
