@@ -27,7 +27,7 @@ const hasSteps = !!d.steps?.length;
         </button>
     </div>
     )}
-    <div aria-live="polite">
+    <div aria-live="polite" data-note-live>
       <p class="dn__title" data-note-title hidden></p>
       <p class="dn__body" data-note-body data-hint={hint}>{hint}</p>
     </div>
@@ -120,5 +120,5 @@ const hasSteps = !!d.steps?.length;
     transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
   }
   .dn__step[aria-current='step'] { background: var(--flow-wash); }
-  .dn__step[aria-current='step'] .dn__n { background: var(--flow); color: #fff; }
+  .dn__step[aria-current='step'] .dn__n { background: var(--flow); color: var(--sheet); }
 </style>

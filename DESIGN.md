@@ -5,6 +5,7 @@ colors:
   drafting-ground: "#f2f4f7"
   ground-dot: "#d3d9e1"
   sheet-white: "#ffffff"
+  sheet-2: "#c9d0da"
   group-tint: "#f5f7fa"
   ink: "#1c2430"
   ink-2: "#47515f"
@@ -194,11 +195,12 @@ A cool, nearly monochrome drafting palette with two accents that each have one j
 
 ### Secondary
 - **Flow Orange** (`flow-orange`): numbered flow discs on the drawing, in the mobile component list, and in step lists, plus the legend's "Flow step" swatch. White numerals sit on it.
-- **Flow Orange Bright** (`flow-orange-bright`): the live state. The travelling wire, the live node's border, the live disc, and the arrowheads of a live wire. **Flow Wash** (`flow-wash`) is the halo around a live node or a new chat message, and the background of the current step.
+- **Flow Orange Bright** (`flow-orange-bright`): the live state. The travelling wire, the live node's border, and the arrowheads of a live wire. It never sits under text: the live disc stays Flow Orange and is marked by its scale and a Flow Wash ring. **Flow Wash** (`flow-wash`) is the halo around a live node or a new chat message, and the background of the current step.
 
 ### Neutral
 - **Drafting Ground** (`drafting-ground`) with **Ground Dot** (`ground-dot`): the page background. It carries a 1px dot every 16px.
-- **Sheet White** (`sheet-white`): every sheet, the nav bar, the diagram nodes, and the mock panels.
+- **Sheet White** (`sheet-white`): every sheet, the nav bar, the diagram nodes, and the mock panels. It is also the text colour on ink, blue, and orange fills (buttons, flow discs, the selected state).
+- **Sheet 2** (`sheet-2`): secondary text knocked out of an ink fill: a selected node's sub-label and the current project's status in the Projects index.
 - **Group Tint** (`group-tint`): fills group boundaries, the note panel, sidebars, the current title-block cell, and hover rows.
 - **Ink** (`ink`): text, component strokes, connectors, heavy 2px rules above specs and tables, and the selected or current state (inverted fill).
 - **Ink 2** (`ink-2`): secondary text, intros, sub-labels, and table cells.

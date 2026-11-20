@@ -19,6 +19,9 @@ function setup(fig: HTMLElement) {
   const notes = document.querySelector<HTMLElement>(`[data-notes-for="${id}"]`);
   const noteTitle = notes?.querySelector<HTMLElement>('[data-note-title]');
   const noteBody = notes?.querySelector<HTMLElement>('[data-note-body]');
+  // Only flow the visitor asked for is announced; autoplay updates the note silently.
+  const live = notes?.querySelector<HTMLElement>('[data-note-live]');
+  const announce = (on: boolean) => live?.setAttribute('aria-live', on ? 'polite' : 'off');
   const stepBtns = [...document.querySelectorAll<HTMLButtonElement>(`[data-step-for="${id}"]`)];
   const playBtn = document.querySelector<HTMLButtonElement>(`[data-play-for="${id}"]`);
   const playLabel = playBtn?.querySelector<HTMLElement>('[data-play-label]');
@@ -28,6 +31,7 @@ function setup(fig: HTMLElement) {
 
   // --- selection -------------------------------------------------------
   function select(btn: HTMLButtonElement | null) {
+    if (btn) announce(true);
     if (noteBody) noteBody.dataset.mode = btn ? 'node' : '';
     nodes.forEach((n) => n.setAttribute('aria-pressed', String(n === btn)));
     if (!noteTitle || !noteBody) return;
@@ -109,9 +113,10 @@ function setup(fig: HTMLElement) {
     if (playLabel) playLabel.textContent = finished ? 'Replay the flow' : 'Play the flow';
   }
 
-  function play() {
+  function play(auto = false) {
     stop();
     select(null);
+    announce(!auto);
     if (playBtn) playBtn.setAttribute('aria-pressed', 'true');
     if (playLabel) playLabel.textContent = 'Stop';
     let i = 0;
@@ -139,6 +144,7 @@ function setup(fig: HTMLElement) {
     b.addEventListener('click', () => {
       const i = Number(b.dataset.step);
       stop();
+      announce(true);
       if (current === i) clearLive();
       else show(i);
     });
@@ -147,6 +153,7 @@ function setup(fig: HTMLElement) {
   // Other components (the ATLAS chat) can drive the flow.
   fig.addEventListener('diagram:show', (e) => {
     const i = (e as CustomEvent<{ index: number }>).detail.index;
+    announce(true);
     stop();
     show(i);
   });
@@ -161,7 +168,7 @@ function setup(fig: HTMLElement) {
       (entries) => {
         if (entries.some((en) => en.isIntersecting)) {
           io.disconnect();
-          window.setTimeout(play, 600);
+          window.setTimeout(() => play(true), 600);
         }
       },
       { threshold: 0.55 },
