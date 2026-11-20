@@ -280,7 +280,7 @@
         "role": "tertiary",
         "displayName": "Chart Slate (mock chart only)",
         "canonical": "#3d5a78",
-        "cssVar": null,
+        "cssVar": "--chart-slate",
         "tonalRamp": [
           "oklch(15% 0.030 250.1)",
           "oklch(26% 0.038 250.1)",
