@@ -53,7 +53,7 @@ const total = projects.length;
               )}
               <header class="psheet__head">
                 <div>
-                  <h2 id={`${p.id}-h`} tabindex="-1">{p.data.title}</h2>
+                  <h2 id={`${p.id}-h`}>{p.data.title}</h2>
                   <p class="psheet__pitch">{p.data.pitch}</p>
                   {p.data.context && <p class="psheet__context">{p.data.context}</p>}
                 </div>
@@ -108,7 +108,11 @@ const total = projects.length;
         else l.removeAttribute('aria-current');
       });
       if (focus) {
-        target.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
+        // Move focus to the new sheet so screen readers announce it. The heading is
+        // made focusable only here, so it never sits in the tab order.
+        const h = target.querySelector<HTMLElement>('h2');
+        h?.setAttribute('tabindex', '-1');
+        h?.focus({ preventScroll: true });
         const top = wrap.getBoundingClientRect().top + window.scrollY - 16;
         if (window.scrollY > top) window.scrollTo({ top });
       }
@@ -121,7 +125,11 @@ const total = projects.length;
         window.scrollTo({ top });
       });
     }
-    window.addEventListener('hashchange', () => open(location.hash.slice(1), true));
+    // Only sheet ids switch sheets; other anchors (such as the skip link's #main) keep their own behaviour.
+    window.addEventListener('hashchange', () => {
+      const id = location.hash.slice(1);
+      if (sheets.some((s) => s.id === id)) open(id, true);
+    });
   }
 </script>
 

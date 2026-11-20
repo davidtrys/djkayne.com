@@ -175,6 +175,16 @@ function setup(fig: HTMLElement) {
     );
     io.observe(fig);
   }
+
+  // Sub-labels at mid widths: try them on and keep them only if no box overflows.
+  // Runs on resize and once the webfont lands, since both change what fits.
+  const fitSubs = () => {
+    fig.classList.add('dg--subs-fit');
+    const overflows = nodes.some((n) => n.scrollHeight > n.clientHeight + 1 || n.scrollWidth > n.clientWidth + 1);
+    if (overflows) fig.classList.remove('dg--subs-fit');
+  };
+  if ('ResizeObserver' in window) new ResizeObserver(fitSubs).observe(fig);
+  document.fonts?.ready.then(fitSubs);
 }
 
 export function initDiagrams() {

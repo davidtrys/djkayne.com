@@ -11,8 +11,6 @@ interface Props {
 const { diagram: d, autoplay = false, class: cls = '' } = Astro.props;
 const { edges, pct } = layout(d);
 const uid = `dg-${d.id}`;
-// Drawings whose smallest box is wide enough keep subtitles at narrower widths.
-const roomy = Math.min(...d.nodes.map((n) => n.w)) / d.width >= 0.2;
 
 // Mobile list: each node keeps its flow number, group membership and, where
 // the architecture branches, which component it hangs off.
@@ -51,7 +49,7 @@ const meta = d.nodes.map((n, i) => {
 });
 ---
 <figure
-  class={`dg ${roomy ? 'dg--roomy' : ''} ${cls}`}
+  class={`dg ${cls}`}
   id={uid}
   data-diagram={d.id}
   data-autoplay={autoplay ? 'true' : undefined}
@@ -247,8 +245,11 @@ const meta = d.nodes.map((n, i) => {
   }
   .dg__disc.is-live { transform: translate(-50%, -50%) scale(1.25); box-shadow: 0 0 0 3px var(--sheet), 0 0 0 6px var(--flow-wash); }
 
-  @container dg (min-width: 34.01rem) and (max-width: 42rem) {
-    .dg:not(.dg--roomy) .dg__sub { display: none; }
+  /* Mid widths: box height shrinks with width faster than the text does, so
+     sub-labels hide unless the fit check in scripts/diagram.ts has confirmed
+     every box can hold them. Without the script the drawing stays clean. */
+  @container dg (min-width: 35.01rem) and (max-width: 47rem) {
+    .dg:not(.dg--subs-fit) .dg__sub { display: none; }
   }
   @container dg (max-width: 42rem) {
     .dg__node { padding: 0.3rem 0.5rem; }
@@ -256,7 +257,7 @@ const meta = d.nodes.map((n, i) => {
   }
 
   /* Narrow sheets: the drawing becomes its own ordered component list */
-  @container dg (max-width: 34rem) {
+  @container dg (max-width: 35rem) {
     .dg__canvas {
       aspect-ratio: auto !important;
       display: flex;
