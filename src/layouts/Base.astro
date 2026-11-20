@@ -11,6 +11,8 @@ const { title, description, current } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.headline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const isDev = import.meta.env.DEV;
+// Link-preview card (LinkedIn, Slack, etc.). Must be an absolute URL to a PNG/JPG.
+const ogImage = new URL('/og-image.png', Astro.site).href;
 
 const nav = [
   { id: 'home', href: '/', label: 'Home' },
@@ -33,6 +35,13 @@ const nav = [
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.domain} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta property="og:image:alt" content={`${site.name}, ${site.headline}. ${site.domain}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
