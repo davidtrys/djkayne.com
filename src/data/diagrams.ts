@@ -128,7 +128,7 @@ export const diagrams: Record<string, Diagram> = {
     flowTitle: 'Behind each message',
     nodes: [
       { id: 'discord', label: 'Discord chat', sub: '12 people role-play', icon: 'message-square', x: 10, y: 165, w: 190, h: 100, status: 'running',
-        note: '“Atlas has 12 people who role play with him in that server”.' },
+        note: 'ATLAS runs in its own Discord server, separate from AI Dojo. “Atlas has 12 people who role play with him in that server”.' },
       { id: 'classifier', label: 'Classifier', sub: 'Routes messages', icon: 'git-branch', x: 250, y: 165, w: 190, h: 100, status: 'running',
         note: 'Every message goes to a classifier first. It decides whether the message needs an ATLAS LLM call or a Python script.' },
       { id: 'llm', label: 'ATLAS LLM call', sub: 'Luna 6', icon: 'bot', x: 496, y: 40, w: 200, h: 100, status: 'running',

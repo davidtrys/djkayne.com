@@ -16,6 +16,6 @@ stack:
   - TypeScript web UI
   - SQL database
   - AI coding tools
-scale: "Built to “handle up to ~200 calibrations daily” and “saves ~10mins per calibration”. 200 is capacity, not a daily total."
+scale: "Built to “handle up to ~200 calibrations daily”, saving ~10 min per calibration. 200 is capacity, not a daily total."
 learned: How to represent data to customers in a way that makes them care about what we do, and how to define complex data pipelines with automation built into each step, so processing runs quickly and continuously without stops.
 ---

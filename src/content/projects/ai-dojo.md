@@ -3,7 +3,7 @@ title: Hermes agents and the AI Dojo workspace
 short: Hermes and AI Dojo
 order: 3
 featured: true
-pitch: A self-hosted AI agent on AWS Lightsail that runs a shared AI workspace for a small Discord community.
+pitch: Two Hermes agents, one on AWS Lightsail that runs a shared AI workspace for a small Discord community and one on Nous Cloud that works on ATLAS.
 status: running
 statusLabel: Running since September 2026
 problem: I wanted to share production-ready harnesses and app integrations with my friends, to show them how these systems work and how they can help.
