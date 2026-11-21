@@ -4,7 +4,7 @@ short: Calibration automation
 order: 1
 featured: true
 pitch: AI-built automation that runs calibration software offline and turns the results into a live, customer-ready dashboard.
-context: Contract work through Insight Global as a Systems Integrator 2 on a calibration team at Meta Reality Labs. Kept general on purpose. No screenshots, internal names, tools, data or process details.
+context: Contract work through Insight Global as a Systems Integrator on a calibration team at Meta Reality Labs. Kept general on purpose. No screenshots, internal names, tools, data or process details.
 status: running
 statusLabel: In use since July 2026
 problem: Calibration ran on station, blocking research studies in flight against long-running processes.
