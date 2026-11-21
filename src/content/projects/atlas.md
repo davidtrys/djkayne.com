@@ -16,6 +16,6 @@ stack:
   - Message classifier
   - SQLite for memory and context
   - Discord
-scale: "“Atlas has 12 people who role play with him in that server”."
+scale: "Runs in its own Discord server, separate from AI Dojo. “Atlas has 12 people who role play with him in that server”."
 learned: "How to build a project for fun with friends: making something usable and seeing how it breaks, doing cost analysis on different features, and building in delegation to manage cost on repetitive tasks."
 ---

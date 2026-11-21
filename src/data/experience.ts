@@ -27,7 +27,7 @@ export const experience: Employer[] = [
         points: [
           'Reduced system preparation and calibration time by 76% by removing redundant steps and adding early validation logic',
           'Led the refactor of a calibration software system of more than 10,000 lines of code, improving modularity, maintainability and extensibility',
-          'Built AI-driven automation that runs calibration software offline, handling up to about 200 calibrations a day and saving about 10 minutes per calibration',
+          'Built AI-driven automation that runs calibration software offline, handling up to ~200 calibrations a day and saving ~10 min per calibration',
           'Built a web dashboard (TypeScript and SQL, developed with AI) that shows calibration results live for customer viewing',
           'Used agentic AI systems to isolate changes that caused drift over time and judge whether each change helped or should pause a new deployment',
           'Developed automation playbooks and standard operating procedures for consistent deployment across specialized environments',
