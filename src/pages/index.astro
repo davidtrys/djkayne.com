@@ -70,7 +70,7 @@ const cal = diagrams.calibration;
     <section class="sheet register" aria-labelledby="register-h">
       <div class="register__head">
         <h2 id="register-h">Projects</h2>
-        <p>Each project opens as an interactive drawing that shows how it works. The drawings don’t link to project repos or live services.</p>
+        <p>Each project opens as an interactive drawing that shows how it works. Private systems stay unlinked; the Longevity Dashboard includes an isolated read-only demo.</p>
       </div>
       <table class="register__table">
         <caption class="visually-hidden">Projects, with what each one is, its status and its stated scale</caption>
@@ -87,6 +87,17 @@ const cal = diagrams.calibration;
             <tr>
               <th scope="row">
                 <a href={`/projects/#${p.id}`}>{p.data.title}</a>
+                {p.data.demo && (
+                  <a
+                    class="register__demo"
+                    href={p.data.demo.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {p.data.demo.label}
+                    <Icon name="arrow-up-right" size={14} />
+                  </a>
+                )}
                 {p.data.draft && <span class="label register__draft">Draft</span>}
               </th>
               <td>{p.data.pitch}</td>
@@ -201,6 +212,20 @@ const cal = diagrams.calibration;
   .register__table tbody th { width: 27%; font-weight: 700; font-stretch: 104%; font-size: var(--step-1); line-height: 1.25; }
   .register__table tbody th a { color: var(--ink); text-decoration-color: var(--rule); }
   .register__table tbody th a:hover { color: var(--action); text-decoration-color: currentColor; }
+  .register__table tbody th a.register__demo {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: var(--space-2);
+    font-size: var(--step--1);
+    font-weight: 620;
+    font-stretch: 100%;
+    color: var(--action);
+    text-decoration-color: currentColor;
+  }
+  .register__table tbody th a.register__demo:hover { color: var(--action-deep); }
+  .register__table tbody th a.register__demo :global(svg) { flex: none; }
   .register__table td { color: var(--ink-2); font-size: var(--step--1); }
   .register__table td:nth-child(2) { width: 34%; }
   .register__scale { width: 22%; }

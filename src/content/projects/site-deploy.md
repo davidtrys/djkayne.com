@@ -1,7 +1,7 @@
 ---
 title: How this site is deployed
 short: This site's deployment
-order: 5
+order: 6
 pitch: djkayne.com is itself a small cloud project, defined in Terraform and deployed by GitHub Actions without a single stored AWS key.
 status: running
 statusLabel: Live since November 2026
