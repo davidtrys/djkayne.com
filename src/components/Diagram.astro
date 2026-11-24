@@ -160,10 +160,11 @@ const meta = d.nodes.map((n, i) => {
     position: absolute;
     left: 10px;
     top: 6px;
+    z-index: 1;
     font-size: 0.75rem;
   }
 
-  .dg__wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .dg__wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
   .dg__mk { fill: var(--ink); }
   .dg__mk--ghost { fill: var(--ink-3); }
   .dg__mk--live { fill: var(--flow-bright); }
@@ -186,6 +187,7 @@ const meta = d.nodes.map((n, i) => {
 
   .dg__node {
     position: absolute;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -229,6 +231,7 @@ const meta = d.nodes.map((n, i) => {
 
   .dg__disc {
     position: absolute;
+    z-index: 3;
     display: grid;
     place-items: center;
     width: 1.5rem;

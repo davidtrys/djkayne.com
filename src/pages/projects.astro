@@ -9,6 +9,7 @@ import MockDashboard from '../components/MockDashboard.astro';
 import ScriptedChat from '../components/ScriptedChat.astro';
 import Status from '../components/Status.astro';
 import Legend from '../components/Legend.astro';
+import TitleBlock from '../components/TitleBlock.astro';
 import { diagrams } from '../data/diagrams';
 
 const projects = (await getCollection('projects', ({ data }) => import.meta.env.DEV || !data.draft))
@@ -88,22 +89,11 @@ const total = projects.length;
 
               <div class="psheet__spec"><CaseSpec entry={p} /></div>
 
-              <dl class="titleblock">
-                <div><dt class="label">Sheet</dt><dd>{i + 1} of {total}</dd></div>
-                <div><dt class="label">Drawing</dt><dd>{p.data.short}</dd></div>
-                {p.data.demo && (
-                  <div>
-                    <dt class="label">Live demo</dt>
-                    <dd>
-                      <a href={p.data.demo.href} target="_blank" rel="noopener noreferrer">
-                        {new URL(p.data.demo.href).host}
-                      </a>
-                    </dd>
-                  </div>
-                )}
-                <div><dt class="label">Status</dt><dd>{p.data.statusLabel}</dd></div>
-                <div><dt class="label">Drawn by</dt><dd>David Kayne</dd></div>
-              </dl>
+              <TitleBlock
+                sheet={`${i + 1} of ${total}`}
+                drawing={p.data.short}
+                cells={p.data.demo ? [{ k: 'Live demo', v: new URL(p.data.demo.href).host, href: p.data.demo.href, external: true }] : []}
+              />
             </article>
           );
         })}
