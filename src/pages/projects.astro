@@ -4,10 +4,12 @@ import Base from '../layouts/Base.astro';
 import Diagram from '../components/Diagram.astro';
 import DiagramNotes from '../components/DiagramNotes.astro';
 import CaseSpec from '../components/CaseSpec.astro';
+import Icon from '../components/Icon.astro';
 import MockDashboard from '../components/MockDashboard.astro';
 import ScriptedChat from '../components/ScriptedChat.astro';
 import Status from '../components/Status.astro';
 import Legend from '../components/Legend.astro';
+import TitleBlock from '../components/TitleBlock.astro';
 import { diagrams } from '../data/diagrams';
 
 const projects = (await getCollection('projects', ({ data }) => import.meta.env.DEV || !data.draft))
@@ -17,14 +19,15 @@ const total = projects.length;
 <Base
   title="Projects"
   current="projects"
-  description="Interactive architecture drawings of David Kayne's projects: calibration automation, a multi-agent orchestration layer, Hermes agents on AWS Lightsail and Nous Cloud, the ATLAS conversational agent, and how this site is deployed on AWS."
+  description="Interactive architecture drawings of David Kayne's projects: calibration automation, a multi-agent orchestration layer, Hermes agents on AWS Lightsail and Nous Cloud, the ATLAS conversational agent, a self-hosted longevity dashboard with a live read-only demo, and how this site is deployed on AWS."
 >
   <div class="wrap">
     <header class="pj-intro">
       <h1>Projects</h1>
       <p>
         Each project is drawn as an architecture sheet. Select a component to read its note, or play the numbered
-        flow. Nothing here connects to my live agents or servers.
+        flow. Nothing here connects to my private agents or personal data; the Longevity Dashboard links to an
+        isolated read-only demo backed by synthetic data.
       </p>
     </header>
 
@@ -56,6 +59,15 @@ const total = projects.length;
                   <h2 id={`${p.id}-h`}>{p.data.title}</h2>
                   <p class="psheet__pitch">{p.data.pitch}</p>
                   {p.data.context && <p class="psheet__context">{p.data.context}</p>}
+                  {p.data.demo && (
+                    <div class="psheet__actions">
+                      <a class="btn" href={p.data.demo.href} target="_blank" rel="noopener noreferrer">
+                        {p.data.demo.label}
+                        <Icon name="arrow-up-right" />
+                      </a>
+                      {p.data.demo.note && <p class="psheet__demo-note">{p.data.demo.note}</p>}
+                    </div>
+                  )}
                 </div>
                 <Status status={p.data.status} label={p.data.statusLabel} />
               </header>
@@ -77,12 +89,11 @@ const total = projects.length;
 
               <div class="psheet__spec"><CaseSpec entry={p} /></div>
 
-              <dl class="titleblock">
-                <div><dt class="label">Sheet</dt><dd>{i + 1} of {total}</dd></div>
-                <div><dt class="label">Drawing</dt><dd>{p.data.short}</dd></div>
-                <div><dt class="label">Status</dt><dd>{p.data.statusLabel}</dd></div>
-                <div><dt class="label">Drawn by</dt><dd>David Kayne</dd></div>
-              </dl>
+              <TitleBlock
+                sheet={`${i + 1} of ${total}`}
+                drawing={p.data.short}
+                cells={p.data.demo ? [{ k: 'Live demo', v: new URL(p.data.demo.href).host, href: p.data.demo.href, external: true }] : []}
+              />
             </article>
           );
         })}
@@ -195,6 +206,14 @@ const total = projects.length;
   .psheet__head h2:focus { outline: none; }
   .psheet__pitch { margin-top: var(--space-3); font-size: var(--step-1); line-height: 1.4; max-width: 56ch; }
   .psheet__context { margin-top: var(--space-3); font-size: var(--step--1); color: var(--ink-2); max-width: 60ch; }
+  .psheet__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    margin-top: var(--space-4);
+  }
+  .psheet__demo-note { font-size: var(--step--1); color: var(--ink-2); max-width: 44ch; }
   .psheet__head > :global(.status) { margin-top: 0.6rem; }
 
   .psheet__draw {

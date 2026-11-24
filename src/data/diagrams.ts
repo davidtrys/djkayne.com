@@ -153,6 +153,53 @@ export const diagrams: Record<string, Diagram> = {
     ],
   },
 
+  'longevity-dashboard': {
+    id: 'longevity-dashboard',
+    title: 'Personal longevity dashboard',
+    summary:
+      'Wearable APIs, lab PDFs, and CSV imports feed a private Astro SSR service and SQLite WAL database on AWS Lightsail. Caddy splits incoming HTTPS traffic: Tailscale peers reach the private instance, while public visitors reach an isolated read-only Docker container backed by a 24-month synthetic demo database.',
+    width: 960,
+    height: 454,
+    flowTitle: 'Private ingestion and isolated demo routing',
+    groups: [
+      { label: 'Private plane · AWS Lightsail (Tailscale)', x: 236, y: 20, w: 710, h: 180 },
+      { label: 'Public showcase · Isolated DEMO_MODE container', x: 476, y: 254, w: 470, h: 180 },
+    ],
+    nodes: [
+      { id: 'sources', label: 'Wearables & labs', sub: 'Oura, Fitbit, Garmin, PDFs', icon: 'activity', x: 16, y: 68, w: 184, h: 100, status: 'running',
+        note: 'Oura API v2, Fitbit / Google Health API v4, Garmin archives, MacroFactor CSVs, Health Auto Export webhooks, and Function Health bloodwork PDFs.' },
+      { id: 'sync', label: 'Sync & ingest', sub: 'systemd timers + parsers', icon: 'workflow', x: 256, y: 68, w: 184, h: 100, status: 'running',
+        note: 'Daily systemd timers pull wearable telemetry, while upload and webhook handlers validate, deduplicate, and stage lab PDFs for human review.' },
+      { id: 'privApp', label: 'Private Astro SSR', sub: '127.0.0.1:4321 · 7 pages', icon: 'server', x: 496, y: 68, w: 188, h: 100, status: 'running',
+        note: 'Runs as an unprivileged systemd service bound to loopback. Computes 30- and 60-day personal Z-scores, protocol before/after deltas, and synchronized ECharts timelines.' },
+      { id: 'privDb', label: 'Private SQLite', sub: 'WAL + daily backups', icon: 'database', x: 740, y: 68, w: 188, h: 100, status: 'running',
+        note: 'Single-file SQLite database in WAL mode managed with Drizzle ORM. Stores source-tagged measurements and runs integrity-checked daily online backups.' },
+      { id: 'clients', label: 'Visitors & devices', sub: 'longevity.djkayne.com', icon: 'globe', x: 16, y: 302, w: 184, h: 100, status: 'running',
+        note: 'Public browsers and personal Tailscale devices both connect over HTTPS to longevity.djkayne.com.' },
+      { id: 'caddy', label: 'Caddy proxy', sub: 'Splits Tailscale vs public', icon: 'shield-check', x: 256, y: 302, w: 184, h: 100, status: 'running',
+        note: 'Terminates TLS and routes Tailscale IPs to the private app on 127.0.0.1:4321 while sending all public traffic to the isolated demo container on 127.0.0.1:4322.' },
+      { id: 'demoApp', label: 'Demo container', sub: 'DEMO_MODE=true · ro', icon: 'container', x: 496, y: 302, w: 188, h: 100, status: 'running',
+        note: 'Same Astro build running in Docker with read-only bind mounts. Middleware returns 404 on private pages and 403 on write APIs, and write controls are omitted from the UI.' },
+      { id: 'demoDb', label: 'Synthetic demo.db', sub: 'Read-only · 24-month seed', icon: 'database', x: 740, y: 302, w: 188, h: 100, status: 'running',
+        note: 'Deterministic 730-day synthetic SQLite database opened in read-only mode. Shares zero files, credentials, or personal health data with the private database.' },
+    ],
+    edges: [
+      { from: 'sources', to: 'sync', step: 1 },
+      { from: 'sync', to: 'privApp' },
+      { from: 'privApp', to: 'privDb', both: true, step: 2 },
+      { from: 'clients', to: 'caddy', step: 3 },
+      { from: 'caddy', to: 'privApp', mode: 'hvh', via: 454 },
+      { from: 'caddy', to: 'demoApp', step: 4 },
+      { from: 'demoApp', to: 'demoDb' },
+    ],
+    steps: [
+      { caption: 'Wearable APIs, webhooks, CSVs, and bloodwork PDFs enter the scheduled sync and review parsers.', nodes: ['sources', 'sync'], edges: [0, 1] },
+      { caption: 'Normalized records write to the private SQLite WAL database with daily online backups.', nodes: ['privApp', 'privDb'], edges: [2] },
+      { caption: 'HTTPS requests to longevity.djkayne.com hit Caddy, which separates Tailscale peers from public visitors.', nodes: ['clients', 'caddy'], edges: [3, 4] },
+      { caption: 'Public visitors land on the isolated DEMO_MODE container backed by a read-only synthetic database.', nodes: ['demoApp', 'demoDb'], edges: [5, 6] },
+    ],
+  },
+
   'site-deploy': {
     id: 'site-deploy',
     title: 'How this site is deployed',

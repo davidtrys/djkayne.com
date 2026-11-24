@@ -23,6 +23,14 @@ const projects = defineCollection({
     scale: z.string(),
     /** Only David's own words. Leave it out rather than guess; the row is then hidden. */
     learned: z.string().optional(),
+    /** Optional link to an isolated public demo (synthetic data only). */
+    demo: z
+      .object({
+        label: z.string(),
+        href: z.url(),
+        note: z.string().optional(),
+      })
+      .optional(),
     featured: z.boolean().default(false),
     /** Drafts render in dev only (the deployment sheet waits for launch). */
     draft: z.boolean().default(false),
