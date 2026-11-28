@@ -207,10 +207,11 @@ const meta = d.nodes.map((n, i) => {
   .dg__node--progress { border-style: dashed; }
   .dg__node--planned { border: 2px dotted var(--ink-3); color: var(--ink-2); }
   .dg__node[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
-  .dg__node[aria-pressed='true'] .dg__sub { color: var(--sheet-2); }
+  .dg__node[aria-pressed='true'] .dg__sub,
+  .dg__node[aria-pressed='true'] .dg__from { color: var(--sheet-2); }
   .dg__node.is-live {
     border-color: var(--flow-bright);
-    box-shadow: 0 0 0 3px var(--flow-wash), 0 6px 18px -6px rgb(179 90 0 / 0.45);
+    box-shadow: var(--shadow-live);
   }
   .dg__node:focus-visible { outline-offset: 2px; }
 

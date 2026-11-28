@@ -167,7 +167,7 @@ const yTicksD = [0, 0.2, 0.4, 0.6];
   .cap { stroke: var(--ink); stroke-width: 1.5; }
   .bar { fill: var(--chart-slate); transition: opacity 160ms var(--ease-out); }
   .bar.is-dim { opacity: 0.45; }
-  .area { fill: var(--chart-slate); opacity: 0.1; }
+  .area { fill: var(--chart-slate); opacity: var(--chart-area-opacity); }
   .line { fill: none; stroke: var(--chart-slate); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
   .chg { stroke-width: 1; stroke: var(--ink-3); }
   .dot { stroke: var(--sheet); stroke-width: 2; }
@@ -222,7 +222,7 @@ const yTicksD = [0, 0.2, 0.4, 0.6];
     white-space: nowrap;
     border-radius: 2px;
     pointer-events: none;
-    box-shadow: 0 4px 12px -4px rgb(28 36 48 / 0.4);
+    box-shadow: var(--shadow-tip);
   }
   .tip--in { transform: translate(-50%, -50%); }
   .mock__table { margin-top: var(--space-5); font-size: var(--step--1); }

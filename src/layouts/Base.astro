@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { site, placeholders } from '../config/site';
+import Icon from '../components/Icon.astro';
 // The Latin face is the only one an English page loads; preload it so the display type doesn't swap in late.
 import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 
@@ -33,7 +34,22 @@ const nav = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#f2f4f7" />
+    <meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e131a" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') {
+            document.documentElement.dataset.theme = t;
+            document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+              m.setAttribute('content', t === 'dark' ? '#0e131a' : '#f2f4f7');
+            });
+          }
+        } catch {}
+      })();
+    </script>
+    <noscript><style>.tb-nav__theme{display:none!important}</style></noscript>
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -66,6 +82,16 @@ const nav = [
             </li>
           ))}
         </ul>
+        <button type="button" class="tb-nav__theme" data-theme-toggle aria-label="Switch to dark mode">
+          <span class="tb-nav__theme-dark" aria-hidden="true">
+            <Icon name="moon" size={16} />
+            <span>Dark</span>
+          </span>
+          <span class="tb-nav__theme-light" aria-hidden="true">
+            <Icon name="sun" size={16} />
+            <span>Light</span>
+          </span>
+        </button>
       </nav>
     </header>
 
@@ -89,6 +115,60 @@ const nav = [
         </p>
       </div>
     </footer>
+    <script>
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      const metas = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
+
+      const currentTheme = (): 'light' | 'dark' => {
+        const explicit = document.documentElement.dataset.theme;
+        if (explicit === 'light' || explicit === 'dark') return explicit;
+        return mq.matches ? 'dark' : 'light';
+      };
+
+      const sync = () => {
+        const isDark = currentTheme() === 'dark';
+        if (btn) btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        const explicit = document.documentElement.dataset.theme;
+        if (explicit === 'light' || explicit === 'dark') {
+          metas.forEach((m) => m.setAttribute('content', isDark ? '#0e131a' : '#f2f4f7'));
+        } else {
+          metas.forEach((m) => {
+            m.setAttribute('content', m.media.includes('dark') ? '#0e131a' : '#f2f4f7');
+          });
+        }
+      };
+
+      btn?.addEventListener('click', () => {
+        const next: 'light' | 'dark' = currentTheme() === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch {}
+        sync();
+      });
+
+      mq.addEventListener('change', () => {
+        try {
+          if (!localStorage.getItem('theme')) {
+            delete document.documentElement.dataset.theme;
+          }
+        } catch {}
+        sync();
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key !== 'theme') return;
+        if (e.newValue === 'light' || e.newValue === 'dark') {
+          document.documentElement.dataset.theme = e.newValue;
+        } else {
+          delete document.documentElement.dataset.theme;
+        }
+        sync();
+      });
+
+      sync();
+    </script>
   </body>
 </html>
 
@@ -133,10 +213,59 @@ const nav = [
   .tb-nav__links a:hover { background: var(--group); }
   .tb-nav__links a[aria-current='page'] { background: var(--ink); color: var(--sheet); }
 
-  @media (max-width: 40rem) {
-    .tb-nav { flex-direction: column; }
-    .tb-nav__name { padding: var(--space-3) var(--space-4); }
-    .tb-nav__links { border-top: 1px solid var(--rule); }
+  .tb-nav__theme {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3) var(--space-4);
+    border: 0;
+    border-left: 1px solid var(--rule);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--step--1);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+  }
+  .tb-nav__theme:hover { background: var(--group); }
+  .tb-nav__theme-dark,
+  .tb-nav__theme-light {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .tb-nav__theme :global(svg) { flex: none; }
+  .tb-nav__theme-light { display: none; }
+  :global(html[data-theme='dark']) .tb-nav__theme-dark { display: none; }
+  :global(html[data-theme='dark']) .tb-nav__theme-light { display: inline-flex; }
+  @media (prefers-color-scheme: dark) {
+    :global(html:not([data-theme='light'])) .tb-nav__theme-dark { display: none; }
+    :global(html:not([data-theme='light'])) .tb-nav__theme-light { display: inline-flex; }
+  }
+
+  @media (max-width: 52rem) {
+    .tb-nav__links a { padding: var(--space-3) var(--space-4); }
+    .tb-nav__theme { padding: var(--space-3) var(--space-3); }
+  }
+
+  @media (max-width: 44rem) {
+    .tb-nav {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .tb-nav__name { padding: var(--space-3) var(--space-4); margin-right: 0; }
+    .tb-nav__theme {
+      grid-column: 2;
+      grid-row: 1;
+      padding: var(--space-3) var(--space-4);
+    }
+    .tb-nav__links {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      border-top: 1px solid var(--rule);
+    }
     .tb-nav__links li { flex: 1 1 auto; }
     .tb-nav__links li:first-child { border-left: 0; }
     .tb-nav__links a {
