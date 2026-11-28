@@ -197,12 +197,18 @@ const total = projects.length;
   }
   .psheet__head {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-start;
     gap: var(--space-3) var(--space-6);
     padding: var(--space-6) var(--space-6) var(--space-5);
   }
-  .psheet__head h2 { font-size: var(--step-3); }
+  .psheet__head > div {
+    flex: 1 1 20rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .psheet__head h2 { font-size: var(--step-3); overflow-wrap: break-word; }
   .psheet__head h2:focus { outline: none; }
   .psheet__pitch { margin-top: var(--space-3); font-size: var(--step-1); line-height: 1.4; max-width: 56ch; }
   .psheet__context { margin-top: var(--space-3); font-size: var(--step--1); color: var(--ink-2); max-width: 60ch; }
@@ -250,6 +256,7 @@ const total = projects.length;
   @media (max-width: 48rem) {
     .pj-intro { grid-template-columns: 1fr; }
     .psheet__head { flex-direction: column; padding: var(--space-5) var(--space-4) var(--space-4); }
+    .psheet__head > div { flex: none; width: 100%; }
     .psheet__draw { padding: var(--space-4); }
     .psheet__extra { padding: 0 var(--space-4) var(--space-4); }
     .psheet__spec { padding: var(--space-4); }

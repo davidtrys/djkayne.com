@@ -25,6 +25,29 @@ colors:
   mark-wash: "#fff7d6"
   mark-rule: "#c9a227"
   mark-ink: "#5c4500"
+  dark-drafting-ground: "#0e131a"
+  dark-ground-dot: "#242e3c"
+  dark-sheet: "#151c26"
+  dark-sheet-2: "#3d4a5c"
+  dark-group-tint: "#1c2532"
+  dark-ink: "#e6ecf4"
+  dark-ink-2: "#b2bece"
+  dark-ink-3: "#8f9eb2"
+  dark-rule: "#313d4f"
+  dark-rule-soft: "#242f40"
+  dark-frame: "#4c5b70"
+  dark-action-blue: "#6ca3f7"
+  dark-action-blue-deep: "#8cb8fa"
+  dark-action-wash: "#1b2d47"
+  dark-flow-orange: "#eb8a24"
+  dark-flow-orange-bright: "#ff9f38"
+  dark-flow-wash: "#332213"
+  dark-chart-slate: "#7795b3"
+  dark-chart-good: "#47c172"
+  dark-chart-warn: "#f5b82e"
+  dark-mark-wash: "#2b2412"
+  dark-mark-rule: "#9a7c22"
+  dark-mark-ink: "#f3cf65"
 typography:
   display:
     fontFamily: "Archivo Variable, Archivo, system-ui, sans-serif"
@@ -171,14 +194,14 @@ components:
 
 **Creative North Star: "The Reference Architecture Sheet"**
 
-Every page is a drawing a Solutions Architect would hand a customer. White sheets lie on a cool drafting ground with a faint dot grid. Each sheet holds boxed ink components, orthogonal connectors with arrowheads, numbered flow, a legend, and a ruled title block along its bottom edge. The register is technical and calm, close to a published reference architecture. The work reads as engineering, not as marketing.
+Every page is a drawing a Solutions Architect would hand a customer. Sheets lie on a cool drafting ground with a faint dot grid — crisp white paper in light mode, or lifted cool-charcoal sheets on a deeper charcoal mat in dark mode. Each sheet holds boxed ink components, orthogonal connectors with arrowheads, numbered flow, a legend, and a ruled title block along its bottom edge. The register is technical and calm, close to a published reference architecture. The work reads as engineering, not as marketing.
 
 Hierarchy comes from line weight and ruling, not from colour. Ink carries structure. Two accents have fixed jobs: orange marks the flow and is the only colour that ever animates, and blue marks what you can act on. Status is drawn with line patterns, so a project's state reads correctly in greyscale, in forced-colours mode, and for colour-blind visitors.
 
 The system is dense but set in columns, like a timetable. Text sits in ruled label/value rows (title blocks, spec rows, registers), and every figure carries its unit and qualifier. One typeface family does all the work. Archivo's width axis moves from expanded for display to condensed for drawing labels.
 
 **Key Characteristics:**
-- White sheets with a hairline frame on a dotted drafting ground.
+- Lifted sheets with a hairline frame on a dotted drafting ground (white in light mode, cool charcoal in dark mode).
 - Ink components with 2px strokes and tight 3px corners.
 - Status by line pattern: solid is running, dashed is in progress, dotted and ghosted is planned.
 - Orange numbered discs for flow steps. Orange is the only thing that moves.
@@ -188,32 +211,32 @@ The system is dense but set in columns, like a timetable. Text sits in ruled lab
 
 ## Colors
 
-A cool, nearly monochrome drafting palette with two accents that each have one job.
+A cool, nearly monochrome drafting palette with two accents that each have one job, paired with a cool-charcoal dark-mode register in the same slate hue family. Light mode is the default; dark mode activates automatically from `prefers-color-scheme: dark` or via the title-block theme toggle (`data-theme="dark"` / `"light"` persisted in `localStorage`).
 
 ### Primary
-- **Action Blue** (`action-blue`): filled buttons, line buttons, text links, and the focus ring. It never fills a diagram component, labels a status, or decorates. Hover deepens it to **Action Blue Deep** (`action-blue-deep`). **Action Wash** (`action-wash`) is the hover fill for line buttons and diagram nodes, because a node is something you press.
+- **Action Blue** (`action-blue` / `dark-action-blue`): filled buttons, line buttons, text links, and the focus ring. It never fills a diagram component, labels a status, or decorates. Hover shifts it to **Action Blue Deep** (`action-blue-deep` / `dark-action-blue-deep`, deeper in light mode and brighter in dark mode for higher contrast). **Action Wash** (`action-wash` / `dark-action-wash`) is the hover fill for line buttons and diagram nodes, because a node is something you press.
 
 ### Secondary
-- **Flow Orange** (`flow-orange`): numbered flow discs on the drawing, in the mobile component list, and in step lists, plus the legend's "Flow step" swatch. White numerals sit on it.
-- **Flow Orange Bright** (`flow-orange-bright`): the live state. The travelling wire, the live node's border, and the arrowheads of a live wire. It never sits under text: the live disc stays Flow Orange and is marked by its scale and a Flow Wash ring. **Flow Wash** (`flow-wash`) is the halo around a live node or a new chat message, and the background of the current step.
+- **Flow Orange** (`flow-orange` / `dark-flow-orange`): numbered flow discs on the drawing, in the mobile component list, and in step lists, plus the legend's "Flow step" swatch. Sheet-coloured numerals sit on it (white in light mode, dark charcoal in dark mode) for AA+ contrast.
+- **Flow Orange Bright** (`flow-orange-bright` / `dark-flow-orange-bright`): the live state. The travelling wire, the live node's border, and the arrowheads of a live wire. It never sits under text: the live disc stays Flow Orange and is marked by its scale and a Flow Wash ring. **Flow Wash** (`flow-wash` / `dark-flow-wash`) is the halo around a live node or a new chat message, and the background of the current step.
 
 ### Neutral
-- **Drafting Ground** (`drafting-ground`) with **Ground Dot** (`ground-dot`): the page background. It carries a 1px dot every 16px.
-- **Sheet White** (`sheet-white`): every sheet, the nav bar, the diagram nodes, and the mock panels. It is also the text colour on ink, blue, and orange fills (buttons, flow discs, the selected state).
-- **Sheet 2** (`sheet-2`): secondary text knocked out of an ink fill: a selected node's sub-label and the current project's status in the Projects index.
-- **Group Tint** (`group-tint`): fills group boundaries, the note panel, sidebars, the current title-block cell, and hover rows.
-- **Ink** (`ink`): text, component strokes, connectors, heavy 2px rules above specs and tables, and the selected or current state (inverted fill).
-- **Ink 2** (`ink-2`): secondary text, intros, sub-labels, and table cells.
-- **Ink 3** (`ink-3`): drawing labels, axis ticks, and planned (ghosted) strokes.
-- **Rule** (`rule`) and **Rule Soft** (`rule-soft`): title-block cell dividers, spec rows, and list separators. Soft is used inside lists.
-- **Frame** (`frame`): the hairline around sheets and the nav, the footer rule, and the dash-dot group boundary.
+- **Drafting Ground** (`drafting-ground` / `dark-drafting-ground`) with **Ground Dot** (`ground-dot` / `dark-ground-dot`): the page background. It carries a 1px dot every 16px.
+- **Sheet** (`sheet-white` / `dark-sheet`): every sheet, the nav bar, the diagram nodes, and the mock panels. It is lifted lighter than the drafting ground in both modes, and also serves as the knockout text colour on ink, blue, and orange fills (buttons, flow discs, the selected state).
+- **Sheet 2** (`sheet-2` / `dark-sheet-2`): secondary text knocked out of an ink fill: a selected node's sub-label and the current project's status in the Projects index.
+- **Group Tint** (`group-tint` / `dark-group-tint`): fills group boundaries, the note panel, sidebars, the current title-block cell, and hover rows.
+- **Ink** (`ink` / `dark-ink`): text, component strokes, connectors, heavy 2px rules above specs and tables, and the selected or current state (inverted fill).
+- **Ink 2** (`ink-2` / `dark-ink-2`): secondary text, intros, sub-labels, and table cells.
+- **Ink 3** (`ink-3` / `dark-ink-3`): drawing labels, axis ticks, and planned (ghosted) strokes.
+- **Rule** (`rule` / `dark-rule`) and **Rule Soft** (`rule-soft` / `dark-rule-soft`): title-block cell dividers, spec rows, and list separators. Soft is used inside lists.
+- **Frame** (`frame` / `dark-frame`): the hairline around sheets and the nav, the footer rule, and the dash-dot group boundary.
 
 ### Scoped: mock dashboard only
-- **Chart Slate** (`chart-slate`): bars, line, and area fill in the mock charts.
-- **Chart Good** (`chart-good`) and **Chart Warn** (`chart-warn`): the pass and drift dots. The warn dot always has an ink stroke. These colours never leave the chart.
+- **Chart Slate** (`chart-slate` / `dark-chart-slate`): bars, line, and area fill (`0.1` opacity in light mode, `0.18` in dark mode) in the mock charts.
+- **Chart Good** (`chart-good` / `dark-chart-good`) and **Chart Warn** (`chart-warn` / `dark-chart-warn`): the pass and drift dots. The warn dot always has an ink stroke. These colours never leave the chart.
 
 ### Scoped: marker yellow (not brand)
-- **Mark Wash** (`mark-wash`), **Mark Rule** (`mark-rule`), **Mark Ink** (`mark-ink`): a yellow sticky-note role for content that is not final. It covers placeholder chips, the dev-only banner, draft notes (the Projects draft strip and the Home register's draft tag), and the mock-dashboard stamp. Mark Ink also colours the warn flag icon in the mock chart, which needs a dark amber to stay legible. The role leaves when the placeholders do. It is never an accent, a status, or decoration.
+- **Mark Wash** (`mark-wash` / `dark-mark-wash`), **Mark Rule** (`mark-rule` / `dark-mark-rule`), **Mark Ink** (`mark-ink` / `dark-mark-ink`): a yellow sticky-note role for content that is not final. It covers placeholder chips, the dev-only banner, draft notes (the Projects draft strip and the Home register's draft tag), and the mock-dashboard stamp. Mark Ink also colours the warn flag icon in the mock chart, which shifts to bright amber in dark mode to stay legible on dark sheets. The role leaves when the placeholders do. It is never an accent, a status, or decoration.
 
 ### Named Rules
 **The One Moving Colour Rule.** Orange is the only thing that moves. Wire travel, the live node, the live disc, and the arrival of a new chat message are all orange. Nothing in ink or blue animates beyond a 160 to 240ms state transition.
@@ -255,17 +278,17 @@ Pages are sheets on the ground. The content container is 88rem max (`max`) with 
 - **Title block strip:** every sheet ends with one. The cells read Sheet, Drawing, any sheet-specific cells, Drawn by, Revised. They are ruled label/value cells (auto-fit, minimum 10.5rem, no outer margin). The strip runs edge to edge using negative margins that match the sheet padding. Sheets are numbered within their page's set: Home 1 to 4 of 4, Projects n of 4, About and Contact 1 of 1. Contact rotates the strip into a 20rem side column whose cells share the full height equally. It returns to a strip below 60rem.
 - **Spec and skills rows:** a label column of 10 to 13rem beside the value, under a 2px ink top rule. The label stacks above the value below 40 to 48rem.
 - **Responsive drawing:** the diagram is its own inline-size container. Below 42rem container width, node padding tightens and icons drop to 15px. Between 35rem and 47rem, sub-labels hide by default, because box height shrinks with width faster than the text does. A fit check in `src/scripts/diagram.ts` shows them again whenever every box can hold them, and the note panel always carries them. **Below 35rem the drawing becomes a numbered component list.** Wires, group fills, and placed discs disappear. Each component becomes a full-width row. Group names become section labels separated by a 1px Rule hairline. A short 2px ink connector joins rows that are linked, and the step number (a 1.375rem orange disc) rides that connector, as it does on the wire in the full drawing. A row that branches, or that crosses into a new section, carries its disc at the top-right corner and a "From <source>" line. A step that points back up the list adds a "Posts back to <target>" line with a small inline disc.
-- **Nav:** a title-block bar. The name cell sits on the left and ruled link cells on the right. Below 40rem it stacks, and the links share the width evenly.
+- **Nav:** a title-block bar. The name cell sits on the left, ruled link cells in the middle, and a quiet light/dark theme toggle cell at the far right. Below 52rem link padding tightens; below 44rem it becomes a two-row grid with name and theme toggle on top and evenly shared link cells underneath.
 
 ## Elevation & Depth
 
 The system is mostly flat. Depth comes from a sheet resting on the ground, not from layering inside the sheet. Inside a sheet, structure is drawn with rules and fills, never with shadow.
 
 ### Shadow Vocabulary
-- **Sheet rest** (`box-shadow: 0 1px 2px rgb(28 36 48 / 0.05), 0 10px 30px -12px rgb(28 36 48 / 0.16)`): only on sheets, which lift slightly off the drafting ground.
-- **Live glow** (`box-shadow: 0 0 0 3px var(--flow-wash), 0 6px 18px -6px rgb(179 90 0 / 0.45)`): the live diagram node during flow playback. New chat messages use only the 3px wash ring.
-- **Disc knockout** (`box-shadow: 0 0 0 3px var(--sheet)`): a white ring that separates a flow disc from the wire under it.
-- **Tooltip** (`box-shadow: 0 4px 12px -4px rgb(28 36 48 / 0.4)`): the chart tooltip only.
+- **Sheet rest** (`--shadow-sheet`: `0 1px 2px rgb(28 36 48 / 0.05), 0 10px 30px -12px rgb(28 36 48 / 0.16)` in light mode; `0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -12px rgb(0 0 0 / 0.65)` in dark mode): only on sheets, which lift slightly off the drafting ground.
+- **Live glow** (`--shadow-live`: `0 0 0 3px var(--flow-wash), 0 6px 18px -6px rgb(179 90 0 / 0.45)` in light mode; `0 0 0 3px var(--flow-wash), 0 8px 22px -6px rgb(255 159 56 / 0.32)` in dark mode): the live diagram node during flow playback. New chat messages use only the 3px wash ring.
+- **Disc knockout** (`box-shadow: 0 0 0 3px var(--sheet)`): a sheet-coloured ring that separates a flow disc from the wire under it.
+- **Tooltip** (`--shadow-tip`: `0 4px 12px -4px rgb(28 36 48 / 0.4)` in light mode; `0 6px 16px -4px rgb(0 0 0 / 0.65)` in dark mode): the chart tooltip only.
 
 ### Named Rules
 **The Paper On A Table Rule.** Only the sheet casts a resting shadow. Anything else that lifts is lit by the flow and is temporary.
@@ -288,7 +311,7 @@ Solid and plain. Blue because they act.
 - **Disabled:** `aria-disabled`, Rule border, Group Tint fill, Ink 3 text.
 
 ### Navigation
-- A white bar framed in Frame. The name is set at 780 weight and 118% width, with the domain as a Label beneath it. Link cells are separated by 1px Rule lines and set at 600 in Small type. Hover adds Group Tint. The current page is inverted to Ink with white text. Below 40rem the bar stacks.
+- A sheet-coloured bar framed in Frame. The name is set at 780 weight and 118% width, with the domain as a Label beneath it. Link cells and the rightmost light/dark toggle cell are separated by 1px Rule lines and set at 600 in Small type. Hover adds Group Tint. The current page is inverted to Ink with Sheet text. The theme toggle shows a 16px Lucide moon/sun icon and names the target mode ("Dark" / "Light"), hidden cleanly when JavaScript is off while CSS still respects `prefers-color-scheme`. Below 44rem the bar becomes a two-row grid with name and toggle on top and full-width links below.
 
 ### Diagram (signature)
 The drawing. Components sit on a percentage grid over an SVG wire layer.
@@ -319,7 +342,7 @@ The drawing. Components sit on a percentage grid over an SVG wire layer.
 - **Flow travel:** a live wire turns Flow Orange Bright at 3px with a `9 7` dash that moves 32 units every 900ms, linear and infinite, for as long as its step is live.
 - **Stepping:** each step holds for 1700ms. The Home drawing plays once, 600ms after 55% of it scrolls into view, and then waits. After that, "Replay the flow" restarts it.
 - **State transitions:** 160 to 320ms on `cubic-bezier(0.16, 1, 0.3, 1)`.
-- **Reduced motion:** autoplay is skipped entirely, and all animation and transition durations collapse to 0.01ms. Stepping by button still works and still shows the live state, but nothing travels.
+- **Reduced motion:** autoplay is skipped, looping animations and smooth scrolling are disabled, and spatial `transform` transitions and offsets (live disc scaling, pending-message `translateY`) are suppressed. Subtle non-vestibular colour, border, opacity, and wash transitions remain intact, and stepping by button still highlights the live state (Flow Orange Bright 3px dashed wire, Flow Wash ring) without traveling.
 
 ## Do's and Don'ts
 

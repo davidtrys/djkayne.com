@@ -32,6 +32,7 @@
   --flow-wash: #fdf0e2;
 
   --chart-slate: #3d5a78;
+  --chart-area-opacity: 0.1;
   --good: #1d7a3c;
   --warn: #fab219;
 
@@ -39,6 +40,10 @@
   --mark-wash: #fff7d6;
   --mark-rule: #c9a227;
   --mark-ink: #5c4500;
+
+  --shadow-sheet: 0 1px 2px rgb(28 36 48 / 0.05), 0 10px 30px -12px rgb(28 36 48 / 0.16);
+  --shadow-live: 0 0 0 3px var(--flow-wash), 0 6px 18px -6px rgb(179 90 0 / 0.45);
+  --shadow-tip: 0 4px 12px -4px rgb(28 36 48 / 0.4);
 
   --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
 
@@ -63,6 +68,87 @@
   --max: 88rem;
   --radius: 3px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dark drafting sheet: cool charcoal ground, lifted slate sheets, light ink.
+   Keep the @media and [data-theme='dark'] blocks in sync (both are needed so
+   no-JS system preference and explicit toggle work in plain CSS). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    --ground: #0e131a;
+    --ground-dot: #242e3c;
+    --sheet: #151c26;
+    --sheet-2: #3d4a5c;
+    --group: #1c2532;
+
+    --ink: #e6ecf4;
+    --ink-2: #b2bece;
+    --ink-3: #8f9eb2;
+    --rule: #313d4f;
+    --rule-soft: #242f40;
+    --frame: #4c5b70;
+
+    --action: #6ca3f7;
+    --action-deep: #8cb8fa;
+    --action-wash: #1b2d47;
+
+    --flow: #eb8a24;
+    --flow-bright: #ff9f38;
+    --flow-wash: #332213;
+
+    --chart-slate: #7795b3;
+    --chart-area-opacity: 0.18;
+    --good: #47c172;
+    --warn: #f5b82e;
+
+    --mark-wash: #2b2412;
+    --mark-rule: #9a7c22;
+    --mark-ink: #f3cf65;
+
+    --shadow-sheet: 0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -12px rgb(0 0 0 / 0.65);
+    --shadow-live: 0 0 0 3px var(--flow-wash), 0 8px 22px -6px rgb(255 159 56 / 0.32);
+    --shadow-tip: 0 6px 16px -4px rgb(0 0 0 / 0.65);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --ground: #0e131a;
+  --ground-dot: #242e3c;
+  --sheet: #151c26;
+  --sheet-2: #3d4a5c;
+  --group: #1c2532;
+
+  --ink: #e6ecf4;
+  --ink-2: #b2bece;
+  --ink-3: #8f9eb2;
+  --rule: #313d4f;
+  --rule-soft: #242f40;
+  --frame: #4c5b70;
+
+  --action: #6ca3f7;
+  --action-deep: #8cb8fa;
+  --action-wash: #1b2d47;
+
+  --flow: #eb8a24;
+  --flow-bright: #ff9f38;
+  --flow-wash: #332213;
+
+  --chart-slate: #7795b3;
+  --chart-area-opacity: 0.18;
+  --good: #47c172;
+  --warn: #f5b82e;
+
+  --mark-wash: #2b2412;
+  --mark-rule: #9a7c22;
+  --mark-ink: #f3cf65;
+
+  --shadow-sheet: 0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -12px rgb(0 0 0 / 0.65);
+  --shadow-live: 0 0 0 3px var(--flow-wash), 0 8px 22px -6px rgb(255 159 56 / 0.32);
+  --shadow-tip: 0 6px 16px -4px rgb(0 0 0 / 0.65);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -156,12 +242,12 @@ a:hover { color: var(--action-deep); text-decoration-thickness: 2px; }
   padding-inline: var(--gutter);
 }
 
-/* --- Sheet: the white drawing on the drafting ground ---------------- */
+/* --- Sheet: the drawing resting on the drafting ground -------------- */
 .sheet {
   position: relative;
   background: var(--sheet);
   border: 1px solid var(--frame);
-  box-shadow: 0 1px 2px rgb(28 36 48 / 0.05), 0 10px 30px -12px rgb(28 36 48 / 0.16);
+  box-shadow: var(--shadow-sheet);
 }
 
 /* Title block: label/value cells ruled like the corner of a drawing */
@@ -213,6 +299,9 @@ a:hover { color: var(--action-deep); text-decoration-thickness: 2px; }
 .btn--line { background: transparent; color: var(--action); }
 .btn--line:hover { background: var(--action-wash); color: var(--action-deep); }
 .btn--small { min-height: 2.25rem; padding: 0.35rem 0.8rem; font-size: var(--step--1); }
+@media (max-width: 48rem), (pointer: coarse) {
+  .btn--small { min-height: 2.75rem; }
+}
 .btn[aria-disabled='true'] {
   border-color: var(--rule);
   background: var(--group);
@@ -225,13 +314,14 @@ a:hover { color: var(--action-deep); text-decoration-thickness: 2px; }
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  max-width: 100%;
   font-size: var(--step--1);
   font-weight: 600;
   color: var(--ink);
-  white-space: nowrap;
 }
 .status__line {
   display: inline-block;
+  flex: none;
   width: 1.75rem;
   height: 0;
   border-top: 2.5px solid var(--ink);
@@ -273,7 +363,6 @@ a:hover { color: var(--action-deep); text-decoration-thickness: 2px; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }

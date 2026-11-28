@@ -152,10 +152,10 @@ function setup(fig: HTMLElement) {
 
   // Other components (the ATLAS chat) can drive the flow.
   fig.addEventListener('diagram:show', (e) => {
-    const i = (e as CustomEvent<{ index: number }>).detail.index;
-    announce(true);
+    const { index, silent } = (e as CustomEvent<{ index: number; silent?: boolean }>).detail;
+    announce(!silent);
     stop();
-    show(i);
+    show(index);
   });
   fig.addEventListener('diagram:clear', () => {
     stop();
@@ -178,13 +178,41 @@ function setup(fig: HTMLElement) {
 
   // Sub-labels at mid widths: try them on and keep them only if no box overflows.
   // Runs on resize and once the webfont lands, since both change what fits.
+  let raf = 0;
+  let lastWidth: number | undefined;
   const fitSubs = () => {
+    raf = 0;
+    if (fig.closest('[hidden]')) return;
+    const width = lastWidth ?? fig.clientWidth;
+    lastWidth = undefined;
+    if (width <= 0) return;
+    const rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    if (width <= 35 * rootPx || width > 47 * rootPx) {
+      fig.classList.remove('dg--subs-fit');
+      return;
+    }
     fig.classList.add('dg--subs-fit');
     const overflows = nodes.some((n) => n.scrollHeight > n.clientHeight + 1 || n.scrollWidth > n.clientWidth + 1);
     if (overflows) fig.classList.remove('dg--subs-fit');
   };
-  if ('ResizeObserver' in window) new ResizeObserver(fitSubs).observe(fig);
-  document.fonts?.ready.then(fitSubs);
+  const scheduleFit = (width?: number) => {
+    if (width !== undefined) lastWidth = width;
+    if (fig.closest('[hidden]') || (width !== undefined && width <= 0)) {
+      if (raf) {
+        window.cancelAnimationFrame(raf);
+        raf = 0;
+      }
+      return;
+    }
+    if (!raf) raf = window.requestAnimationFrame(fitSubs);
+  };
+  if ('ResizeObserver' in window) {
+    new ResizeObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      if (entry) scheduleFit(entry.contentRect.width);
+    }).observe(fig);
+  }
+  document.fonts?.ready.then(() => scheduleFit());
 }
 
 export function initDiagrams() {

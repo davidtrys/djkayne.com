@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-19T02:04:44.975Z",
+  "generatedAt": "2026-11-27T23:55:00.000Z",
   "title": "Design System: djkayne.com",
   "extensions": {
     "colorMeta": {
@@ -371,6 +371,374 @@
           "oklch(84% 0.052 86.9)",
           "oklch(95% 0.041 86.9)"
         ]
+      },
+      "dark-drafting-ground": {
+        "role": "neutral",
+        "displayName": "Dark Drafting Ground",
+        "canonical": "#0e131a",
+        "cssVar": "--ground",
+        "tonalRamp": [
+          "oklch(15% 0.014 256.0)",
+          "oklch(26% 0.016 256.0)",
+          "oklch(37% 0.018 256.0)",
+          "oklch(48% 0.020 256.0)",
+          "oklch(60% 0.020 256.0)",
+          "oklch(72% 0.017 256.0)",
+          "oklch(84% 0.014 256.0)",
+          "oklch(95% 0.010 256.0)"
+        ]
+      },
+      "dark-ground-dot": {
+        "role": "neutral",
+        "displayName": "Dark Ground Dot",
+        "canonical": "#242e3c",
+        "cssVar": "--ground-dot",
+        "tonalRamp": [
+          "oklch(15% 0.015 256.0)",
+          "oklch(26% 0.018 256.0)",
+          "oklch(37% 0.021 256.0)",
+          "oklch(48% 0.024 256.0)",
+          "oklch(60% 0.024 256.0)",
+          "oklch(72% 0.020 256.0)",
+          "oklch(84% 0.016 256.0)",
+          "oklch(95% 0.012 256.0)"
+        ]
+      },
+      "dark-sheet": {
+        "role": "neutral",
+        "displayName": "Dark Sheet",
+        "canonical": "#151c26",
+        "cssVar": "--sheet",
+        "tonalRamp": [
+          "oklch(15% 0.015 256.5)",
+          "oklch(26% 0.018 256.5)",
+          "oklch(37% 0.021 256.5)",
+          "oklch(48% 0.024 256.5)",
+          "oklch(60% 0.024 256.5)",
+          "oklch(72% 0.020 256.5)",
+          "oklch(84% 0.016 256.5)",
+          "oklch(95% 0.012 256.5)"
+        ]
+      },
+      "dark-sheet-2": {
+        "role": "neutral",
+        "displayName": "Dark Sheet 2 (secondary text on light ink)",
+        "canonical": "#3d4a5c",
+        "cssVar": "--sheet-2",
+        "tonalRamp": [
+          "oklch(15% 0.015 256.5)",
+          "oklch(26% 0.019 256.5)",
+          "oklch(37% 0.024 256.5)",
+          "oklch(48% 0.026 256.5)",
+          "oklch(60% 0.026 256.5)",
+          "oklch(72% 0.022 256.5)",
+          "oklch(84% 0.018 256.5)",
+          "oklch(95% 0.012 256.5)"
+        ]
+      },
+      "dark-group-tint": {
+        "role": "neutral",
+        "displayName": "Dark Group Tint",
+        "canonical": "#1c2532",
+        "cssVar": "--group",
+        "tonalRamp": [
+          "oklch(15% 0.016 256.5)",
+          "oklch(26% 0.020 256.5)",
+          "oklch(37% 0.024 256.5)",
+          "oklch(48% 0.027 256.5)",
+          "oklch(60% 0.027 256.5)",
+          "oklch(72% 0.022 256.5)",
+          "oklch(84% 0.018 256.5)",
+          "oklch(95% 0.013 256.5)"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Dark Ink",
+        "canonical": "#e6ecf4",
+        "cssVar": "--ink",
+        "tonalRamp": [
+          "oklch(15% 0.009 256.0)",
+          "oklch(26% 0.012 256.0)",
+          "oklch(37% 0.014 256.0)",
+          "oklch(48% 0.016 256.0)",
+          "oklch(60% 0.016 256.0)",
+          "oklch(72% 0.014 256.0)",
+          "oklch(84% 0.012 256.0)",
+          "oklch(95% 0.009 256.0)"
+        ]
+      },
+      "dark-ink-2": {
+        "role": "neutral",
+        "displayName": "Dark Ink 2",
+        "canonical": "#b2bece",
+        "cssVar": "--ink-2",
+        "tonalRamp": [
+          "oklch(15% 0.011 256.0)",
+          "oklch(26% 0.014 256.0)",
+          "oklch(37% 0.018 256.0)",
+          "oklch(48% 0.020 256.0)",
+          "oklch(60% 0.021 256.0)",
+          "oklch(72% 0.018 256.0)",
+          "oklch(84% 0.015 256.0)",
+          "oklch(95% 0.011 256.0)"
+        ]
+      },
+      "dark-ink-3": {
+        "role": "neutral",
+        "displayName": "Dark Ink 3",
+        "canonical": "#8f9eb2",
+        "cssVar": "--ink-3",
+        "tonalRamp": [
+          "oklch(15% 0.013 256.0)",
+          "oklch(26% 0.017 256.0)",
+          "oklch(37% 0.021 256.0)",
+          "oklch(48% 0.024 256.0)",
+          "oklch(60% 0.025 256.0)",
+          "oklch(72% 0.021 256.0)",
+          "oklch(84% 0.017 256.0)",
+          "oklch(95% 0.013 256.0)"
+        ]
+      },
+      "dark-rule": {
+        "role": "neutral",
+        "displayName": "Dark Rule",
+        "canonical": "#313d4f",
+        "cssVar": "--rule",
+        "tonalRamp": [
+          "oklch(15% 0.015 256.0)",
+          "oklch(26% 0.019 256.0)",
+          "oklch(37% 0.023 256.0)",
+          "oklch(48% 0.026 256.0)",
+          "oklch(60% 0.026 256.0)",
+          "oklch(72% 0.022 256.0)",
+          "oklch(84% 0.018 256.0)",
+          "oklch(95% 0.013 256.0)"
+        ]
+      },
+      "dark-rule-soft": {
+        "role": "neutral",
+        "displayName": "Dark Rule Soft",
+        "canonical": "#242f40",
+        "cssVar": "--rule-soft",
+        "tonalRamp": [
+          "oklch(15% 0.015 256.0)",
+          "oklch(26% 0.019 256.0)",
+          "oklch(37% 0.023 256.0)",
+          "oklch(48% 0.026 256.0)",
+          "oklch(60% 0.026 256.0)",
+          "oklch(72% 0.022 256.0)",
+          "oklch(84% 0.018 256.0)",
+          "oklch(95% 0.013 256.0)"
+        ]
+      },
+      "dark-frame": {
+        "role": "neutral",
+        "displayName": "Dark Frame",
+        "canonical": "#4c5b70",
+        "cssVar": "--frame",
+        "tonalRamp": [
+          "oklch(15% 0.015 256.0)",
+          "oklch(26% 0.019 256.0)",
+          "oklch(37% 0.024 256.0)",
+          "oklch(48% 0.027 256.0)",
+          "oklch(60% 0.028 256.0)",
+          "oklch(72% 0.023 256.0)",
+          "oklch(84% 0.019 256.0)",
+          "oklch(95% 0.014 256.0)"
+        ]
+      },
+      "dark-action-blue": {
+        "role": "primary",
+        "displayName": "Dark Action Blue",
+        "canonical": "#6ca3f7",
+        "cssVar": "--action",
+        "tonalRamp": [
+          "oklch(15% 0.080 259.6)",
+          "oklch(26% 0.104 259.6)",
+          "oklch(37% 0.128 259.6)",
+          "oklch(48% 0.150 259.6)",
+          "oklch(60% 0.155 259.6)",
+          "oklch(72% 0.132 259.6)",
+          "oklch(84% 0.105 259.6)",
+          "oklch(95% 0.080 259.6)"
+        ]
+      },
+      "dark-action-blue-deep": {
+        "role": "primary",
+        "displayName": "Dark Action Blue Hover",
+        "canonical": "#8cb8fa",
+        "cssVar": "--action-deep",
+        "tonalRamp": [
+          "oklch(15% 0.072 259.6)",
+          "oklch(26% 0.094 259.6)",
+          "oklch(37% 0.116 259.6)",
+          "oklch(48% 0.136 259.6)",
+          "oklch(60% 0.140 259.6)",
+          "oklch(72% 0.120 259.6)",
+          "oklch(84% 0.096 259.6)",
+          "oklch(95% 0.072 259.6)"
+        ]
+      },
+      "dark-action-wash": {
+        "role": "primary",
+        "displayName": "Dark Action Wash",
+        "canonical": "#1b2d47",
+        "cssVar": "--action-wash",
+        "tonalRamp": [
+          "oklch(15% 0.025 258.4)",
+          "oklch(26% 0.032 258.4)",
+          "oklch(37% 0.039 258.4)",
+          "oklch(48% 0.045 258.4)",
+          "oklch(60% 0.045 258.4)",
+          "oklch(72% 0.038 258.4)",
+          "oklch(84% 0.030 258.4)",
+          "oklch(95% 0.022 258.4)"
+        ]
+      },
+      "dark-flow-orange": {
+        "role": "secondary",
+        "displayName": "Dark Flow Orange",
+        "canonical": "#eb8a24",
+        "cssVar": "--flow",
+        "tonalRamp": [
+          "oklch(15% 0.076 58.0)",
+          "oklch(26% 0.098 58.0)",
+          "oklch(37% 0.120 58.0)",
+          "oklch(48% 0.142 58.0)",
+          "oklch(60% 0.146 58.0)",
+          "oklch(72% 0.124 58.0)",
+          "oklch(84% 0.098 58.0)",
+          "oklch(95% 0.074 58.0)"
+        ]
+      },
+      "dark-flow-orange-bright": {
+        "role": "secondary",
+        "displayName": "Dark Flow Orange Bright",
+        "canonical": "#ff9f38",
+        "cssVar": "--flow-bright",
+        "tonalRamp": [
+          "oklch(15% 0.082 61.0)",
+          "oklch(26% 0.105 61.0)",
+          "oklch(37% 0.128 61.0)",
+          "oklch(48% 0.152 61.0)",
+          "oklch(60% 0.156 61.0)",
+          "oklch(72% 0.132 61.0)",
+          "oklch(84% 0.105 61.0)",
+          "oklch(95% 0.080 61.0)"
+        ]
+      },
+      "dark-flow-wash": {
+        "role": "secondary",
+        "displayName": "Dark Flow Wash",
+        "canonical": "#332213",
+        "cssVar": "--flow-wash",
+        "tonalRamp": [
+          "oklch(15% 0.022 60.0)",
+          "oklch(26% 0.028 60.0)",
+          "oklch(37% 0.034 60.0)",
+          "oklch(48% 0.040 60.0)",
+          "oklch(60% 0.040 60.0)",
+          "oklch(72% 0.034 60.0)",
+          "oklch(84% 0.027 60.0)",
+          "oklch(95% 0.020 60.0)"
+        ]
+      },
+      "dark-chart-slate": {
+        "role": "tertiary",
+        "displayName": "Dark Chart Slate (mock chart only)",
+        "canonical": "#7795b3",
+        "cssVar": "--chart-slate",
+        "tonalRamp": [
+          "oklch(15% 0.030 250.1)",
+          "oklch(26% 0.038 250.1)",
+          "oklch(37% 0.046 250.1)",
+          "oklch(48% 0.055 250.1)",
+          "oklch(60% 0.056 250.1)",
+          "oklch(72% 0.047 250.1)",
+          "oklch(84% 0.038 250.1)",
+          "oklch(95% 0.030 250.1)"
+        ]
+      },
+      "dark-chart-good": {
+        "role": "tertiary",
+        "displayName": "Dark Chart Good (mock chart only)",
+        "canonical": "#47c172",
+        "cssVar": "--good",
+        "tonalRamp": [
+          "oklch(15% 0.066 150.0)",
+          "oklch(26% 0.085 150.0)",
+          "oklch(37% 0.104 150.0)",
+          "oklch(48% 0.124 150.0)",
+          "oklch(60% 0.128 150.0)",
+          "oklch(72% 0.108 150.0)",
+          "oklch(84% 0.086 150.0)",
+          "oklch(95% 0.065 150.0)"
+        ]
+      },
+      "dark-chart-warn": {
+        "role": "tertiary",
+        "displayName": "Dark Chart Warn (mock chart only)",
+        "canonical": "#f5b82e",
+        "cssVar": "--warn",
+        "tonalRamp": [
+          "oklch(15% 0.080 79.0)",
+          "oklch(26% 0.102 79.0)",
+          "oklch(37% 0.125 79.0)",
+          "oklch(48% 0.148 79.0)",
+          "oklch(60% 0.152 79.0)",
+          "oklch(72% 0.128 79.0)",
+          "oklch(84% 0.102 79.0)",
+          "oklch(95% 0.078 79.0)"
+        ]
+      },
+      "dark-mark-wash": {
+        "role": "scoped-marker",
+        "displayName": "Dark Mark Wash (placeholders and drafts only)",
+        "canonical": "#2b2412",
+        "cssVar": "--mark-wash",
+        "tonalRamp": [
+          "oklch(15% 0.024 90.0)",
+          "oklch(26% 0.031 90.0)",
+          "oklch(37% 0.038 90.0)",
+          "oklch(48% 0.044 90.0)",
+          "oklch(60% 0.045 90.0)",
+          "oklch(72% 0.038 90.0)",
+          "oklch(84% 0.030 90.0)",
+          "oklch(95% 0.023 90.0)"
+        ]
+      },
+      "dark-mark-rule": {
+        "role": "scoped-marker",
+        "displayName": "Dark Mark Rule (placeholders and drafts only)",
+        "canonical": "#9a7c22",
+        "cssVar": "--mark-rule",
+        "tonalRamp": [
+          "oklch(15% 0.060 89.0)",
+          "oklch(26% 0.078 89.0)",
+          "oklch(37% 0.096 89.0)",
+          "oklch(48% 0.114 89.0)",
+          "oklch(60% 0.118 89.0)",
+          "oklch(72% 0.098 89.0)",
+          "oklch(84% 0.078 89.0)",
+          "oklch(95% 0.060 89.0)"
+        ]
+      },
+      "dark-mark-ink": {
+        "role": "scoped-marker",
+        "displayName": "Dark Mark Ink (placeholders, drafts, warn flag icon)",
+        "canonical": "#f3cf65",
+        "cssVar": "--mark-ink",
+        "tonalRamp": [
+          "oklch(15% 0.056 89.0)",
+          "oklch(26% 0.072 89.0)",
+          "oklch(37% 0.088 89.0)",
+          "oklch(48% 0.104 89.0)",
+          "oklch(60% 0.108 89.0)",
+          "oklch(72% 0.090 89.0)",
+          "oklch(84% 0.072 89.0)",
+          "oklch(95% 0.055 89.0)"
+        ]
       }
     },
     "typographyMeta": {
@@ -415,32 +783,47 @@
       {
         "name": "sheet-rest",
         "value": "0 1px 2px rgb(28 36 48 / 0.05), 0 10px 30px -12px rgb(28 36 48 / 0.16)",
-        "purpose": "Only on sheets resting on the drafting ground."
+        "purpose": "Only on sheets resting on the drafting ground (light mode)."
+      },
+      {
+        "name": "sheet-rest-dark",
+        "value": "0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -12px rgb(0 0 0 / 0.65)",
+        "purpose": "Only on sheets resting on the drafting ground (dark mode)."
       },
       {
         "name": "live-glow",
-        "value": "0 0 0 3px #fdf0e2, 0 6px 18px -6px rgb(179 90 0 / 0.45)",
-        "purpose": "The live diagram node during flow playback."
+        "value": "0 0 0 3px var(--flow-wash), 0 6px 18px -6px rgb(179 90 0 / 0.45)",
+        "purpose": "The live diagram node during flow playback (light mode)."
+      },
+      {
+        "name": "live-glow-dark",
+        "value": "0 0 0 3px var(--flow-wash), 0 8px 22px -6px rgb(255 159 56 / 0.32)",
+        "purpose": "The live diagram node during flow playback (dark mode)."
       },
       {
         "name": "live-ring",
-        "value": "0 0 0 3px #fdf0e2",
+        "value": "0 0 0 3px var(--flow-wash)",
         "purpose": "A new scripted-chat message."
       },
       {
         "name": "disc-knockout",
-        "value": "0 0 0 3px #ffffff",
+        "value": "0 0 0 3px var(--sheet)",
         "purpose": "Separates a flow disc from the wire under it."
       },
       {
         "name": "list-disc-knockout",
-        "value": "0 0 0 2px #ffffff",
+        "value": "0 0 0 2px var(--sheet)",
         "purpose": "Step disc riding the connector in mobile list mode."
       },
       {
         "name": "tooltip",
         "value": "0 4px 12px -4px rgb(28 36 48 / 0.4)",
-        "purpose": "Mock chart tooltip only."
+        "purpose": "Mock chart tooltip only (light mode)."
+      },
+      {
+        "name": "tooltip-dark",
+        "value": "0 6px 16px -4px rgb(0 0 0 / 0.65)",
+        "purpose": "Mock chart tooltip only (dark mode)."
       }
     ],
     "motion": [
@@ -481,8 +864,8 @@
       },
       {
         "name": "reduced-motion",
-        "value": "animation and transition durations 0.01ms",
-        "purpose": "Manual stepping still shows the live state, but nothing travels."
+        "value": "looping animations and smooth scrolling disabled; spatial transforms (live disc scale, pending-message translateY) suppressed; non-vestibular colour/opacity/wash transitions preserved",
+        "purpose": "Manual stepping still highlights the live state without traveling or spatial movement."
       }
     ],
     "breakpoints": [
@@ -499,15 +882,19 @@
         "value": "36rem"
       },
       {
-        "name": "nav-stack / spec-stack",
+        "name": "spec-stack",
         "value": "40rem"
+      },
+      {
+        "name": "nav-stack",
+        "value": "44rem"
       },
       {
         "name": "sheet-padding",
         "value": "48rem"
       },
       {
-        "name": "mock-single-column / projects-note-row-stack",
+        "name": "nav-compact / mock-single-column / projects-note-row-stack",
         "value": "52rem"
       },
       {
@@ -563,7 +950,7 @@
       "refersTo": "button-primary",
       "description": "Filled blue action, used for the main contact call to action.",
       "html": "<a class=\"ds-btn\" href=\"#\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/></svg>Email David</a>",
-      "css": ".ds-btn{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);display:inline-flex;align-items:center;gap:.55em;min-height:2.875rem;padding:.6rem 1.15rem;border:2px solid var(--action,#2b6cd4);border-radius:3px;background:var(--action,#2b6cd4);color:#fff;font-size:1rem;font-weight:650;font-stretch:100%;line-height:1.2;text-decoration:none;transition:background-color 160ms cubic-bezier(.16,1,.3,1),border-color 160ms cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:var(--action-deep,#1f56b0);border-color:var(--action-deep,#1f56b0)}.ds-btn:focus-visible{outline:2px solid var(--action,#2b6cd4);outline-offset:3px}"
+      "css": ".ds-btn{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);display:inline-flex;align-items:center;gap:.55em;min-height:2.875rem;padding:.6rem 1.15rem;border:2px solid var(--action,#2b6cd4);border-radius:3px;background:var(--action,#2b6cd4);color:var(--sheet,#ffffff);font-size:1rem;font-weight:650;font-stretch:100%;line-height:1.2;text-decoration:none;transition:background-color 160ms cubic-bezier(.16,1,.3,1),border-color 160ms cubic-bezier(.16,1,.3,1),color 160ms cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:var(--action-deep,#1f56b0);border-color:var(--action-deep,#1f56b0);color:var(--sheet,#ffffff)}.ds-btn:focus-visible{outline:2px solid var(--action,#2b6cd4);outline-offset:3px}"
     },
     {
       "name": "Line Button",
@@ -577,9 +964,9 @@
       "name": "Title-block Nav",
       "kind": "nav",
       "refersTo": "nav-link",
-      "description": "The site nav as a ruled title-block bar, with the current page inverted to ink.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav__name\" href=\"#\"><span class=\"ds-nav__mark\">David Kayne</span><span class=\"ds-label\">djkayne.com</span></a><a class=\"ds-nav__a\" aria-current=\"page\" href=\"#\">Home</a><a class=\"ds-nav__a\" href=\"#\">Projects</a><a class=\"ds-nav__a\" href=\"#\">Contact</a></nav>",
-      "css": ".ds-nav{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);display:flex;align-items:stretch;background:#fff;border:1px solid #9aa3af}.ds-nav__name{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:.5rem 1rem;margin-right:auto;color:#1c2430;text-decoration:none}.ds-nav__mark{font-weight:780;font-stretch:118%;font-size:1rem;line-height:1.1}.ds-label{font-size:.75rem;font-weight:640;font-stretch:78%;letter-spacing:.07em;text-transform:uppercase;color:#626d7c}.ds-nav__a{display:flex;align-items:center;padding:.75rem 1.5rem;border-left:1px solid #c7cdd6;color:#1c2430;font-weight:600;font-size:.875rem;text-decoration:none;transition:background-color 160ms cubic-bezier(.16,1,.3,1)}.ds-nav__a:hover{background:#f5f7fa}.ds-nav__a[aria-current=page]{background:#1c2430;color:#fff}.ds-nav__a:focus-visible{outline:2px solid #2b6cd4;outline-offset:-2px}"
+      "description": "The site nav as a ruled title-block bar, with the current page inverted to ink and a quiet theme toggle cell at the right.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav__name\" href=\"#\"><span class=\"ds-nav__mark\">David Kayne</span><span class=\"ds-label\">djkayne.com</span></a><a class=\"ds-nav__a\" aria-current=\"page\" href=\"#\">Home</a><a class=\"ds-nav__a\" href=\"#\">Projects</a><a class=\"ds-nav__a\" href=\"#\">Contact</a><button type=\"button\" class=\"ds-nav__theme\" aria-label=\"Switch to dark mode\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg><span>Dark</span></button></nav>",
+      "css": ".ds-nav{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);display:flex;align-items:stretch;background:var(--sheet,#ffffff);border:1px solid var(--frame,#9aa3af)}.ds-nav__name{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:.5rem 1rem;margin-right:auto;color:var(--ink,#1c2430);text-decoration:none}.ds-nav__mark{font-weight:780;font-stretch:118%;font-size:1rem;line-height:1.1}.ds-label{font-size:.75rem;font-weight:640;font-stretch:78%;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3,#626d7c)}.ds-nav__a{display:flex;align-items:center;padding:.75rem 1.5rem;border-left:1px solid var(--rule,#c7cdd6);color:var(--ink,#1c2430);font-weight:600;font-size:.875rem;text-decoration:none;transition:background-color 160ms cubic-bezier(.16,1,.3,1)}.ds-nav__a:hover{background:var(--group,#f5f7fa)}.ds-nav__a[aria-current=page]{background:var(--ink,#1c2430);color:var(--sheet,#ffffff)}.ds-nav__a:focus-visible{outline:2px solid var(--action,#2b6cd4);outline-offset:-2px}.ds-nav__theme{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1rem;border:0;border-left:1px solid var(--rule,#c7cdd6);background:transparent;color:var(--ink,#1c2430);font:inherit;font-size:.875rem;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color 160ms cubic-bezier(.16,1,.3,1),color 160ms cubic-bezier(.16,1,.3,1)}.ds-nav__theme:hover{background:var(--group,#f5f7fa)}.ds-nav__theme:focus-visible{outline:2px solid var(--action,#2b6cd4);outline-offset:-2px}.ds-nav__theme svg{flex:none}"
     },
     {
       "name": "Diagram Node",
@@ -587,15 +974,15 @@
       "refersTo": "diagram-node",
       "description": "Ink component boxes in three statuses: running (solid), in progress (dashed), planned (dotted and ghosted), plus the live flow state.",
       "html": "<div class=\"ds-nodes\"><button class=\"ds-node\">Ingest<span class=\"ds-node__sub\">Running</span></button><button class=\"ds-node ds-node--progress\">Dashboard<span class=\"ds-node__sub\">In progress</span></button><button class=\"ds-node ds-node--planned\">Alerts<span class=\"ds-node__sub\">Planned</span></button><button class=\"ds-node ds-node--live\">Live step<span class=\"ds-node__sub\">Flow</span></button></div>",
-      "css": ".ds-nodes{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);display:flex;flex-wrap:wrap;gap:1rem}.ds-node{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:9rem;padding:.6rem .8rem;border:2px solid #1c2430;border-radius:3px;background:#fff;color:#1c2430;font:inherit;font-size:1rem;font-weight:700;font-stretch:96%;line-height:1.15;text-align:left;cursor:pointer;transition:background-color 180ms cubic-bezier(.16,1,.3,1),box-shadow 240ms cubic-bezier(.16,1,.3,1)}.ds-node:hover{background:#e8f0fc}.ds-node:focus-visible{outline:2px solid #2b6cd4;outline-offset:2px}.ds-node:active{background:#1c2430;color:#fff}.ds-node__sub{font-size:.875rem;font-weight:500;font-stretch:88%;color:#47515f}.ds-node:active .ds-node__sub{color:#c9d0da}.ds-node--progress{border-style:dashed}.ds-node--planned{border:2px dotted #626d7c;color:#47515f}.ds-node--live{border-color:#d97a00;box-shadow:0 0 0 3px #fdf0e2,0 6px 18px -6px rgb(179 90 0 / .45)}"
+      "css": ".ds-nodes{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);display:flex;flex-wrap:wrap;gap:1rem}.ds-node{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:9rem;padding:.6rem .8rem;border:2px solid var(--ink,#1c2430);border-radius:3px;background:var(--sheet,#ffffff);color:var(--ink,#1c2430);font:inherit;font-size:1rem;font-weight:700;font-stretch:96%;line-height:1.15;text-align:left;cursor:pointer;transition:background-color 180ms cubic-bezier(.16,1,.3,1),box-shadow 240ms cubic-bezier(.16,1,.3,1),color 180ms cubic-bezier(.16,1,.3,1),border-color 180ms cubic-bezier(.16,1,.3,1)}.ds-node:hover{background:var(--action-wash,#e8f0fc)}.ds-node:focus-visible{outline:2px solid var(--action,#2b6cd4);outline-offset:2px}.ds-node:active{background:var(--ink,#1c2430);color:var(--sheet,#ffffff)}.ds-node__sub{font-size:.875rem;font-weight:500;font-stretch:88%;color:var(--ink-2,#47515f)}.ds-node:active .ds-node__sub{color:var(--sheet-2,#c9d0da)}.ds-node--progress{border-style:dashed}.ds-node--planned{border:2px dotted var(--ink-3,#626d7c);color:var(--ink-2,#47515f)}.ds-node--live{border-color:var(--flow-bright,#d97a00);box-shadow:var(--shadow-live,0 0 0 3px var(--flow-wash,#fdf0e2),0 6px 18px -6px rgb(179 90 0 / .45))}"
     },
     {
       "name": "Flow Wire and Disc",
       "kind": "custom",
       "refersTo": "flow-disc",
       "description": "An orthogonal connector with an orange numbered disc. When live, the wire turns bright orange and its dashes travel.",
-      "html": "<svg class=\"ds-wire\" viewBox=\"0 0 240 60\" width=\"240\" height=\"60\" aria-hidden=\"true\"><defs><marker id=\"dsa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#d97a00\"/></marker></defs><path class=\"ds-wire__p\" d=\"M10 20 H120 V45 H230\" marker-end=\"url(#dsa)\"/><circle cx=\"65\" cy=\"20\" r=\"12\" fill=\"#b35a00\" stroke=\"#fff\" stroke-width=\"3\"/><text x=\"65\" y=\"24\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"760\" fill=\"#fff\">1</text></svg>",
-      "css": ".ds-wire{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);overflow:visible}.ds-wire__p{fill:none;stroke:#d97a00;stroke-width:3;stroke-dasharray:9 7;animation:ds-travel 900ms linear infinite}@keyframes ds-travel{to{stroke-dashoffset:-32}}@media (prefers-reduced-motion:reduce){.ds-wire__p{animation:none}}"
+      "html": "<svg class=\"ds-wire\" viewBox=\"0 0 240 60\" width=\"240\" height=\"60\" aria-hidden=\"true\"><defs><marker id=\"dsa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" markerUnits=\"userSpaceOnUse\" orient=\"auto\"><path class=\"ds-wire__mk\" d=\"M0 0 L10 5 L0 10 z\"/></marker></defs><path class=\"ds-wire__p\" d=\"M10 20 H120 V45 H230\" marker-end=\"url(#dsa)\"/><circle class=\"ds-wire__disc\" cx=\"65\" cy=\"20\" r=\"12\"/><text class=\"ds-wire__num\" x=\"65\" y=\"24\" text-anchor=\"middle\">1</text></svg>",
+      "css": ".ds-wire{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);overflow:visible}.ds-wire__mk{fill:var(--flow-bright,#d97a00)}.ds-wire__p{fill:none;stroke:var(--flow-bright,#d97a00);stroke-width:3;stroke-dasharray:9 7;animation:ds-travel 900ms linear infinite}.ds-wire__disc{fill:var(--flow,#b35a00);stroke:var(--sheet,#ffffff);stroke-width:3}.ds-wire__num{fill:var(--sheet,#ffffff);font-size:12px;font-weight:760}@keyframes ds-travel{to{stroke-dashoffset:-32}}@media (prefers-reduced-motion:reduce){.ds-wire__p{animation:none}}"
     },
     {
       "name": "Status and Legend",
@@ -603,7 +990,7 @@
       "refersTo": "status",
       "description": "Status drawn by line pattern, never by colour.",
       "html": "<ul class=\"ds-legend\"><li><span class=\"ds-line\"></span>Running</li><li><span class=\"ds-line ds-line--dash\"></span>In progress</li><li><span class=\"ds-line ds-line--dot\"></span>Planned</li><li><span class=\"ds-disc\">1</span>Flow step</li></ul>",
-      "css": ".ds-legend{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:0;padding:.75rem 0 0;list-style:none;border-top:1px solid #e2e6ec;font-size:.875rem;color:#47515f}.ds-legend li{display:inline-flex;align-items:center;gap:.5rem}.ds-line{width:1.75rem;border-top:2.5px solid #1c2430}.ds-line--dash{border-top-style:dashed}.ds-line--dot{border-top:2.5px dotted #626d7c}.ds-disc{display:grid;place-items:center;width:1.25rem;height:1.25rem;border-radius:50%;background:#b35a00;color:#fff;font-size:.6875rem;font-weight:760}"
+      "css": ".ds-legend{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:0;padding:.75rem 0 0;list-style:none;border-top:1px solid var(--rule-soft,#e2e6ec);font-size:.875rem;color:var(--ink-2,#47515f)}.ds-legend li{display:inline-flex;align-items:center;gap:.5rem}.ds-line{width:1.75rem;border-top:2.5px solid var(--ink,#1c2430)}.ds-line--dash{border-top-style:dashed}.ds-line--dot{border-top:2.5px dotted var(--ink-3,#626d7c)}.ds-disc{display:grid;place-items:center;width:1.25rem;height:1.25rem;border-radius:50%;background:var(--flow,#b35a00);color:var(--sheet,#ffffff);font-size:.6875rem;font-weight:760}"
     },
     {
       "name": "Title Block",
@@ -611,7 +998,7 @@
       "refersTo": "titleblock-cell",
       "description": "The ruled label/value strip that closes every sheet: Sheet, Drawing, sheet cells, Drawn by, Revised.",
       "html": "<dl class=\"ds-tb\"><div><dt class=\"ds-tb__k\">Sheet</dt><dd>1 of 4</dd></div><div><dt class=\"ds-tb__k\">Status</dt><dd>In use since July 2026</dd></div><div><dt class=\"ds-tb__k\">Capacity</dt><dd>Up to ~200 a day</dd></div><div><dt class=\"ds-tb__k\">Full sheet</dt><dd><a href=\"#\">Open the drawing set</a></dd></div></dl>",
-      "css": ".ds-tb{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));border:1px solid #1c2430;background:#fff;font-variant-numeric:tabular-nums}.ds-tb>div{padding:.75rem 1rem;border-left:1px solid #c7cdd6}.ds-tb>div:first-child{border-left:0;background:#f5f7fa}.ds-tb__k{display:block;margin-bottom:2px;font-size:.75rem;font-weight:640;font-stretch:78%;letter-spacing:.07em;text-transform:uppercase;color:#626d7c}.ds-tb dd{margin:0;font-size:.875rem;font-weight:560;line-height:1.35;color:#1c2430}.ds-tb a{color:#2b6cd4;font-weight:650;text-underline-offset:.2em}.ds-tb a:hover{color:#1f56b0;text-decoration-thickness:2px}.ds-tb a:focus-visible{outline:2px solid #2b6cd4;outline-offset:3px}"
+      "css": ".ds-tb{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));border:1px solid var(--ink,#1c2430);background:var(--sheet,#ffffff);font-variant-numeric:tabular-nums}.ds-tb>div{padding:.75rem 1rem;border-left:1px solid var(--rule,#c7cdd6)}.ds-tb>div:first-child{border-left:0;background:var(--group,#f5f7fa)}.ds-tb__k{display:block;margin-bottom:2px;font-size:.75rem;font-weight:640;font-stretch:78%;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3,#626d7c)}.ds-tb dd{margin:0;font-size:.875rem;font-weight:560;line-height:1.35;color:var(--ink,#1c2430)}.ds-tb a{color:var(--action,#2b6cd4);font-weight:650;text-underline-offset:.2em}.ds-tb a:hover{color:var(--action-deep,#1f56b0);text-decoration-thickness:2px}.ds-tb a:focus-visible{outline:2px solid var(--action,#2b6cd4);outline-offset:3px}"
     },
     {
       "name": "Note Panel with Steps",
@@ -619,14 +1006,14 @@
       "refersTo": "note-panel",
       "description": "The panel where the selected component's note appears, with a numbered step list beneath it.",
       "html": "<div class=\"ds-dn\"><div class=\"ds-note\"><p class=\"ds-note__t\">Ingest service</p><p class=\"ds-note__b\">Reads each calibration run as it lands and writes it to the store.</p></div><ol class=\"ds-steps\"><li><button class=\"ds-step\" aria-current=\"step\"><span class=\"ds-n\">1</span>Run lands</button></li><li><button class=\"ds-step\"><span class=\"ds-n\">2</span>Results stored</button></li></ol></div>",
-      "css": ".ds-dn{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);display:grid;gap:1.5rem;max-width:22rem}.ds-note{padding:.75rem 1rem 1rem;background:#f5f7fa;border:1px solid #c7cdd6;border-radius:3px}.ds-note__t{margin:0;font-weight:720;font-stretch:104%;font-size:1.25rem;line-height:1.2;color:#1c2430}.ds-note__b{margin:.25rem 0 0;color:#47515f}.ds-steps{margin:0;padding:0;list-style:none;border-top:1px solid #e2e6ec}.ds-steps li{border-bottom:1px solid #e2e6ec}.ds-step{display:grid;grid-template-columns:1.5rem 1fr;gap:.75rem;align-items:start;width:100%;padding:.5rem .25rem;border:0;background:none;color:#1c2430;font:inherit;font-size:.875rem;text-align:left;cursor:pointer;transition:background-color 160ms cubic-bezier(.16,1,.3,1)}.ds-step:hover{background:#f5f7fa}.ds-step:focus-visible{outline:2px solid #2b6cd4;outline-offset:2px}.ds-n{display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;border:1.5px solid #b35a00;color:#b35a00;font-size:.75rem;font-weight:760}.ds-step[aria-current=step]{background:#fdf0e2}.ds-step[aria-current=step] .ds-n{background:#b35a00;color:#fff}"
+      "css": ".ds-dn{font-family:var(--font, 'Archivo Variable', Archivo, system-ui, sans-serif);display:grid;gap:1.5rem;max-width:22rem}.ds-note{padding:.75rem 1rem 1rem;background:var(--group,#f5f7fa);border:1px solid var(--rule,#c7cdd6);border-radius:3px}.ds-note__t{margin:0;font-weight:720;font-stretch:104%;font-size:1.25rem;line-height:1.2;color:var(--ink,#1c2430)}.ds-note__b{margin:.25rem 0 0;color:var(--ink-2,#47515f)}.ds-steps{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule-soft,#e2e6ec)}.ds-steps li{border-bottom:1px solid var(--rule-soft,#e2e6ec)}.ds-step{display:grid;grid-template-columns:1.5rem 1fr;gap:.75rem;align-items:start;width:100%;padding:.5rem .25rem;border:0;background:none;color:var(--ink,#1c2430);font:inherit;font-size:.875rem;text-align:left;cursor:pointer;transition:background-color 160ms cubic-bezier(.16,1,.3,1)}.ds-step:hover{background:var(--group,#f5f7fa)}.ds-step:focus-visible{outline:2px solid var(--action,#2b6cd4);outline-offset:2px}.ds-n{display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;border:1.5px solid var(--flow,#b35a00);color:var(--flow,#b35a00);font-size:.75rem;font-weight:760}.ds-step[aria-current=step]{background:var(--flow-wash,#fdf0e2)}.ds-step[aria-current=step] .ds-n{background:var(--flow,#b35a00);color:var(--sheet,#ffffff)}"
     }
   ],
   "narrative": {
     "northStar": "The Reference Architecture Sheet",
-    "overview": "Every page is a drawing a Solutions Architect would hand a customer. White sheets lie on a cool drafting ground with a faint dot grid. Each sheet holds boxed ink components, orthogonal connectors with arrowheads, numbered flow, a legend, and a ruled title block along its bottom edge. The register is technical and calm, close to a published reference architecture. The work reads as engineering, not as marketing.\n\nHierarchy comes from line weight and ruling, not from colour. Ink carries structure. Two accents have fixed jobs: orange marks the flow and is the only colour that ever animates, and blue marks what you can act on. Status is drawn with line patterns, so a project's state reads correctly in greyscale, in forced-colours mode, and for colour-blind visitors.\n\nThe system is dense but set in columns, like a timetable. Text sits in ruled label/value rows (title blocks, spec rows, registers), and every figure carries its unit and qualifier. One typeface family does all the work. Archivo's width axis moves from expanded for display to condensed for drawing labels.",
+    "overview": "Every page is a drawing a Solutions Architect would hand a customer. Sheets lie on a cool drafting ground with a faint dot grid — crisp white paper in light mode, or lifted cool-charcoal sheets on a deeper charcoal mat in dark mode. Each sheet holds boxed ink components, orthogonal connectors with arrowheads, numbered flow, a legend, and a ruled title block along its bottom edge. The register is technical and calm, close to a published reference architecture. The work reads as engineering, not as marketing.\n\nHierarchy comes from line weight and ruling, not from colour. Ink carries structure. Two accents have fixed jobs: orange marks the flow and is the only colour that ever animates, and blue marks what you can act on. Status is drawn with line patterns, so a project's state reads correctly in greyscale, in forced-colours mode, and for colour-blind visitors.\n\nThe system is dense but set in columns, like a timetable. Text sits in ruled label/value rows (title blocks, spec rows, registers), and every figure carries its unit and qualifier. One typeface family does all the work. Archivo's width axis moves from expanded for display to condensed for drawing labels.",
     "keyCharacteristics": [
-      "White sheets with a hairline frame on a dotted drafting ground.",
+      "Lifted sheets with a hairline frame on a dotted drafting ground (white in light mode, cool charcoal in dark mode).",
       "Ink components with 2px strokes and tight 3px corners.",
       "Status by line pattern: solid is running, dashed is in progress, dotted and ghosted is planned.",
       "Orange numbered discs for flow steps. Orange is the only thing that moves.",
