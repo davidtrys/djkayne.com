@@ -70,7 +70,9 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Dark drafting sheet: cool charcoal ground, lifted slate sheets, light ink */
+/* Dark drafting sheet: cool charcoal ground, lifted slate sheets, light ink.
+   Keep the @media and [data-theme='dark'] blocks in sync (both are needed so
+   no-JS system preference and explicit toggle work in plain CSS). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;

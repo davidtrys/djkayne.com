@@ -152,10 +152,10 @@ function setup(fig: HTMLElement) {
 
   // Other components (the ATLAS chat) can drive the flow.
   fig.addEventListener('diagram:show', (e) => {
-    const i = (e as CustomEvent<{ index: number }>).detail.index;
-    announce(true);
+    const { index, silent } = (e as CustomEvent<{ index: number; silent?: boolean }>).detail;
+    announce(!silent);
     stop();
-    show(i);
+    show(index);
   });
   fig.addEventListener('diagram:clear', () => {
     stop();
@@ -187,13 +187,16 @@ function setup(fig: HTMLElement) {
     lastWidth = undefined;
     if (width <= 0) return;
     const rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-    if (width <= 35 * rootPx || width > 47 * rootPx) return;
+    if (width <= 35 * rootPx || width > 47 * rootPx) {
+      fig.classList.remove('dg--subs-fit');
+      return;
+    }
     fig.classList.add('dg--subs-fit');
     const overflows = nodes.some((n) => n.scrollHeight > n.clientHeight + 1 || n.scrollWidth > n.clientWidth + 1);
     if (overflows) fig.classList.remove('dg--subs-fit');
   };
   const scheduleFit = (width?: number) => {
-    lastWidth = width;
+    if (width !== undefined) lastWidth = width;
     if (fig.closest('[hidden]') || (width !== undefined && width <= 0)) {
       if (raf) {
         window.cancelAnimationFrame(raf);

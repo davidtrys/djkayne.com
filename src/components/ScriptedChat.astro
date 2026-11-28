@@ -50,8 +50,8 @@ const lines: Line[] = [
     const live = chat.querySelector<HTMLElement>('[data-chat-live]');
     let timer: number | undefined;
 
-    const send = (type: string, index = 0) =>
-      fig?.dispatchEvent(new CustomEvent(type, { detail: { index } }));
+    const send = (type: string, detail?: { index?: number; silent?: boolean }) =>
+      fig?.dispatchEvent(new CustomEvent(type, { detail }));
 
     function reset(finished: boolean) {
       window.clearTimeout(timer);
@@ -92,7 +92,7 @@ const lines: Line[] = [
             if (body) live.textContent = who ? `${who}: ${body}` : body;
           }
         }
-        send('diagram:show', step);
+        send('diagram:show', { index: step, silent: true });
         timer = window.setTimeout(tick, STEP_MS);
       };
       tick();

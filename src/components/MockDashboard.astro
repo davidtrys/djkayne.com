@@ -70,7 +70,6 @@ const yTicksD = [0, 0.2, 0.4, 0.6];
                 style={`left:${pct(b.hit.x, W)};top:${pct(m.t, H)};width:${pct(b.hit.w, W)};height:${pct(plotH, H)}`}
                 data-i={b.i}
                 tabindex={b.i === 0 ? 0 : -1}
-                aria-expanded="false"
                 aria-label={label}
                 data-tip={label}
                 data-tx={pct(b.x + barW / 2, W)}
@@ -82,7 +81,7 @@ const yTicksD = [0, 0.2, 0.4, 0.6];
         </div>
         {yTicksC.slice(1).map((t) => <span class="tick" style={`top:${pct(yC(t), H)}`}>{t}</span>)}
         <span class="cap-label" style={`top:${pct(yC(cap), H)}`}>Capacity, up to ~200</span>
-        <div class="tip" role="presentation" hidden></div>
+        <div class="tip" aria-hidden="true" hidden></div>
       </div>
       <div class="chart__x"><span>Sample day 1</span><span>Day 14</span></div>
     </figure>
@@ -109,7 +108,6 @@ const yTicksD = [0, 0.2, 0.4, 0.6];
                 class="hit"
                 style={`left:${pct(xD(i) - step / 2, W)};top:${pct(m.t, H)};width:${pct(step, W)};height:${pct(plotH, H)}`}
                 tabindex={i === 0 ? 0 : -1}
-                aria-expanded="false"
                 aria-label={label}
                 data-tip={label}
                 data-tx={pct(xD(i), W)}
@@ -124,7 +122,7 @@ const yTicksD = [0, 0.2, 0.4, 0.6];
             <Icon name={c.icon} size={14} />{c.name}: {c.verdict}
           </span>
         ))}
-        <div class="tip" role="presentation" hidden></div>
+        <div class="tip" aria-hidden="true" hidden></div>
       </div>
       <div class="chart__x"><span>Sample run 1</span><span>Run 30</span></div>
     </figure>
@@ -173,17 +171,25 @@ const yTicksD = [0, 0.2, 0.4, 0.6];
 
     const sync = () => {
       const target = hovered ?? active;
-      hits.forEach((el) => el.setAttribute('aria-expanded', el === target ? 'true' : 'false'));
       if (!target) {
         tip.hidden = true;
         bars.forEach((b) => b.classList.remove('is-dim'));
         return;
       }
+      const txPct = parseFloat(target.dataset.tx ?? '0');
       tip.textContent = target.dataset.tip ?? '';
-      tip.style.left = target.dataset.tx ?? '0';
+      tip.style.left = `${txPct}%`;
       tip.style.top = target.dataset.ty ?? '0';
       tip.classList.toggle('tip--in', target.dataset.below === 'true');
       tip.hidden = false;
+      const plotW = plot.clientWidth;
+      const tipW = tip.offsetWidth;
+      if (plotW > 0 && tipW > 0) {
+        const rawX = (txPct / 100) * plotW;
+        const minX = Math.min(tipW / 2, plotW / 2);
+        const maxX = Math.max(plotW - tipW / 2, plotW / 2);
+        tip.style.left = `${Math.max(minX, Math.min(maxX, rawX))}px`;
+      }
       const i = target.dataset.i;
       if (i !== undefined) {
         bars.forEach((b) => b.classList.toggle('is-dim', b.dataset.i !== i));
@@ -227,6 +233,7 @@ const yTicksD = [0, 0.2, 0.4, 0.6];
       r.addEventListener('focus', () => {
         setTabStop(r);
         if (pointerDownOn === r) return;
+        hovered = null;
         active = r;
         sync();
       });
@@ -241,7 +248,12 @@ const yTicksD = [0, 0.2, 0.4, 0.6];
       r.addEventListener('click', () => {
         pointerDownOn = null;
         setTabStop(r);
-        active = active === r ? null : r;
+        if (active === r) {
+          active = null;
+          hovered = null;
+        } else {
+          active = r;
+        }
         sync();
       });
 
@@ -256,6 +268,7 @@ const yTicksD = [0, 0.2, 0.4, 0.6];
           e.preventDefault();
           const next = hits[nextIdx];
           if (next) {
+            hovered = null;
             setTabStop(next);
             active = next;
             sync();
@@ -375,13 +388,14 @@ const yTicksD = [0, 0.2, 0.4, 0.6];
   .tip {
     position: absolute;
     z-index: 2;
+    width: max-content;
+    max-width: 100%;
     transform: translate(-50%, calc(-100% - 10px));
     padding: 0.3rem 0.55rem;
     background: var(--ink);
     color: var(--sheet);
     font-size: 0.75rem;
     font-weight: 600;
-    white-space: nowrap;
     border-radius: 2px;
     pointer-events: none;
     box-shadow: var(--shadow-tip);
