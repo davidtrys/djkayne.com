@@ -71,9 +71,9 @@ const nav = [
     )}
     <header class="masthead wrap">
       <nav class="tb-nav" aria-label="Site">
-        <a class="tb-nav__name" href="/" aria-label={`${site.name}, home`}>
+        <a class="tb-nav__name" href="/">
           <span class="tb-nav__mark">{site.name}</span>
-          <span class="label">{site.domain}</span>
+          <span class="label">{site.domain}</span><span class="visually-hidden">, home</span>
         </a>
         <ul class="tb-nav__links">
           {nav.map((item) => (
@@ -271,6 +271,7 @@ const nav = [
     .tb-nav__links a {
       justify-content: center;
       width: 100%;
+      min-height: 2.75rem;
       padding: var(--space-3) var(--space-2);
       text-align: center;
       line-height: 1.2;

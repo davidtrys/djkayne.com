@@ -164,7 +164,17 @@ const meta = d.nodes.map((n, i) => {
     font-size: 0.75rem;
   }
 
-  .dg__wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  /* Isolate SVG wire updates without paint containment (which would clip overflow: visible
+     arrowheads); stroke-dashoffset remains required for orthogonal bent paths and markers. */
+  .dg__wires {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    contain: layout style;
+  }
   .dg__mk { fill: var(--ink); }
   .dg__mk--ghost { fill: var(--ink-3); }
   .dg__mk--live { fill: var(--flow-bright); }
@@ -327,6 +337,12 @@ const meta = d.nodes.map((n, i) => {
     .dg__glabel { display: block; margin: 0.5rem 0 -0.25rem; padding-top: 0.5rem; border-top: 1px solid var(--rule); }
     .dg__glabel:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
     .dg__glabel--end { padding-top: 0; margin: 0.25rem 0 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dg__wire.is-live { animation: none; }
+    .dg__disc { transition: background-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+    .dg__disc.is-live { transform: translate(-50%, -50%); }
   }
 
   @media (forced-colors: active) {

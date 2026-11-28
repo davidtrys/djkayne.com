@@ -72,41 +72,43 @@ const cal = diagrams.calibration;
         <h2 id="register-h">Projects</h2>
         <p>Each project opens as an interactive drawing that shows how it works. Private systems stay unlinked; the Longevity Dashboard includes an isolated read-only demo.</p>
       </div>
-      <table class="register__table">
-        <caption class="visually-hidden">Projects, with what each one is, its status and its stated scale</caption>
-        <thead>
-          <tr>
-            <th scope="col" class="label">Project</th>
-            <th scope="col" class="label">What it is</th>
-            <th scope="col" class="label">Status</th>
-            <th scope="col" class="label">Scale</th>
-          </tr>
-        </thead>
-        <tbody>
-          {projects.map((p) => (
+      <div class="register__table-wrap">
+        <table class="register__table">
+          <caption class="visually-hidden">Projects, with what each one is, its status and its stated scale</caption>
+          <thead>
             <tr>
-              <th scope="row">
-                <a href={`/projects/#${p.id}`}>{p.data.title}</a>
-                {p.data.demo && (
-                  <a
-                    class="register__demo"
-                    href={p.data.demo.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {p.data.demo.label}
-                    <Icon name="arrow-up-right" size={14} />
-                  </a>
-                )}
-                {p.data.draft && <span class="label register__draft">Draft</span>}
-              </th>
-              <td>{p.data.pitch}</td>
-              <td><Status status={p.data.status} label={p.data.statusLabel} /></td>
-              <td class="register__scale">{p.data.scale}</td>
+              <th scope="col" class="label">Project</th>
+              <th scope="col" class="label">What it is</th>
+              <th scope="col" class="label">Status</th>
+              <th scope="col" class="label">Scale</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {projects.map((p) => (
+              <tr>
+                <th scope="row">
+                  <a href={`/projects/#${p.id}`}>{p.data.title}</a>
+                  {p.data.demo && (
+                    <a
+                      class="register__demo"
+                      href={p.data.demo.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {p.data.demo.label}
+                      <Icon name="arrow-up-right" size={14} />
+                    </a>
+                  )}
+                  {p.data.draft && <span class="label register__draft">Draft</span>}
+                </th>
+                <td>{p.data.pitch}</td>
+                <td><Status status={p.data.status} label={p.data.statusLabel} /></td>
+                <td class="register__scale">{p.data.scale}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <TitleBlock sheet="2 of 4" drawing="Projects register" cells={[{ k: 'Project drawings', v: `${projects.length} on the Projects page`, href: '/projects/' }]} />
     </section>
 
@@ -201,7 +203,9 @@ const cal = diagrams.calibration;
   .register__head { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3) var(--space-6); align-items: baseline; margin-bottom: var(--space-5); }
   .register__head h2 { font-size: var(--step-3); }
   .register__head p { color: var(--ink-2); max-width: 62ch; }
+  .register__table-wrap { max-width: 100%; overflow-x: auto; }
   .register__table { width: 100%; border-collapse: collapse; }
+  .register__table :global(.status) { white-space: nowrap; }
   .register__table th, .register__table td {
     padding: var(--space-4) var(--space-4) var(--space-4) 0;
     text-align: left;
@@ -296,8 +300,15 @@ const cal = diagrams.calibration;
     .register__table tr { padding: var(--space-4) 0; border-bottom: 1px solid var(--rule); }
     .register__table th, .register__table td { border: 0; padding: 0; }
     .register__table td { margin-top: var(--space-2); }
+    .register__table :global(.status) { white-space: normal; }
     .bg { grid-template-columns: 1fr; }
     .bg__col + .bg__col { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: var(--space-5); }
     .close { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 48rem), (pointer: coarse) {
+    .register__table tbody th a.register__demo {
+      min-height: 2.75rem;
+      padding-block: 0.35rem;
+    }
   }
 </style>

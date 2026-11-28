@@ -342,7 +342,7 @@ The drawing. Components sit on a percentage grid over an SVG wire layer.
 - **Flow travel:** a live wire turns Flow Orange Bright at 3px with a `9 7` dash that moves 32 units every 900ms, linear and infinite, for as long as its step is live.
 - **Stepping:** each step holds for 1700ms. The Home drawing plays once, 600ms after 55% of it scrolls into view, and then waits. After that, "Replay the flow" restarts it.
 - **State transitions:** 160 to 320ms on `cubic-bezier(0.16, 1, 0.3, 1)`.
-- **Reduced motion:** autoplay is skipped entirely, and all animation and transition durations collapse to 0.01ms. Stepping by button still works and still shows the live state, but nothing travels.
+- **Reduced motion:** autoplay is skipped, looping animations and smooth scrolling are disabled, and spatial `transform` transitions and offsets (live disc scaling, pending-message `translateY`) are suppressed. Subtle non-vestibular colour, border, opacity, and wash transitions remain intact, and stepping by button still highlights the live state (Flow Orange Bright 3px dashed wire, Flow Wash ring) without traveling.
 
 ## Do's and Don'ts
 
