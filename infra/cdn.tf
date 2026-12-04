@@ -29,7 +29,8 @@ resource "aws_cloudfront_distribution" "site" {
   default_root_object = "index.html"
   http_version        = "http2and3"
   is_ipv6_enabled     = true
-  price_class         = "PriceClass_100"
+  price_class         = "PriceClass_All"
+  web_acl_id          = "arn:aws:wafv2:us-east-1:730041517199:global/webacl/CreatedByCloudFront-6d2dc202/1bbbd83a-c314-4c86-932d-48cc00372607"
 
   origin {
     origin_id                = "s3-site"
