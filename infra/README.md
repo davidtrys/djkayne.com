@@ -12,7 +12,7 @@ Day-to-day site edits never touch this folder. Run it once to set up, and again 
 
 ## One-time setup
 
-You need the AWS CLI, Terraform 1.6 or newer, and an AWS sign-in with admin rights for the first run.
+You need the AWS CLI, Terraform 1.10 or newer, and an AWS sign-in with admin rights for the first run.
 
 ```sh
 aws configure sso            # or: aws configure (access key for an admin user)
@@ -63,15 +63,4 @@ In the CloudFront console, open the distribution and choose the **Free** flat-ra
 
 ## State
 
-State is local (`infra/terraform.tfstate`, git-ignored). Back it up, or move it to an S3 backend so it isn't tied to one machine:
-
-```hcl
-terraform {
-  backend "s3" {
-    bucket       = "<a private state bucket>"
-    key          = "djkayne/terraform.tfstate"
-    region       = "us-east-1"
-    use_lockfile = true
-  }
-}
-```
+State is stored remotely in a private, versioned, AES-256 encrypted S3 bucket (`djkayne-com-tfstate`, `BucketOwnerEnforced`, all public access blocked, TLS-only bucket policy) using Terraform's native S3 lockfiles (`use_lockfile = true`, no DynamoDB table required). The state bucket is bootstrapped outside this Terraform configuration so state is never tied to a single machine.

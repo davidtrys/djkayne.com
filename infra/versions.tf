@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">= 1.6"
+  required_version = ">= 1.10"
 
   required_providers {
     aws = {
@@ -8,8 +8,13 @@ terraform {
     }
   }
 
-  # State is local for now (infra/terraform.tfstate, git-ignored).
-  # To share it across machines, move it to an S3 backend; see infra/README.md.
+  backend "s3" {
+    bucket       = "djkayne-com-tfstate"
+    key          = "djkayne/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
 }
 
 # Everything lives in us-east-1: CloudFront only accepts ACM certificates from there.
