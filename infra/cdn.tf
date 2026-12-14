@@ -13,52 +13,23 @@ resource "aws_cloudfront_function" "rewrite" {
   code    = file("${path.module}/rewrite.js")
 }
 
-# AWS managed cache policy, looked up by name so no ID is hard-coded.
+resource "aws_cloudfront_function" "headers" {
+  name    = "djkayne-headers"
+  runtime = "cloudfront-js-2.0"
+  comment = "Add CSP, Permissions-Policy, and X-Frame-Options DENY"
+  publish = true
+  code    = file("${path.module}/headers.js")
+}
+
+# AWS managed policies, looked up by name so no IDs are hard-coded.
+# (CloudFront's Free flat-rate plan does not allow custom response headers policies,
+# so CSP and Permissions-Policy are injected by the viewer-response function above.)
 data "aws_cloudfront_cache_policy" "optimized" {
   name = "Managed-CachingOptimized"
 }
 
-# Custom response headers policy preserving standard security headers while
-# adding Permissions-Policy and a strict CSP (all scripts are external same-origin files).
-resource "aws_cloudfront_response_headers_policy" "security" {
-  name    = "djkayne-security-headers"
-  comment = "Security headers with CSP and Permissions-Policy for djkayne.com"
-
-  security_headers_config {
-    content_security_policy {
-      content_security_policy = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests"
-      override                = true
-    }
-
-    content_type_options {
-      override = true
-    }
-
-    frame_options {
-      frame_option = "DENY"
-      override     = true
-    }
-
-    referrer_policy {
-      referrer_policy = "strict-origin-when-cross-origin"
-      override        = true
-    }
-
-    strict_transport_security {
-      access_control_max_age_sec = 31536000
-      include_subdomains         = false
-      preload                    = false
-      override                   = true
-    }
-  }
-
-  custom_headers_config {
-    items {
-      header   = "Permissions-Policy"
-      value    = "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
-      override = true
-    }
-  }
+data "aws_cloudfront_response_headers_policy" "security" {
+  name = "Managed-SecurityHeadersPolicy"
 }
 
 resource "aws_cloudfront_distribution" "site" {
@@ -84,11 +55,16 @@ resource "aws_cloudfront_distribution" "site" {
     cached_methods             = ["GET", "HEAD"]
     compress                   = true
     cache_policy_id            = data.aws_cloudfront_cache_policy.optimized.id
-    response_headers_policy_id = aws_cloudfront_response_headers_policy.security.id
+    response_headers_policy_id = data.aws_cloudfront_response_headers_policy.security.id
 
     function_association {
       event_type   = "viewer-request"
       function_arn = aws_cloudfront_function.rewrite.arn
+    }
+
+    function_association {
+      event_type   = "viewer-response"
+      function_arn = aws_cloudfront_function.headers.arn
     }
   }
 

@@ -11,7 +11,7 @@ repo:
   note: Astro site, Terraform infrastructure, and OIDC deployment workflows.
 problem: I wanted a portfolio that also shows the cloud and infrastructure skills I'm applying for.
 built:
-  - The static Astro site lives in a private S3 bucket. Only CloudFront can read it, through origin access control. CloudFront serves it over HTTPS and HTTP/3 with a custom response headers policy enforcing HSTS, Permissions-Policy, and a strict Content Security Policy (external same-origin scripts only).
+  - The static Astro site lives in a private S3 bucket. Only CloudFront can read it, through origin access control. CloudFront serves it over HTTPS and HTTP/3 with AWS-managed security headers plus a viewer-response CloudFront Function enforcing Permissions-Policy and a strict Content Security Policy (external same-origin scripts only).
   - A CloudFront Function redirects www to the bare domain and maps clean URLs such as /projects/ to their index pages. The site's own 404 page handles anything missing.
   - A free ACM certificate is validated through Route 53, which also holds the A and AAAA alias records for both names.
   - Terraform manages the site's S3 bucket, CloudFront distribution, ACM certificate, DNS records, and GitHub OIDC deployment role, integrating with an existing Route 53 hosted zone and AWS WAF web ACL.
