@@ -63,4 +63,53 @@ In the CloudFront console, open the distribution and choose the **Free** flat-ra
 
 ## State
 
-State is stored remotely in a private, versioned, AES-256 encrypted S3 bucket (`djkayne-com-tfstate`, `BucketOwnerEnforced`, all public access blocked, TLS-only bucket policy) using Terraform's native S3 lockfiles (`use_lockfile = true`, no DynamoDB table required). The state bucket is bootstrapped outside this Terraform configuration so state is never tied to a single machine.
+State is stored remotely in a private, versioned S3 bucket (`djkayne-com-tfstate` in `us-east-1`) using Terraform's native S3 lockfiles (`use_lockfile = true`, no DynamoDB table required). The GitHub Actions deploy role (`djkayne-github-deploy`) intentionally has no access to the state bucket.
+
+### Bucket prerequisites (before first `terraform init`)
+
+The state bucket is bootstrapped outside this Terraform configuration with:
+
+- All four S3 Block Public Access settings enabled
+- Object ownership set to `BucketOwnerEnforced` (ACLs disabled)
+- Bucket versioning enabled (for point-in-time state recovery)
+- Default server-side encryption enabled with SSE-S3 (`AES256`)
+- Bucket policy denying any request where `aws:SecureTransport` is `false`
+
+### Setup on a new or replacement workstation
+
+1. Sign in to AWS (`aws login` or `aws configure sso`) and confirm the account with `aws sts get-caller-identity`.
+2. Run `terraform -chdir=infra init` followed by `terraform -chdir=infra plan` to confirm zero drift.
+
+### Minimum IAM permissions for the S3 backend
+
+For the default workspace (`key = "djkayne/terraform.tfstate"`), an operator role needs only:
+
+- `s3:ListBucket` on `arn:aws:s3:::djkayne-com-tfstate` with condition `StringEquals` on `s3:prefix` for `["djkayne/terraform.tfstate", "djkayne/terraform.tfstate.tflock"]`
+- `s3:GetObject` and `s3:PutObject` on `arn:aws:s3:::djkayne-com-tfstate/djkayne/terraform.tfstate` and `arn:aws:s3:::djkayne-com-tfstate/djkayne/terraform.tfstate.tflock`
+- `s3:DeleteObject` scoped **only** to `arn:aws:s3:::djkayne-com-tfstate/djkayne/terraform.tfstate.tflock` (required to release native lockfiles; keep delete access off the state object itself)
+
+### Recovering from a previous state version
+
+1. List available versions:
+   ```sh
+   aws s3api list-object-versions --bucket djkayne-com-tfstate --prefix djkayne/terraform.tfstate
+   ```
+2. Download and inspect the target `VersionId` locally:
+   ```sh
+   aws s3api get-object --bucket djkayne-com-tfstate --key djkayne/terraform.tfstate --version-id <VERSION_ID> recovered.tfstate
+   ```
+3. Restore it as a new version (preserving history) with `terraform -chdir=infra state push recovered.tfstate`, verify with `terraform -chdir=infra plan`, and delete the local `recovered.tfstate` file.
+
+### Clearing a stale lock
+
+If a Terraform run crashes and leaves a lock behind:
+
+1. Confirm no other `terraform` process is actively running on this or another machine.
+2. Inspect the lock metadata (`ID`, `Who`, `Operation`, `Created`):
+   ```sh
+   aws s3 cp s3://djkayne-com-tfstate/djkayne/terraform.tfstate.tflock -
+   ```
+3. Only after confirming the lock is stale, release it with:
+   ```sh
+   terraform -chdir=infra force-unlock <LOCK_ID>
+   ```
