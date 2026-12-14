@@ -36,19 +36,7 @@ const nav = [
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0e131a" media="(prefers-color-scheme: dark)" />
-    <script is:inline>
-      (() => {
-        try {
-          const t = localStorage.getItem('theme');
-          if (t === 'light' || t === 'dark') {
-            document.documentElement.dataset.theme = t;
-            document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
-              m.setAttribute('content', t === 'dark' ? '#0e131a' : '#f2f4f7');
-            });
-          }
-        } catch {}
-      })();
-    </script>
+    <script is:inline src="/theme-init.js"></script>
     <noscript><style>.tb-nav__theme{display:none!important}</style></noscript>
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
