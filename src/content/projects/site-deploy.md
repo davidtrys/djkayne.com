@@ -11,8 +11,8 @@ built:
   - A CloudFront Function redirects www to the bare domain and maps clean URLs such as /projects/ to their index pages. The site's own 404 page handles anything missing.
   - A free ACM certificate is validated through Route 53, which also holds the A and AAAA alias records for both names.
   - All 19 AWS resources are defined in Terraform.
-  - GitHub Actions type-checks and builds every pull request. Every push to main uploads the build to S3 and clears the CloudFront cache.
-  - No AWS keys are stored anywhere. The workflow signs in with GitHub's short-lived OIDC token. The IAM role trusts only the production environment on main, matched on GitHub's immutable repository and owner IDs, and can only write one bucket and clear one distribution's cache.
+  - GitHub Actions audits dependencies, type-checks, and builds every pull request. On main, an unprivileged build job produces the static artifact and a separate production job uploads it to S3 and clears the CloudFront cache.
+  - No AWS keys are stored anywhere. Actions are pinned to commit SHAs, and only the deploy job requests GitHub's short-lived OIDC token. The IAM role trusts only the production environment on main, matched on GitHub's immutable repository and owner IDs, and can only write one bucket and clear one distribution's cache.
 stack:
   - Astro
   - TypeScript
