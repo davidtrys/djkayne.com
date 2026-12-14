@@ -14,7 +14,7 @@ built:
   - The static Astro site lives in a private S3 bucket. Only CloudFront can read it, through origin access control. CloudFront serves it over HTTPS and HTTP/3 with AWS-managed security headers.
   - A CloudFront Function redirects www to the bare domain and maps clean URLs such as /projects/ to their index pages. The site's own 404 page handles anything missing.
   - A free ACM certificate is validated through Route 53, which also holds the A and AAAA alias records for both names.
-  - All 19 AWS resources are defined in Terraform.
+  - Terraform manages the site's S3 bucket, CloudFront distribution, ACM certificate, DNS records, and GitHub OIDC deployment role, integrating with an existing Route 53 hosted zone and AWS WAF web ACL.
   - GitHub Actions audits dependencies, type-checks, and builds every pull request. On main, an unprivileged build job produces the static artifact and a separate production job uploads it to S3 and clears the CloudFront cache.
   - No AWS keys are stored anywhere. Actions are pinned to commit SHAs, and only the deploy job requests GitHub's short-lived OIDC token. The IAM role trusts only the production environment on main, matched on GitHub's immutable repository and owner IDs, and can only write one bucket and clear one distribution's cache.
 stack:

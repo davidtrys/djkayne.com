@@ -6,7 +6,7 @@ Source code and AWS infrastructure for [djkayne.com](https://djkayne.com) — Da
 
 - **Static hosting on AWS:** Built Astro output is stored in a private, AES-256 encrypted Amazon S3 bucket (`BucketOwnerEnforced`, all public access blocked) and served exclusively through Amazon CloudFront using SigV4 Origin Access Control, HTTP/3, TLS 1.3 (`TLSv1.3_2025`), AWS WAF, and AWS-managed security headers.
 - **Edge URL handling:** A CloudFront Function (`infra/rewrite.js`) redirects `www.djkayne.com` to the apex domain and rewrites clean directory routes to `index.html`.
-- **Infrastructure as Code:** All AWS resources (S3, CloudFront, ACM, Route 53, and GitHub OIDC IAM) are defined in Terraform under `infra/`.
+- **Infrastructure as Code:** Terraform under `infra/` manages the site's S3 bucket, CloudFront distribution, ACM certificate, DNS records, and GitHub OIDC deployment role, integrating with an existing Route 53 hosted zone and AWS WAF web ACL.
 - **Keyless, isolated CI/CD:**
   - Pull requests run `.github/workflows/check.yml` (`npm audit --audit-level=high`, `astro check`, `astro build`).
   - Merges to `main` run `.github/workflows/deploy.yml` in two isolated jobs: an unprivileged `build` job (`contents: read`) uploads the static artifact, and a separate `production` `deploy` job (`id-token: write` only) verifies the artifact before authenticating to AWS via short-lived GitHub OIDC tokens.
