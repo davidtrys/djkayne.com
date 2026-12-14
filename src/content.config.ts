@@ -31,6 +31,14 @@ const projects = defineCollection({
         note: z.string().optional(),
       })
       .optional(),
+    /** Optional link to a public source repository (used for this portfolio's own repo). */
+    repo: z
+      .object({
+        label: z.string(),
+        href: z.url(),
+        note: z.string().optional(),
+      })
+      .optional(),
     featured: z.boolean().default(false),
     /** Drafts render in dev only (the deployment sheet waits for launch). */
     draft: z.boolean().default(false),

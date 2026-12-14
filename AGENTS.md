@@ -27,7 +27,7 @@ David Kayne's portfolio. It is a static Astro + TypeScript site, deployed to AWS
 
 - **Every claim must match David's resume** (`public/david-kayne-resume.pdf`) or what David has said. Never invent numbers, results, testimonials, employers or dates. Keep figures with their qualifiers ("up to ~200 a day" is capacity, not a total).
 - **Meta work** (David is a contractor through Insight Global): no screenshots, internal names, tools, data or process details beyond what the resume already says.
-- **No links out** to project repos, live services, server names, IPs or invite links. The site never calls David's agents or servers.
+- **No links out** to private project repos, live private services, server names, IPs or invite links (exceptions: the isolated synthetic Longevity Dashboard demo and this portfolio's own public GitHub repo). The site never calls David's agents or servers.
 - **Status stays honest.** In-progress work is "in progress"; planned work is "planned". Any project marked `draft: true` shows in dev only. `site-deploy.md` describes the live setup in `infra/` and `.github/workflows/`, so update it when those change.
 - `PRODUCT.md` is the product brief, and `DESIGN.md` is the visual system (architecture-sheet world: orange only for flow, blue only for actions, status shown by line pattern). Follow both. Don't restyle the site while making a content edit.
 

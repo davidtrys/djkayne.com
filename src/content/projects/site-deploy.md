@@ -5,6 +5,10 @@ order: 6
 pitch: djkayne.com is itself a small cloud project, defined in Terraform and deployed by GitHub Actions without a single stored AWS key.
 status: running
 statusLabel: Live since November 2026
+repo:
+  label: View source on GitHub
+  href: https://github.com/davidtrys/djkayne.com
+  note: Astro site, Terraform infrastructure, and OIDC deployment workflows.
 problem: I wanted a portfolio that also shows the cloud and infrastructure skills I'm applying for.
 built:
   - The static Astro site lives in a private S3 bucket. Only CloudFront can read it, through origin access control. CloudFront serves it over HTTPS and HTTP/3 with AWS-managed security headers.
