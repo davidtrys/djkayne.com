@@ -42,9 +42,66 @@ jobs:
             echo "::error::Expected nonempty JS assets missing under dist/_astro"
             exit 1
           fi
-          while IFS= read -r -d '' page; do
-            if grep -oE '<script[^>]*>' "$page" | grep -vq 'src='; then
-              echo "::error::Inline <script> found in $page; CloudFront CSP requires external scripts (script-src 'self')"
-              exit 1
-            fi
-          done < <(find dist -type f -name '*.html' -print0)
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          import sys
+
+          dist = Path("dist").resolve()
+          non_exec_types = {"application/json", "application/ld+json", "importmap", "speculationrules"}
+          errors = []
+
+          class ScriptChecker(HTMLParser):
+              def __init__(self, page: Path):
+                  super().__init__()
+                  self.page = page
+                  self.in_exec_script = False
+
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() != "script":
+                      return
+                  attr_map = {k.lower(): (v or "") for k, v in attrs}
+                  script_type = attr_map.get("type", "").split(";", 1)[0].strip().lower()
+                  if script_type in non_exec_types:
+                      return
+                  self.in_exec_script = True
+                  src = attr_map.get("src", "").strip()
+                  if not src:
+                      errors.append(f"{self.page}: executable <script> missing src attribute")
+                      return
+                  parsed = urlsplit(src)
+                  if parsed.scheme or parsed.netloc or not parsed.path.startswith("/"):
+                      errors.append(f"{self.page}: script src must be a root-relative same-origin path: {src!r}")
+                      return
+                  target = (dist / parsed.path.lstrip("/")).resolve()
+                  try:
+                      target.relative_to(dist)
+                  except ValueError:
+                      errors.append(f"{self.page}: script src escapes dist/: {src!r}")
+                      return
+                  if not target.is_file() or target.stat().st_size == 0:
+                      errors.append(f"{self.page}: script src missing or empty in dist/: {src!r}")
+
+              def handle_data(self, data):
+                  if self.in_exec_script and data.strip():
+                      errors.append(f"{self.page}: executable <script> contains inline body")
+
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script":
+                      self.in_exec_script = False
+
+          html_files = sorted(dist.rglob("*.html"))
+          if not html_files:
+              errors.append("No HTML files found under dist/")
+
+          for page in html_files:
+              checker = ScriptChecker(page.relative_to(dist))
+              checker.feed(page.read_text(encoding="utf-8"))
+              checker.close()
+
+          if errors:
+              for err in errors:
+                  print(f"::error::{err}")
+              sys.exit(1)
+          PY
