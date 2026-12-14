@@ -84,14 +84,28 @@ jobs:
               exit 1
             fi
           done
+          if [ ! -s dist/theme-init.js ]; then
+            echo "::error::Expected nonempty external theme script missing: dist/theme-init.js"
+            exit 1
+          fi
           if [ ! -d dist/_astro ] || [ -z "$(find dist/_astro -type f -size +0c -name '*.css' -print -quit)" ]; then
             echo "::error::Expected nonempty CSS assets missing under dist/_astro"
+            exit 1
+          fi
+          if [ -z "$(find dist/_astro -type f -size +0c -name '*.js' -print -quit)" ]; then
+            echo "::error::Expected nonempty JS assets missing under dist/_astro"
             exit 1
           fi
           if [ -z "$(find dist/_astro -type f -size +0c -name '*.woff2' -print -quit)" ]; then
             echo "::error::Expected nonempty font assets missing under dist/_astro"
             exit 1
           fi
+          while IFS= read -r -d '' page; do
+            if grep -oE '<script[^>]*>' "$page" | grep -vq 'src='; then
+              echo "::error::Inline <script> found in $page; CloudFront CSP requires external scripts (script-src 'self')"
+              exit 1
+            fi
+          done < <(find dist -type f -name '*.html' -print0)
 
       - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:

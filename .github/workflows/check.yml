@@ -31,3 +31,20 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm run check
       - run: npm run build
+
+      - name: Verify CSP script requirements
+        run: |
+          if [ ! -s dist/theme-init.js ]; then
+            echo "::error::Expected nonempty external theme script missing: dist/theme-init.js"
+            exit 1
+          fi
+          if [ -z "$(find dist/_astro -type f -size +0c -name '*.js' -print -quit)" ]; then
+            echo "::error::Expected nonempty JS assets missing under dist/_astro"
+            exit 1
+          fi
+          while IFS= read -r -d '' page; do
+            if grep -oE '<script[^>]*>' "$page" | grep -vq 'src='; then
+              echo "::error::Inline <script> found in $page; CloudFront CSP requires external scripts (script-src 'self')"
+              exit 1
+            fi
+          done < <(find dist -type f -name '*.html' -print0)
