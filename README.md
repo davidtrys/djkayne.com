@@ -4,7 +4,7 @@ Source code and AWS infrastructure for [djkayne.com](https://djkayne.com) — Da
 
 ## Architecture & security highlights
 
-- **Static hosting on AWS:** Built Astro output is stored in a private, AES-256 encrypted Amazon S3 bucket (`BucketOwnerEnforced`, all public access blocked) and served exclusively through Amazon CloudFront using SigV4 Origin Access Control, HTTP/3, TLS 1.3 (`TLSv1.3_2025`), AWS WAF, and a custom response headers policy (HSTS, `Permissions-Policy`, and strict `Content-Security-Policy` with external-only scripts).
+- **Static hosting on AWS:** Built Astro output is stored in a private, AES-256 encrypted Amazon S3 bucket (`BucketOwnerEnforced`, all public access blocked) and served exclusively through Amazon CloudFront using SigV4 Origin Access Control, HTTP/3, TLS 1.3 (`TLSv1.3_2025`), AWS WAF, AWS-managed security headers, and a viewer-response CloudFront Function (`infra/headers.js`) enforcing `Permissions-Policy` and a strict `Content-Security-Policy` with external-only scripts.
 - **Edge URL handling:** A CloudFront Function (`infra/rewrite.js`) redirects `www.djkayne.com` to the apex domain and rewrites clean directory routes to `index.html`.
 - **Infrastructure as Code:** Terraform under `infra/` manages the site's S3 bucket, CloudFront distribution, ACM certificate, DNS records, and GitHub OIDC deployment role, integrating with an existing Route 53 hosted zone and AWS WAF web ACL.
 - **Keyless, isolated CI/CD:**
