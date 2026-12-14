@@ -1,31 +1,41 @@
 # djkayne.com
 
-David Kayne's portfolio: four pages built with Astro and TypeScript, where each project is an interactive architecture drawing. It's hosted on AWS S3 + CloudFront and deployed by GitHub Actions.
+Source code and AWS infrastructure for [djkayne.com](https://djkayne.com) — David Kayne's portfolio, built with Astro and TypeScript as interactive engineering architecture sheets.
 
-## Editing the site
+## Architecture & security highlights
 
-1. Make the change locally with Claude Code, Codex, Hermes or by hand. `AGENTS.md` tells agents where everything lives and what the rules are.
-2. Commit it on a branch and open a pull request. The **Check** workflow type-checks and builds it.
-3. Merge to `main`. The **Deploy** workflow publishes it to https://djkayne.com in a few minutes.
+- **Static hosting on AWS:** Built Astro output is stored in a private, AES-256 encrypted Amazon S3 bucket (`BucketOwnerEnforced`, all public access blocked) and served exclusively through Amazon CloudFront using SigV4 Origin Access Control, HTTP/3, TLS 1.3 (`TLSv1.3_2025`), AWS WAF, and AWS-managed security headers.
+- **Edge URL handling:** A CloudFront Function (`infra/rewrite.js`) redirects `www.djkayne.com` to the apex domain and rewrites clean directory routes to `index.html`.
+- **Infrastructure as Code:** Terraform under `infra/` manages the site's S3 bucket, CloudFront distribution, ACM certificate, DNS records, and GitHub OIDC deployment role, integrating with an existing Route 53 hosted zone and AWS WAF web ACL.
+- **Keyless, isolated CI/CD:**
+  - Pull requests run `.github/workflows/check.yml` (`npm audit --audit-level=high`, `astro check`, `astro build`).
+  - Merges to `main` run `.github/workflows/deploy.yml` in two isolated jobs: an unprivileged `build` job (`contents: read`) uploads the static artifact, and a separate `production` `deploy` job (`id-token: write` only) verifies the artifact before authenticating to AWS via short-lived GitHub OIDC tokens.
+  - The IAM trust policy requires exact matches on immutable GitHub owner/repository IDs, the `production` environment, and `refs/heads/main`.
+  - All GitHub Actions are pinned to full commit SHAs and maintained by `.github/dependabot.yml` (alongside `npm` and Terraform provider updates).
 
-Small edits can go straight to `main` if you prefer. The deploy runs the same checks first.
+## Repository layout
 
-## Run it locally
+| Path | Purpose |
+| --- | --- |
+| `src/pages/` | Astro pages (Home, Projects, About & resume, Contact, 404) |
+| `src/content/projects/` | Case study content sheets |
+| `src/data/diagrams.ts` | Interactive architecture diagram definitions |
+| `src/components/` | UI components, diagram renderer, mock dashboard, scripted chat |
+| `infra/` | Terraform configuration for AWS (see `infra/README.md`) |
+| `.github/workflows/` | PR check and OIDC deployment workflows |
+| `DESIGN.md` | Visual design system documentation |
+| `AGENTS.md` | Maintenance notes and rules for coding agents |
+
+## Run locally
 
 ```sh
 npm install
-npm run dev      # http://localhost:4321, with a banner listing any placeholders
-npm run check    # type-check
+npm run dev      # http://localhost:4321
+npm run check    # astro check (TypeScript + Astro diagnostics)
 npm run build    # static site in dist/
-npm run preview  # serve the production build
+npm run preview  # serve dist/
 ```
 
-## Still open
+## How changes ship
 
-- `src/components/ScriptedChat.astro`: the ATLAS chat is placeholder dialogue. Replace it with an exchange you're happy to show.
-- `src/config/site.ts` → `showConsultingNote`: set it to `true` to show the Pittsburgh consulting line.
-- `src/content/projects/site-deploy.md` has no "What I learned" yet. Add it in your own words and the row appears.
-
-## Infrastructure
-
-The AWS setup is Terraform in `infra/`. See `infra/README.md` for the one-time setup and for connecting GitHub to AWS.
+All changes go through a branch and pull request. The **Check** workflow must pass before merging to `main`, which triggers the **Deploy** workflow to publish to [djkayne.com](https://djkayne.com).

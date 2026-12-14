@@ -27,7 +27,8 @@ const total = projects.length;
       <p>
         Each project is drawn as an architecture sheet. Select a component to read its note, or play the numbered
         flow. Nothing here connects to my private agents or personal data; the Longevity Dashboard links to an
-        isolated read-only demo backed by synthetic data.
+        isolated read-only demo backed by synthetic data, and this site’s deployment sheet links to its public GitHub
+        repository.
       </p>
     </header>
 
@@ -68,6 +69,15 @@ const total = projects.length;
                       {p.data.demo.note && <p class="psheet__demo-note">{p.data.demo.note}</p>}
                     </div>
                   )}
+                  {p.data.repo && (
+                    <div class="psheet__actions">
+                      <a class="btn" href={p.data.repo.href} target="_blank" rel="noopener noreferrer">
+                        {p.data.repo.label}
+                        <Icon name="arrow-up-right" />
+                      </a>
+                      {p.data.repo.note && <p class="psheet__demo-note">{p.data.repo.note}</p>}
+                    </div>
+                  )}
                 </div>
                 <Status status={p.data.status} label={p.data.statusLabel} />
               </header>
@@ -92,7 +102,10 @@ const total = projects.length;
               <TitleBlock
                 sheet={`${i + 1} of ${total}`}
                 drawing={p.data.short}
-                cells={p.data.demo ? [{ k: 'Live demo', v: new URL(p.data.demo.href).host, href: p.data.demo.href, external: true }] : []}
+                cells={[
+                  ...(p.data.demo ? [{ k: 'Live demo', v: new URL(p.data.demo.href).host, href: p.data.demo.href, external: true }] : []),
+                  ...(p.data.repo ? [{ k: 'Repository', v: new URL(p.data.repo.href).pathname.slice(1), href: p.data.repo.href, external: true }] : []),
+                ]}
               />
             </article>
           );

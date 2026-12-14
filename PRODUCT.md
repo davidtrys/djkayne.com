@@ -58,7 +58,7 @@ What makes it his: automation used in paid production work (calibration at Meta 
 
 **Hard constraints:**
 
-- No links out to project repos, live services, server names, IPs or invite links. The only outside links are David's LinkedIn and GitHub profiles, for contact.
+- No links out to private project repos, live private services, server names, IPs or invite links. Outside links are limited to David's LinkedIn and GitHub profiles, the isolated read-only Longevity Dashboard demo (synthetic data), and this portfolio's own public GitHub repository.
 - Nothing on the site calls David's agents or servers.
 - Meta work: no screenshots, internal names, tools, data or process details.
 - Scale figures must keep their wording. For example, "~200 calibrations daily" is a capacity, not a total.
