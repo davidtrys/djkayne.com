@@ -118,40 +118,7 @@ export const diagrams: Record<string, Diagram> = {
     ],
   },
 
-  atlas: {
-    id: 'atlas',
-    title: 'ATLAS, conversational agent',
-    summary:
-      'Each Discord message goes to a classifier, which sends it either to an ATLAS LLM call on Luna 6 or to a Python script. Both paths pull from the SQLite database, and ATLAS replies in the Discord chat.',
-    width: 940,
-    height: 430,
-    flowTitle: 'Behind each message',
-    nodes: [
-      { id: 'discord', label: 'Discord chat', sub: '12 people role-play', icon: 'message-square', x: 10, y: 165, w: 190, h: 100, status: 'running',
-        note: 'ATLAS runs in its own Discord server, separate from AI Dojo. “Atlas has 12 people who role play with him in that server”.' },
-      { id: 'classifier', label: 'Classifier', sub: 'Routes messages', icon: 'git-branch', x: 250, y: 165, w: 190, h: 100, status: 'running',
-        note: 'Every message goes to a classifier first. It decides whether the message needs an ATLAS LLM call or a Python script.' },
-      { id: 'llm', label: 'ATLAS LLM call', sub: 'Luna 6', icon: 'bot', x: 496, y: 40, w: 200, h: 100, status: 'running',
-        note: 'The “AI configured role play bot”, called on Luna 6 when the classifier sends a message its way.' },
-      { id: 'script', label: 'Python script', sub: 'Handles the rest', icon: 'square-terminal', x: 496, y: 290, w: 200, h: 100, status: 'running',
-        note: '“Lots of supporting python scripts” handle messages without an LLM call, for cost savings and always-on architecture.' },
-      { id: 'sqlite', label: 'SQLite', sub: 'Memory and context', icon: 'database', x: 746, y: 165, w: 190, h: 100, status: 'running',
-        note: 'A SQLite database holds memory and conversation context. Both the LLM call and the scripts pull from it.' },
-    ],
-    edges: [
-      { from: 'discord', to: 'classifier', step: 1 },
-      { from: 'classifier', to: 'llm', mode: 'hvh', via: 468, step: 2 },
-      { from: 'classifier', to: 'script', mode: 'hvh', via: 468 },
-      { from: 'sqlite', to: 'llm', mode: 'hvh', via: 721, step: 3, verb: 'Read by' },
-      { from: 'sqlite', to: 'script', mode: 'hvh', via: 721 },
-    ],
-    steps: [
-      { caption: 'A message arrives from the Discord chat.', nodes: ['discord', 'classifier'], edges: [0] },
-      { caption: 'The classifier sends it to an ATLAS LLM call (Luna 6) or a Python script.', nodes: ['classifier', 'llm', 'script'], edges: [1, 2] },
-      { caption: 'Either path pulls what it needs from the SQLite database.', nodes: ['sqlite', 'llm', 'script'], edges: [3, 4] },
-      { caption: 'ATLAS replies in the Discord chat.', nodes: ['discord'], edges: [] },
-    ],
-  },
+  // ATLAS has multiple scripted routes and a responsive grid. See atlasFlow.ts.
 
   'longevity-dashboard': {
     id: 'longevity-dashboard',

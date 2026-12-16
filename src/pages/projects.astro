@@ -82,8 +82,13 @@ const total = projects.length;
                 <Status status={p.data.status} label={p.data.statusLabel} />
               </header>
 
-              {d && (
-                <div class={`psheet__draw ${p.id === 'atlas' ? 'psheet__draw--chat' : ''}`}>
+              {p.id === 'atlas' ? (
+                <div class="psheet__draw psheet__draw--atlas">
+                  <ScriptedChat />
+                  <Legend />
+                </div>
+              ) : d && (
+                <div class="psheet__draw">
                   <div class="psheet__drawing">
                     <Diagram diagram={d} />
                     <Legend flow={!!d.steps?.length} />
@@ -91,7 +96,6 @@ const total = projects.length;
                   <div class="psheet__side">
                     <DiagramNotes diagram={d} />
                   </div>
-                  {p.id === 'atlas' && <ScriptedChat diagramId={d.id} />}
                 </div>
               )}
 
@@ -246,14 +250,6 @@ const total = projects.length;
   .psheet__side { min-width: 0; }
   .psheet__side :global(.dn) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--space-6); align-items: start; }
   @media (max-width: 52rem) { .psheet__side :global(.dn) { grid-template-columns: 1fr; } }
-  /* ATLAS: the scripted chat plays beside the drawing so both stay in view */
-  .psheet__draw--chat { grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 1fr); align-items: center; }
-  .psheet__draw--chat .psheet__side { grid-column: 1 / -1; grid-row: 2; }
-  @media (max-width: 64rem) {
-    .psheet__draw--chat { grid-template-columns: minmax(0, 1fr); }
-    .psheet__draw--chat .psheet__side { grid-row: auto; }
-  }
-
   .psheet__extra { padding: 0 var(--space-6) var(--space-5); }
   .psheet__spec { padding: var(--space-5) var(--space-6) var(--space-6); }
 
@@ -271,6 +267,7 @@ const total = projects.length;
     .psheet__head { flex-direction: column; padding: var(--space-5) var(--space-4) var(--space-4); }
     .psheet__head > div { flex: none; width: 100%; }
     .psheet__draw { padding: var(--space-4); }
+    .psheet__draw--atlas { padding-inline: var(--space-2); }
     .psheet__extra { padding: 0 var(--space-4) var(--space-4); }
     .psheet__spec { padding: var(--space-4); }
   }
