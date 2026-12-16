@@ -254,7 +254,7 @@ a:hover { color: var(--action-deep); text-decoration-thickness: 2px; }
 .titleblock {
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
   border-top: 1px solid var(--rule);
   position: relative;
 }

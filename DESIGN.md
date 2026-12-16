@@ -218,7 +218,7 @@ A cool, nearly monochrome drafting palette with two accents that each have one j
 
 ### Secondary
 - **Flow Orange** (`flow-orange` / `dark-flow-orange`): numbered flow discs on the drawing, in the mobile component list, and in step lists, plus the legend's "Flow step" swatch. Sheet-coloured numerals sit on it (white in light mode, dark charcoal in dark mode) for AA+ contrast.
-- **Flow Orange Bright** (`flow-orange-bright` / `dark-flow-orange-bright`): the live state. The travelling wire, the live node's border, and the arrowheads of a live wire. It never sits under text: the live disc stays Flow Orange and is marked by its scale and a Flow Wash ring. **Flow Wash** (`flow-wash` / `dark-flow-wash`) is the halo around a live node or a new chat message, and the background of the current step.
+- **Flow Orange Bright** (`flow-orange-bright` / `dark-flow-orange-bright`): the live state. The travelling wire, the live node's border, and the arrowheads of a live wire. It never sits under text: the live disc stays Flow Orange and is marked by its scale and a Flow Wash ring. **Flow Wash** (`flow-wash` / `dark-flow-wash`) is the halo around a live node or its numbered disc, and the background of the current step.
 
 ### Neutral
 - **Drafting Ground** (`drafting-ground` / `dark-drafting-ground`) with **Ground Dot** (`ground-dot` / `dark-ground-dot`): the page background. It carries a 1px dot every 16px.
@@ -239,7 +239,7 @@ A cool, nearly monochrome drafting palette with two accents that each have one j
 - **Mark Wash** (`mark-wash` / `dark-mark-wash`), **Mark Rule** (`mark-rule` / `dark-mark-rule`), **Mark Ink** (`mark-ink` / `dark-mark-ink`): a yellow sticky-note role for content that is not final. It covers placeholder chips, the dev-only banner, draft notes (the Projects draft strip and the Home register's draft tag), and the mock-dashboard stamp. Mark Ink also colours the warn flag icon in the mock chart, which shifts to bright amber in dark mode to stay legible on dark sheets. The role leaves when the placeholders do. It is never an accent, a status, or decoration.
 
 ### Named Rules
-**The One Moving Colour Rule.** Orange is the only thing that moves. Wire travel, the live node, the live disc, and the arrival of a new chat message are all orange. Nothing in ink or blue animates beyond a 160 to 240ms state transition.
+**The One Moving Colour Rule.** Orange is the only thing that moves. Wire travel, the live node and the live disc all use orange. Nothing in ink or blue animates beyond a 160 to 240ms state transition.
 
 **The Action Only Rule.** Blue appears only where a click or tap does something: buttons, links, and the focus ring. If it is blue, it is interactive.
 
@@ -274,11 +274,11 @@ A cool, nearly monochrome drafting palette with two accents that each have one j
 Pages are sheets on the ground. The content container is 88rem max (`max`) with a fluid gutter (`gutter`, 1rem to 2.5rem). Sheets pad at 2rem (`6`) and drop to 1.5rem/1rem below 48rem. Consecutive sheets are separated by 3rem (`7`). The spacing scale runs 0.25 to 4.5rem in steps `1` to `8`. The working rhythm is 0.75, 1, 1.5, and 2rem.
 
 - **Home lead sheet:** a two-column grid, notes (36fr, minimum 20rem) and drawing (64fr). The note panel sits under the notes column. The title block sits under the drawing column, bottom-right like a drawing's corner block: four columns, framed in ink, with the first cell tinted. Below 64rem it stacks as notes, drawing, note panel, title block. Below 36rem the title block becomes two columns.
-- **Projects:** a 15.5rem sticky drawing-set index beside the sheets. Each sheet runs head, then the drawing at full sheet width, then a two-column row of note panel and step list (1fr / 1.25fr, stacked under 52rem), then the spec, then a bottom title block. On the ATLAS sheet the scripted messages sit inside the full-width drawing, with the example selector and playback control above and the note panel below.
+- **Projects:** a 15.5rem sticky drawing-set index beside the sheets. At 56rem of available width it moves above the sheets. At 45rem the sheet padding tightens. Each sheet runs head, then the drawing at full sheet width, then a two-column row of note panel and step list (1fr / 1.25fr, stacked under 52rem), then the spec, then a bottom title block. On the ATLAS sheet the scripted messages sit inside the full-width drawing, with the example selector and playback control above and the note panel below.
 - **Title block strip:** every sheet ends with one. The cells read Sheet, Drawing, any sheet-specific cells, Drawn by, Revised. They are ruled label/value cells (auto-fit, minimum 10.5rem, no outer margin). The strip runs edge to edge using negative margins that match the sheet padding. Sheets are numbered within their page's set: Home 1 to 4 of 4, Projects n of 4, About and Contact 1 of 1. Contact rotates the strip into a 20rem side column whose cells share the full height equally. It returns to a strip below 60rem.
-- **Spec and skills rows:** a label column of 10 to 13rem beside the value, under a 2px ink top rule. The label stacks above the value below 40 to 48rem.
+- **Spec and skills rows:** a label column of 10 to 13rem beside the value, under a 2px ink top rule. Project labels stack above values when the spec has 35rem or less. Skills stack below 48rem.
 - **Responsive drawing:** the diagram is its own inline-size container. Below 42rem container width, node padding tightens and icons drop to 15px. Between 35rem and 47rem, sub-labels hide by default, because box height shrinks with width faster than the text does. A fit check in `src/scripts/diagram.ts` shows them again whenever every box can hold them, and the note panel always carries them. **Below 35rem the shared diagram becomes a numbered component list.** Wires, group fills, and placed discs disappear. Each component becomes a full-width row. Group names become section labels separated by a 1px Rule hairline. A short 2px ink connector joins rows that are linked, and the step number (a 1.375rem orange disc) rides that connector, as it does on the wire in the full drawing. A row that branches, or that crosses into a new section, carries its disc at the top-right corner and a "From <source>" line. A step that points back up the list adds a "Posts back to <target>" line with a small inline disc.
-- **Nav:** a title-block bar. The name cell sits on the left, ruled link cells in the middle, and a quiet light/dark theme toggle cell at the far right. Below 52rem link padding tightens; below 44rem it becomes a two-row grid with name and theme toggle on top and evenly shared link cells underneath.
+- **Nav:** a title-block bar. The name cell sits on the left, ruled link cells in the middle, and a quiet light/dark theme toggle cell at the far right. Link padding tightens at 49rem of available width. At 41rem the links move below the name and theme toggle. At 16rem each cell gets its own row.
 
 ## Elevation & Depth
 
@@ -286,7 +286,7 @@ The system is mostly flat. Depth comes from a sheet resting on the ground, not f
 
 ### Shadow Vocabulary
 - **Sheet rest** (`--shadow-sheet`: `0 1px 2px rgb(28 36 48 / 0.05), 0 10px 30px -12px rgb(28 36 48 / 0.16)` in light mode; `0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -12px rgb(0 0 0 / 0.65)` in dark mode): only on sheets, which lift slightly off the drafting ground.
-- **Live glow** (`--shadow-live`: `0 0 0 3px var(--flow-wash), 0 6px 18px -6px rgb(179 90 0 / 0.45)` in light mode; `0 0 0 3px var(--flow-wash), 0 8px 22px -6px rgb(255 159 56 / 0.32)` in dark mode): the live diagram node during flow playback. New chat messages use only the 3px wash ring.
+- **Live glow** (`--shadow-live`: `0 0 0 3px var(--flow-wash), 0 6px 18px -6px rgb(179 90 0 / 0.45)` in light mode; `0 0 0 3px var(--flow-wash), 0 8px 22px -6px rgb(255 159 56 / 0.32)` in dark mode): the live diagram node during flow playback. The current ATLAS disc gets a 3px wash ring.
 - **Disc knockout** (`box-shadow: 0 0 0 3px var(--sheet)`): a sheet-coloured ring that separates a flow disc from the wire under it.
 - **Tooltip** (`--shadow-tip`: `0 4px 12px -4px rgb(28 36 48 / 0.4)` in light mode; `0 6px 16px -4px rgb(0 0 0 / 0.65)` in dark mode): the chart tooltip only.
 
@@ -295,7 +295,7 @@ The system is mostly flat. Depth comes from a sheet resting on the ground, not f
 
 ## Shapes
 
-Corners are tight and technical. Buttons, nodes, note panels, mock panels, chat messages, and group fills use a 3px radius (`tight`). Sheets and the nav bar are square. Flow discs are the only circles. Stroke weights carry meaning: 1px hairlines for frames and rules, 1.25px for group boundaries, 1.5px for chat bubbles and step rings, 2px for components, connectors, and buttons, and 2.5px for status lines. Connectors are orthogonal and end in filled triangular arrowheads. Icons are inline Lucide at a 1.75 stroke, 16 to 20px, in `currentColor`.
+Corners are tight and technical. Buttons, nodes, note panels, mock panels and group fills use a 3px radius (`tight`). Sheets and the nav bar are square. Flow discs are the only circles. Stroke weights carry meaning: 1px hairlines for frames and rules, 1.25px for group boundaries, 1.5px for step rings, 2px for components, connectors, and buttons, and 2.5px for status lines. Connectors are orthogonal and end in filled triangular arrowheads. Icons are inline Lucide at a 1.75 stroke, 16 to 20px, in `currentColor`.
 
 **The Reserved Dash Rule.** Dashes belong to status. Group boundaries therefore use a long dash-dot SVG stroke (`16 4 2 4`) in Frame over a Group Tint fill, a pattern no status uses.
 
@@ -311,7 +311,7 @@ Solid and plain. Blue because they act.
 - **Disabled:** `aria-disabled`, Rule border, Group Tint fill, Ink 3 text.
 
 ### Navigation
-- A sheet-coloured bar framed in Frame. The name is set at 780 weight and 118% width, with the domain as a Label beneath it. Link cells and the rightmost light/dark toggle cell are separated by 1px Rule lines and set at 600 in Small type. Hover adds Group Tint. The current page is inverted to Ink with Sheet text. The theme toggle shows a 16px Lucide moon/sun icon and names the target mode ("Dark" / "Light"), hidden cleanly when JavaScript is off while CSS still respects `prefers-color-scheme`. Below 44rem the bar becomes a two-row grid with name and toggle on top and full-width links below.
+- A sheet-coloured bar framed in Frame. The name is set at 780 weight and 118% width, with the domain as a Label beneath it. Link cells and the rightmost light/dark toggle cell are separated by 1px Rule lines and set at 600 in Small type. Hover adds Group Tint. The current page is inverted to Ink with Sheet text. The theme toggle shows a 16px Lucide moon/sun icon and names the target mode ("Dark" / "Light"), hidden cleanly when JavaScript is off while CSS still respects `prefers-color-scheme`.
 
 ### Diagram (signature)
 The drawing. Components sit on a percentage grid over an SVG wire layer.
@@ -337,13 +337,13 @@ The drawing. Components sit on a percentage grid over an SVG wire layer.
 
 ### Mock dashboard and scripted ATLAS examples
 - The dashboard uses a white panel with a Rule border, 3px radius, 1.5rem padding and a mock stamp. Chart colours stay scoped to the chart. Each chart has a data-table equivalent under a disclosure.
-- `ScriptedChat.astro` uses a three-column CSS grid for ATLAS at every width. The side branches and memory loop stay visible on phones. Numbered discs sit on the selected route’s nodes. The current step gets the live glow during user-initiated playback. A disclosure lists the messages and steps for all five examples, including without JavaScript. Edit the routes and notes in `src/data/atlasFlow.ts`.
+- `ScriptedChat.astro` uses a three-column CSS grid that keeps the ATLAS branches and memory loop visible on phones. When the drawing has 16.5rem or less, enlarged text can fit in a single column of components with the same numbered route. The selector, playback button and transcript control each have a minimum target height of 44px. Numbered discs sit on the selected route’s nodes. The current step gets the live glow during user-initiated playback. A disclosure lists the messages and steps for all five examples, including without JavaScript. Edit the routes and notes in `src/data/atlasFlow.ts`.
 
 ### Motion
 - **Flow travel:** a live wire turns Flow Orange Bright at 3px with a `9 7` dash that moves 32 units every 900ms, linear and infinite, for as long as its step is live.
 - **Stepping:** shared diagram steps hold for 1700ms. ATLAS holds each caption for 2200ms. The Home drawing plays once, 600ms after 55% of it scrolls into view, and then waits. After that, "Replay the flow" restarts it.
 - **State transitions:** 160 to 320ms on `cubic-bezier(0.16, 1, 0.3, 1)`.
-- **Reduced motion:** autoplay is skipped, looping animations and smooth scrolling are disabled, and spatial `transform` transitions and offsets (live disc scaling, pending-message `translateY`) are suppressed. Subtle non-vestibular colour, border, opacity, and wash transitions remain intact, and stepping by button still highlights the live state (Flow Orange Bright 3px dashed wire, Flow Wash ring) without traveling.
+- **Reduced motion:** autoplay is skipped, looping animations and smooth scrolling are disabled, and live disc scaling is suppressed. Subtle non-vestibular colour, border, opacity, and wash transitions remain intact, and stepping by button still highlights the live state (Flow Orange Bright 3px dashed wire, Flow Wash ring) without traveling.
 
 ## Do's and Don'ts
 

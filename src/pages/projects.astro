@@ -162,6 +162,7 @@ const total = projects.length;
 </script>
 
 <style>
+  .wrap { container-type: inline-size; overflow-wrap: anywhere; }
   .pj-intro {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -169,7 +170,7 @@ const total = projects.length;
     align-items: end;
     margin-bottom: var(--space-6);
   }
-  .pj-intro h1 { font-size: var(--step-4); font-stretch: 118%; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .pj-intro h1 { font-size: min(var(--step-4), 20cqi); font-stretch: 118%; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
   .pj-intro p { max-width: 62ch; color: var(--ink-2); }
 
   .pj { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: var(--space-5); align-items: start; }
@@ -253,16 +254,13 @@ const total = projects.length;
   .psheet__extra { padding: 0 var(--space-6) var(--space-5); }
   .psheet__spec { padding: var(--space-5) var(--space-6) var(--space-6); }
 
-  @media (max-width: 72rem) {
-    .psheet__draw { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 60rem) {
-    .pj { grid-template-columns: 1fr; }
+  @container (max-width: 56rem) {
+    .pj { grid-template-columns: minmax(0, 1fr); }
     .pj__index { position: static; }
-    .pj__index ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
+    .pj__index ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
     .pj__index li { border-right: 1px solid var(--rule-soft); }
   }
-  @media (max-width: 48rem) {
+  @container (max-width: 45rem) {
     .pj-intro { grid-template-columns: 1fr; }
     .psheet__head { flex-direction: column; padding: var(--space-5) var(--space-4) var(--space-4); }
     .psheet__head > div { flex: none; width: 100%; }
@@ -270,5 +268,8 @@ const total = projects.length;
     .psheet__draw--atlas { padding-inline: var(--space-2); }
     .psheet__extra { padding: 0 var(--space-4) var(--space-4); }
     .psheet__spec { padding: var(--space-4); }
+  }
+  @container (max-width: 16rem) {
+    .psheet__head, .psheet__spec, .pj__index a { padding-inline: var(--space-2); }
   }
 </style>

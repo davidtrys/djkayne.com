@@ -161,7 +161,7 @@ const nav = [
 </html>
 
 <style>
-  .masthead { padding-top: var(--space-5); padding-bottom: var(--space-5); }
+  .masthead { container-type: inline-size; padding-top: var(--space-5); padding-bottom: var(--space-5); }
 
   .tb-nav {
     display: flex;
@@ -233,12 +233,12 @@ const nav = [
     :global(html:not([data-theme='light'])) .tb-nav__theme-light { display: inline-flex; }
   }
 
-  @media (max-width: 52rem) {
+  @container (max-width: 49rem) {
     .tb-nav__links a { padding: var(--space-3) var(--space-4); }
     .tb-nav__theme { padding: var(--space-3) var(--space-3); }
   }
 
-  @media (max-width: 44rem) {
+  @container (max-width: 41rem) {
     .tb-nav {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
@@ -252,6 +252,7 @@ const nav = [
     .tb-nav__links {
       grid-column: 1 / -1;
       grid-row: 2;
+      flex-wrap: wrap;
       border-top: 1px solid var(--rule);
     }
     .tb-nav__links li { flex: 1 1 auto; }
@@ -266,11 +267,19 @@ const nav = [
     }
   }
 
+  @container (max-width: 16rem) {
+    .tb-nav { display: flex; flex-direction: column; overflow-wrap: anywhere; }
+    .tb-nav__links { flex-direction: column; }
+    .tb-nav__links li, .tb-nav__theme { border-left: 0; }
+    .tb-nav__links li + li, .tb-nav__theme { border-top: 1px solid var(--rule); }
+    .tb-nav__name { padding-inline: var(--space-2); text-align: center; }
+  }
 
   .site-foot { padding-top: var(--space-8); padding-bottom: var(--space-7); }
   .site-foot__row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    overflow-wrap: anywhere;
     gap: var(--space-5);
     padding-top: var(--space-5);
     border-top: 1px solid var(--frame);

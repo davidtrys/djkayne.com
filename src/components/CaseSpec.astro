@@ -35,7 +35,7 @@ const { data } = Astro.props.entry;
 </dl>
 
 <style>
-  .spec { margin: 0; border-top: 2px solid var(--ink); }
+  .spec { container-type: inline-size; margin: 0; border-top: 2px solid var(--ink); }
   .spec__row {
     display: grid;
     grid-template-columns: 10rem minmax(0, 1fr);
@@ -48,7 +48,7 @@ const { data } = Astro.props.entry;
   .spec__row dd p + p { margin-top: var(--space-2); }
   .spec__stack { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); margin: 0; padding: 0; list-style: none; }
   .spec__stack li:not(:last-child)::after { content: '·'; margin-left: var(--space-2); color: var(--ink-3); }
-  @media (max-width: 40rem) {
+  @container (max-width: 35rem) {
     .spec__row { grid-template-columns: 1fr; gap: var(--space-1); }
   }
 </style>

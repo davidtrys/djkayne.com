@@ -55,6 +55,7 @@ type Step = [node: NodeId, caption: string];
 
 interface Example {
   label: string;
+  option?: string;
   message: string;
   answer?: string;
   summary: string;
@@ -67,6 +68,7 @@ const gate: Step = ['gate', 'ATLAS checks the channel, sender, trigger and rate 
 export const examples: Example[] = [
   {
     label: 'Role-play question',
+    option: 'Role-play',
     message: '@ATLAS, who has the brass key?',
     answer: 'Wren traded her lantern for it two nights ago.',
     summary: 'ATLAS recalls who has the key. In this example, the reply fills a batch of eight exchanges, so a second model call extracts facts for future chats.',
@@ -93,6 +95,7 @@ export const examples: Example[] = [
   },
   {
     label: 'Admissions channel',
+    option: 'Admissions',
     message: 'A member posts in a private application channel.',
     summary: 'The admissions workflow takes this message before general routing. The draft stays out of chat and memory, even if admissions is disabled.',
     steps: [
@@ -103,6 +106,7 @@ export const examples: Example[] = [
   },
   {
     label: 'Staff workspace',
+    option: 'Atlas Core',
     message: 'A student posts a feature request in the Atlas Core forum.',
     summary: 'The Atlas Core handler checks live permissions and declines this request. It never reaches ordinary chat or role-play memory.',
     steps: [
@@ -113,6 +117,7 @@ export const examples: Example[] = [
   },
   {
     label: 'Another bot’s post',
+    option: 'Another bot',
     message: 'Another bot posts a reminder in the lounge.',
     summary: 'ATLAS sees that another bot sent this message and stays silent. The request ends before the handlers run.',
     steps: [
