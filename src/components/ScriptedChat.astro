@@ -1,127 +1,304 @@
 ---
-/**
- * A short role-play exchange written by hand for the portfolio. It is not a
- * live connection to ATLAS and these are not real messages. David: replace
- * the lines below with an exchange you're happy to show.
- */
 import Icon from './Icon.astro';
+import { examples, nodes, trace } from '../data/atlasFlow';
 
-interface Props { diagramId: string }
-const { diagramId } = Astro.props;
-
-type Line = { who: 'member' | 'atlas'; text: string };
-const lines: Line[] = [
-  { who: 'member', text: 'Atlas, we left the caravan at the river crossing last night. Where were we headed?' },
-  { who: 'atlas', text: 'North, to the old observatory. You promised Mira you’d find the star chart before the first snow.' },
-  { who: 'member', text: 'Right, the chart. Do we still have the brass key?' },
-  { who: 'atlas', text: 'Wren has it. She traded the lantern for it two nights ago, if you remember.' },
+const initial = examples[0];
+const route = trace(initial);
+const actions = [
+  ['utensils', 'Menus'], ['file-text', 'Recipes'], ['truck', 'Dispatch'], ['activity', 'Status'],
+];
+// The wire names are also grid areas, so the drawing reflows without measuring it in JS.
+const wires = [
+  ['input-gate', 'down'], ['gate-reserved', 'left'], ['gate-stop', 'right'],
+  ['gate-order', 'down', 'Eligible'], ['order-special', 'left'], ['order-local', 'right'],
+  ['order-context', 'down', 'No match'], ['store-context', 'right'], ['context-model', 'down'],
+  ['model-reply', 'down'], ['local-reply', 'down', 'Direct reply'],
+  ['reply-batch', 'left'], ['batch-store', 'up', 'Save valid facts'],
 ];
 ---
-<section class="chat" aria-labelledby="chat-h" data-chat data-for={diagramId}>
-  <header class="chat__head">
-    <div>
-      <h3 id="chat-h">Scripted chat</h3>
-      <p class="chat__stamp">Written by hand for this page. Not a live connection to ATLAS, and not real messages.</p>
-    </div>
-    <button type="button" class="btn btn--line btn--small" data-chat-play aria-pressed="false">
-      <Icon name="play" size={16} /><span data-chat-label>Play with the flow</span>
+<section class="atlas" aria-label="How ATLAS handles a Discord message" data-atlas>
+  <div class="controls" hidden>
+    <label>
+      <span class="label">Scripted example</span>
+      <select aria-controls="atlas-map">
+        {examples.map((example, i) => <option value={i}>{example.option ?? example.label}</option>)}
+      </select>
+    </label>
+    <button type="button" class="btn btn--line btn--small" aria-controls="atlas-map" data-play>
+      <Icon name="play" size={16} class="play-icon" />
+      <Icon name="square" size={16} class="stop-icon" />
+      <span>Play flow</span>
     </button>
-  </header>
-  <ol class="chat__log">
-    {lines.map((l) => (
-      <li class={`msg msg--${l.who}`} data-who={l.who}>
-        <span class="msg__who label">{l.who === 'atlas' ? 'ATLAS' : 'Member'}</span>
-        <p>{l.text}</p>
-      </li>
+  </div>
+
+  <div id="atlas-map" class="map" role="group" aria-label="Select a component to read its note">
+    {wires.map(([edge, direction, label]) => (
+      <span
+        class:list={['wire', direction, { active: route.edges.has(edge) }]}
+        style={`grid-area: ${edge}`} data-wire={edge} aria-hidden="true"
+      >
+        {label && <span>{label}</span>}
+      </span>
     ))}
-  </ol>
-  <p class="visually-hidden" aria-live="polite" data-chat-live></p>
+    {Object.entries(nodes).map(([id, node]) => (
+      <button
+        type="button" disabled aria-pressed="false" aria-controls="atlas-note"
+        class:list={['node', { band: id === 'input' || id === 'reply', active: route.active(id) }]}
+        data-part={id} data-note={node.note} style={`grid-area: ${id}`}
+      >
+        <span class="disc" aria-hidden="true" hidden={!route.numbers.has(id)}>{route.numbers.get(id)}</span>
+        <span class="key"><Icon name={node.icon} size={18} />{node.label}</span>
+        {'sub' in node && <span class="sub">{node.sub}</span>}
+        {'compact' in node && <span class="compact">{node.compact}</span>}
+        {id === 'input' && <span class="sample" data-message>{initial.message}</span>}
+        {id === 'reply' && <span class="sample" data-answer>{initial.answer}</span>}
+        {id === 'local' && (
+          <span class="actions">
+            {actions.map(([icon, name]) => <span><Icon name={icon} size={15} />{name}</span>)}
+          </span>
+        )}
+      </button>
+    ))}
+  </div>
+
+  <div id="atlas-note" class="note" aria-live="polite" aria-atomic="true">
+    <span class="label">{initial.label}</span>
+    <p>{initial.summary}</p>
+  </div>
+  <details>
+    <summary>Read all five scripted examples</summary>
+    <p>These fictional messages illustrate how ATLAS works. This page has no connection to Discord or the bot.</p>
+    {examples.map((example) => (
+      <section>
+        <h3>{example.label}</h3>
+        <p>{example.message}</p>
+        <ol>{example.steps.map(([id, caption]) => <li><strong>{nodes[id].label}.</strong> {caption}</li>)}</ol>
+        {example.answer && <p><strong>ATLAS</strong> “{example.answer}”</p>}
+      </section>
+    ))}
+  </details>
 </section>
 
 <script>
-  // Each exchange plays the four steps behind a message: it arrives, the
-  // classifier routes it, SQLite is read, ATLAS replies. The drawing follows.
-  const STEP_MS = 1500;
-  document.querySelectorAll<HTMLElement>('[data-chat]').forEach((chat) => {
-    const fig = document.querySelector<HTMLElement>(`[data-diagram="${chat.dataset.for}"]`);
-    const msgs = [...chat.querySelectorAll<HTMLElement>('.msg')];
-    const btn = chat.querySelector<HTMLButtonElement>('[data-chat-play]')!;
-    const label = chat.querySelector<HTMLElement>('[data-chat-label]')!;
-    const live = chat.querySelector<HTMLElement>('[data-chat-live]');
+  import { examples, trace } from '../data/atlasFlow';
+
+  document.querySelectorAll<HTMLElement>('[data-atlas]').forEach((root) => {
+    const select = root.querySelector('select')!;
+    const play = root.querySelector<HTMLButtonElement>('[data-play]')!;
+    const playLabel = play.querySelector('span')!;
+    const parts = [...root.querySelectorAll<HTMLButtonElement>('[data-part]')];
+    const wires = [...root.querySelectorAll<HTMLElement>('[data-wire]')];
+    const message = root.querySelector<HTMLElement>('[data-message]')!;
+    const answer = root.querySelector<HTMLElement>('[data-answer]')!;
+    const title = root.querySelector<HTMLElement>('.note .label')!;
+    const body = root.querySelector<HTMLElement>('.note p')!;
     let timer: number | undefined;
 
-    const send = (type: string, detail?: { index?: number; silent?: boolean }) =>
-      fig?.dispatchEvent(new CustomEvent(type, { detail }));
+    // The resting state shows the complete selected route. Playback reveals one step at a time.
+    function render(step?: number, selected?: HTMLButtonElement) {
+      const example = examples[select.selectedIndex];
+      const playing = step !== undefined;
+      const route = trace(example, playing ? step + 1 : undefined);
+      for (const part of parts) {
+        const id = part.dataset.part!;
+        const disc = part.querySelector<HTMLElement>('.disc')!;
+        const number = route.numbers.get(id);
+        disc.hidden = !number;
+        disc.textContent = number ? String(number) : '';
+        part.classList.toggle('active', route.active(id));
+        part.classList.toggle('current', playing && number === step + 1);
+        part.setAttribute('aria-pressed', String(part === selected));
+      }
+      for (const wire of wires) wire.classList.toggle('active', route.edges.has(wire.dataset.wire!));
+      message.textContent = example.message;
+      answer.textContent = route.active('reply') && example.answer ? example.answer : 'Local or generated response';
+      play.classList.toggle('playing', playing);
+      playLabel.textContent = playing ? 'Stop' : 'Play flow';
 
-    function reset(finished: boolean) {
+      if (selected) {
+        title.textContent = selected.querySelector('.key')!.textContent;
+        body.textContent = selected.dataset.note!;
+      } else if (playing) {
+        title.textContent = `Step ${step + 1} of ${example.steps.length}`;
+        body.textContent = example.steps[step][1];
+      } else {
+        title.textContent = example.label;
+        body.textContent = example.summary;
+      }
+    }
+
+    function stop(selected?: HTMLButtonElement) {
       window.clearTimeout(timer);
       timer = undefined;
-      msgs.forEach((m) => m.classList.remove('is-pending', 'is-new'));
-      btn.setAttribute('aria-pressed', 'false');
-      label.textContent = finished ? 'Replay with the flow' : 'Play with the flow';
-      if (live) {
-        live.textContent = finished
-          ? 'Scripted chat playback complete.'
-          : 'Scripted chat playback stopped.';
-      }
-      send('diagram:clear');
+      render(undefined, selected);
     }
 
-    // Timeline: [message index to reveal or -1, diagram step]
-    const timeline: Array<[number, number]> = [];
-    for (let i = 0; i < msgs.length; i += 2) {
-      timeline.push([i, 0], [-1, 1], [-1, 2], [i + 1, 3]);
+    function advance(step: number) {
+      if (step >= examples[select.selectedIndex].steps.length) return stop();
+      render(step);
+      timer = window.setTimeout(() => advance(step + 1), 2200);
     }
 
-    btn.addEventListener('click', () => {
-      if (timer !== undefined) return reset(false);
-      msgs.forEach((m) => m.classList.add('is-pending'));
-      btn.setAttribute('aria-pressed', 'true');
-      label.textContent = 'Stop';
-      let t = 0;
-      const tick = () => {
-        if (t >= timeline.length) return reset(true);
-        const [mi, step] = timeline[t++];
-        if (mi >= 0 && msgs[mi]) {
-          msgs.forEach((m) => m.classList.remove('is-new'));
-          msgs[mi].classList.remove('is-pending');
-          msgs[mi].classList.add('is-new');
-          if (live) {
-            const who = msgs[mi].querySelector('.msg__who')?.textContent?.trim();
-            const body = msgs[mi].querySelector('p')?.textContent?.trim();
-            if (body) live.textContent = who ? `${who}: ${body}` : body;
-          }
-        }
-        send('diagram:show', { index: step, silent: true });
-        timer = window.setTimeout(tick, STEP_MS);
-      };
-      tick();
+    select.addEventListener('change', () => stop());
+    play.addEventListener('click', () => timer === undefined ? advance(0) : stop());
+    for (const part of parts) {
+      part.disabled = false;
+      part.addEventListener('click', () => stop(part.getAttribute('aria-pressed') === 'true' ? undefined : part));
+    }
+    root.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') stop();
     });
+    // The Projects index hides inactive sheets without unloading their scripts.
+    const sheet = root.closest<HTMLElement>('[data-sheet]');
+    if (sheet) {
+      new MutationObserver(() => {
+        if (sheet.hidden && timer !== undefined) stop();
+      }).observe(sheet, { attributes: true, attributeFilter: ['hidden'] });
+    }
+    render();
+    root.querySelector<HTMLElement>('.controls')!.hidden = false;
   });
 </script>
 
 <style>
-  .chat { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--sheet); padding: var(--space-5); }
-  .chat__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-4); }
-  .chat__head h3 { font-size: var(--step-1); }
-  .chat__stamp { margin-top: var(--space-1); font-size: var(--step--1); color: var(--ink-2); max-width: 46ch; }
-  .chat__log { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); }
-  .msg {
-    max-width: 85%;
-    padding: var(--space-2) var(--space-3);
-    border: 1.5px solid var(--ink);
-    border-radius: var(--radius);
-    background: var(--sheet);
-    transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out), box-shadow 320ms var(--ease-out);
+  .atlas { container-type: inline-size; min-width: 0; }
+  .controls:not([hidden]), .controls label { display: flex; align-items: center; gap: var(--space-3); }
+  .controls { justify-content: space-between; padding-bottom: var(--space-4); border-bottom: 1px solid var(--rule); }
+  .controls label { min-width: 0; }
+  select {
+    min-width: 0; padding: 0.4rem 0.6rem;
+    color: var(--action-deep); background: var(--sheet);
+    border: 2px solid var(--action); border-radius: var(--radius);
+    font: inherit; font-size: var(--step--1); font-weight: 650; cursor: pointer;
   }
-  .msg p { font-size: var(--step--1); line-height: 1.45; }
-  .msg__who { display: block; margin-bottom: 2px; }
-  .msg--atlas { justify-self: end; background: var(--group); }
-  .msg.is-pending { opacity: 0.18; transform: translateY(4px); }
-  .msg.is-new { border-color: var(--flow-bright); box-shadow: 0 0 0 3px var(--flow-wash); }
+  select, .controls button, summary { min-height: max(44px, 2.75rem); }
+  select:hover { background: var(--action-wash); }
+  .controls button { flex: none; min-width: 7rem; justify-content: center; }
+  .controls .playing :global(.play-icon), .controls button:not(.playing) :global(.stop-icon) { display: none; }
 
-  @media (prefers-reduced-motion: reduce) {
-    .msg { transition: opacity 320ms var(--ease-out), box-shadow 320ms var(--ease-out); }
-    .msg.is-pending { transform: none; }
+  .map {
+    display: grid;
+    padding: var(--space-5) 0.5rem var(--space-4);
+    grid-template-columns: minmax(0, 1fr) clamp(1rem, 6cqi, 3.5rem) minmax(0, 1.1fr) clamp(1rem, 6cqi, 3.5rem) minmax(0, 1fr);
+    grid-template-rows: repeat(5, auto 2rem) auto;
+    grid-template-areas:
+      "input       input         input         input       input"
+      ".           .             input-gate    .           ."
+      "reserved    gate-reserved gate          gate-stop   stop"
+      ".           .             gate-order    .           ."
+      "special     order-special order         order-local local"
+      ".           .             order-context .           local"
+      "store       store-context context       .           local"
+      "batch-store .             context-model .           local-reply"
+      "batch-store .             model         .           local-reply"
+      "batch-store .             model-reply   .           local-reply"
+      "batch       reply-batch   reply         reply       reply";
+  }
+  .wire { display: grid; place-items: center; position: relative; color: var(--ink); }
+  .wire.active { color: var(--flow); }
+  .wire::before, .wire::after { content: ''; position: absolute; background: currentColor; }
+  .wire::before { width: 2px; height: 100%; }
+  .wire:is(.left, .right)::before { width: 100%; height: 2px; }
+  .wire::after { width: 9px; height: 8px; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .down::after { bottom: 0; }
+  .up::after { top: 0; rotate: 180deg; }
+  .left::after { left: 0; rotate: 90deg; }
+  .right::after { right: 0; rotate: -90deg; }
+  .wire span {
+    z-index: 1; padding-inline: 0.2rem; background: var(--sheet); color: var(--ink-2);
+    font-size: 0.75rem; line-height: 1.15; font-weight: 600; font-stretch: 88%; text-align: center;
+  }
+  .wire[data-wire='gate-order'] span, .wire[data-wire='order-context'] span {
+    position: absolute; right: calc(50% + 0.25rem); white-space: nowrap;
+  }
+
+  .node {
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0.2rem;
+    position: relative; min-width: 0; min-height: 4.25rem; padding: 0.65rem 0.75rem;
+    background: var(--sheet); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--radius);
+    font: inherit; text-align: left; cursor: pointer;
+    transition: border-color 160ms var(--ease-out);
+  }
+  .node:disabled { opacity: 1; cursor: default; }
+  .node.active { border-color: var(--flow); }
+  .node.current { box-shadow: var(--shadow-live); background: var(--flow-wash); }
+  .node.current .disc { box-shadow: 0 0 0 3px var(--flow-wash); }
+  .node:enabled:hover { background: var(--action-wash); }
+  .node[aria-pressed='true'], .node[aria-pressed='true']:hover { color: var(--sheet); background: var(--ink); border-color: var(--ink); }
+  .node[aria-pressed='true'] :is(.sub, .compact, .actions, .sample) { color: var(--sheet-2); }
+  .disc:not([hidden]) {
+    position: absolute; right: -0.5rem; top: -0.75rem; display: grid; place-items: center;
+    width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--flow); color: var(--sheet);
+    font-size: 0.75rem; font-weight: 760; box-shadow: 0 0 0 3px var(--sheet);
+  }
+  .key { display: flex; align-items: center; gap: 0.4rem; font-size: clamp(0.9rem, 2.3cqi, 1.1875rem); line-height: 1.15; font-weight: 700; font-stretch: 96%; }
+  .node :global(svg) { flex: none; }
+  .sub, .compact, .sample, .actions { color: var(--ink-2); line-height: 1.3; font-size: clamp(0.8rem, 1.9cqi, 0.9375rem); }
+  .compact { display: none; }
+  .band { flex-direction: row; justify-content: flex-start; align-items: center; gap: var(--space-3); min-height: 3.5rem; }
+  .band .key { flex: none; }
+  .sample { padding-left: var(--space-3); border-left: 1px solid var(--rule); }
+  .actions { width: 100%; display: grid; gap: 0.35rem; margin-top: 0.25rem; padding-top: 0.45rem; border-top: 1px solid var(--rule); }
+  .actions span { display: flex; align-items: center; gap: var(--space-2); }
+  .note { display: flex; align-items: baseline; gap: var(--space-3); background: var(--group); padding: var(--space-3); border: 1px solid var(--rule); }
+  .note .label { flex: none; color: var(--ink-2); }
+  .note p, details { font-size: var(--step--1); }
+  .note p, details p, details ol { max-width: 62ch; }
+  details { margin-top: var(--space-2); }
+  summary { color: var(--action); font-weight: 650; padding-block: 0.65rem; cursor: pointer; }
+  details section { padding-top: var(--space-4); }
+  details h3 { font-size: var(--step-0); margin-bottom: var(--space-1); }
+  details ol { margin-block: var(--space-2); padding-left: var(--space-5); }
+  @container (max-width: 40rem) {
+    .node { padding: 0.55rem 0.45rem; }
+    .band { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+    .sample { padding: 0; border: 0; }
+    .key { font-stretch: 88%; }
+    .sub { font-stretch: 90%; }
+    .note { flex-direction: column; gap: var(--space-1); }
+  }
+  @container (16.5rem < width <= 40rem) {
+    .controls .label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  }
+  @container (max-width: 33rem) {
+    .controls:not([hidden]) { gap: 0.4rem; }
+    .controls button { min-width: 5.5rem; gap: 0.35rem; padding-inline: 0.45rem; }
+    select { padding-inline: 0.3rem; font-size: max(1rem, 16px); }
+    .map { grid-template-rows: repeat(5, auto 1.75rem) auto; padding-inline: 0.35rem; }
+    .node:not(.band) { text-align: center; align-items: center; padding-inline: 0.15rem; overflow-wrap: anywhere; }
+    .node:not(.band) .key { flex-direction: column; font-size: 0.875rem; gap: 0.2rem; }
+    .sub, .compact, .actions { font-size: 0.75rem; font-stretch: 88%; }
+    .disc:not([hidden]) { width: 1.2rem; height: 1.2rem; right: -0.3rem; top: -0.55rem; }
+    .actions span { justify-content: center; }
+    .actions :global(svg) { display: none; }
+    .wire span { font-size: 0.7rem; }
+  }
+  @container (max-width: 26rem) {
+    .node:not(.band) .key { font-size: 0.8125rem; font-stretch: 84%; }
+    .sub { display: none; }
+    .compact { display: block; }
+  }
+  /* When enlarged text leaves too little room for three columns, keep every
+     component available and let the numbered discs carry the route. */
+  @container (max-width: 16.5rem) {
+    .controls:not([hidden]), .controls label { flex-direction: column; align-items: stretch; }
+    .controls label { gap: var(--space-1); }
+    select { font-size: max(0.875rem, 16px); }
+    .map { display: flex; flex-direction: column; gap: var(--space-4); }
+    .wire, .compact { display: none; }
+    .sub { display: block; }
+    .node:not(.band) { padding-inline: var(--space-2); }
+    .node, .note, details { overflow-wrap: anywhere; }
+    .band .key { max-width: 100%; }
+    .note { padding: var(--space-2); }
+    details ol { padding-left: var(--space-4); }
+  }
+  @media (forced-colors: active) {
+    .wire::before, .wire::after, .disc { forced-color-adjust: none; }
+    .wire { color: CanvasText; }
+    .wire.active { color: Highlight; }
+    .disc:not([hidden]) { background: Highlight; color: HighlightText; }
+    .node.current, .node[aria-pressed='true'] { outline: 3px solid Highlight; outline-offset: -5px; }
+    .node:focus-visible { outline: 2px solid ButtonText; outline-offset: 3px; }
   }
 </style>

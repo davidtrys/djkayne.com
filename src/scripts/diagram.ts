@@ -150,18 +150,6 @@ function setup(fig: HTMLElement) {
     });
   });
 
-  // Other components (the ATLAS chat) can drive the flow.
-  fig.addEventListener('diagram:show', (e) => {
-    const { index, silent } = (e as CustomEvent<{ index: number; silent?: boolean }>).detail;
-    announce(!silent);
-    stop();
-    show(index);
-  });
-  fig.addEventListener('diagram:clear', () => {
-    stop();
-    clearLive();
-  });
-
   // Play once when the drawing is first seen, unless motion is reduced.
   if (fig.dataset.autoplay && steps.length && !reduceMotion() && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(

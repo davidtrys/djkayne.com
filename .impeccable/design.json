@@ -803,7 +803,7 @@
       {
         "name": "live-ring",
         "value": "0 0 0 3px var(--flow-wash)",
-        "purpose": "A new scripted-chat message."
+        "purpose": "The current ATLAS step disc."
       },
       {
         "name": "disc-knockout",
@@ -843,9 +843,9 @@
         "purpose": "Node fill, border, and glow, and wire stroke changes."
       },
       {
-        "name": "state-chat",
-        "value": "320ms",
-        "purpose": "Chat message arrival (opacity, 4px rise, ring)."
+        "name": "atlas-flow-step",
+        "value": "2200ms",
+        "purpose": "Each caption during user-initiated ATLAS playback."
       },
       {
         "name": "flow-travel",
@@ -855,7 +855,7 @@
       {
         "name": "flow-step",
         "value": "1700ms",
-        "purpose": "How long each flow step holds during playback."
+        "purpose": "Each step in the shared diagram during playback."
       },
       {
         "name": "autoplay",
@@ -864,7 +864,7 @@
       },
       {
         "name": "reduced-motion",
-        "value": "looping animations and smooth scrolling disabled; spatial transforms (live disc scale, pending-message translateY) suppressed; non-vestibular colour/opacity/wash transitions preserved",
+        "value": "looping animations and smooth scrolling disabled; live disc scaling suppressed; non-vestibular colour/opacity/wash transitions preserved",
         "purpose": "Manual stepping still highlights the live state without traveling or spatial movement."
       }
     ],
@@ -882,27 +882,47 @@
         "value": "36rem"
       },
       {
-        "name": "spec-stack",
-        "value": "40rem"
+        "name": "nav-single-column (container)",
+        "value": "16rem"
       },
       {
-        "name": "nav-stack",
-        "value": "44rem"
+        "name": "atlas-list (container)",
+        "value": "16.5rem"
+      },
+      {
+        "name": "spec-stack (container)",
+        "value": "35rem"
+      },
+      {
+        "name": "nav-stack (container)",
+        "value": "41rem"
+      },
+      {
+        "name": "projects-sheet-padding (container)",
+        "value": "45rem"
       },
       {
         "name": "sheet-padding",
         "value": "48rem"
       },
       {
-        "name": "nav-compact / mock-single-column / projects-note-row-stack",
+        "name": "nav-compact (container)",
+        "value": "49rem"
+      },
+      {
+        "name": "mock-single-column / projects-note-row-stack",
         "value": "52rem"
       },
       {
-        "name": "about-contact-stack / projects-index-unstick",
+        "name": "projects-index-unstick (container)",
+        "value": "56rem"
+      },
+      {
+        "name": "about-contact-stack",
         "value": "60rem"
       },
       {
-        "name": "home-lead-stack / atlas-chat-beside",
+        "name": "home-lead-stack",
         "value": "64rem"
       }
     ],
@@ -1024,7 +1044,7 @@
     "rules": [
       {
         "name": "The One Moving Colour Rule",
-        "body": "Orange is the only thing that moves. Wire travel, the live node, the live disc, and the arrival of a new chat message are all orange. Nothing in ink or blue animates beyond a 160 to 240ms state transition.",
+        "body": "Orange is the only thing that moves. Wire travel, the live node and the live disc all use orange. Nothing in ink or blue animates beyond a 160 to 240ms state transition.",
         "section": "colors"
       },
       {
