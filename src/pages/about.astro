@@ -35,7 +35,7 @@ const skills = [
 <Base
   title="About and resume"
   current="about"
-  description="David Kayne's background in networking and IT, a BS in IT from WGU, cloud, operations and security certifications, the skills behind his projects, and the roles he is looking for."
+  description="David Kayne’s résumé, including his role as a Technical Support Specialist at Agility Robotics, previous work at Meta Reality Labs, and certifications."
 >
   <div class="wrap">
     <article class="sheet about" aria-labelledby="about-h">
@@ -43,7 +43,7 @@ const skills = [
         <h1 id="about-h">About</h1>
         <div class="about__bio">
           <p class="about__lede">
-            My background is in networking and IT. I build AI agents and use automation to cut down on manual work.
+            I’m a Technical Support Specialist at Agility Robotics with a background in networking, systems integration, and automation.
           </p>
           <p>
             I worked on a calibration team at Meta Reality Labs through Insight Global. I automated offline calibration
@@ -69,7 +69,7 @@ const skills = [
                   <p class="exp__org">
                     {e.org}{e.note && <span>, {e.note.charAt(0).toLowerCase() + e.note.slice(1)}</span>}{e.place && ri === 0 && <span> · {e.place}</span>}
                   </p>
-                  <ul class="exp__points">{r.points.map((pt) => <li>{pt}</li>)}</ul>
+                  {r.points.length > 0 && <ul class="exp__points">{r.points.map((pt) => <li>{pt}</li>)}</ul>}
                 </div>
               </li>
             )))}

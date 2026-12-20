@@ -23,7 +23,9 @@ The site is also a project of its own: a "How this site is deployed" case study 
 
 ## Positioning
 
-Headline: **"I build AI agents and the infrastructure they run on."**
+Headline: **"I build and support networks, cloud infrastructure, and AI systems."**
+
+David starts as a Technical Support Specialist at Agility Robotics on December 21, 2026. Keep personal projects and past Meta work separate from this role.
 
 What makes it his: automation used in paid production work (calibration at Meta Reality Labs), plus multi-agent systems he runs himself for a real community of users. Each project is shown as an interactive panel that explains how it works, not as a link to a repo.
 

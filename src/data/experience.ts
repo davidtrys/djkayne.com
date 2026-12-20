@@ -17,6 +17,16 @@ export interface Employer {
 
 export const experience: Employer[] = [
   {
+    org: 'Agility Robotics',
+    roles: [
+      {
+        title: 'Technical Support Specialist',
+        dates: 'December 2026 to present',
+        points: [],
+      },
+    ],
+  },
+  {
     org: 'Meta, Reality Labs',
     note: 'Contract through Insight Global',
     place: 'Pittsburgh, PA',
