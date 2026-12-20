@@ -23,7 +23,7 @@ export const experience: Employer[] = [
     roles: [
       {
         title: 'Field Calibration Specialist, Systems Integrator 2',
-        dates: 'October 2025 to present',
+        dates: 'October 2025 to December 2026',
         points: [
           'Reduced system preparation and calibration time by 76% by removing redundant steps and adding early validation logic',
           'Led the refactor of a calibration software system of more than 10,000 lines of code, improving modularity, maintainability and extensibility',

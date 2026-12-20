@@ -23,7 +23,7 @@ The site is also a project of its own: a "How this site is deployed" case study 
 
 ## Positioning
 
-Headline (confirmed): **"Systems Integrator building AI automation and agent infrastructure."**
+Headline: **"I build AI agents and the infrastructure they run on."**
 
 What makes it his: automation used in paid production work (calibration at Meta Reality Labs), plus multi-agent systems he runs himself for a real community of users. Each project is shown as an interactive panel that explains how it works, not as a link to a repo.
 
@@ -42,7 +42,7 @@ What makes it his: automation used in paid production work (calibration at Meta 
 
 **Projects, in featured order:**
 
-1. Calibration automation and live dashboard (Meta Reality Labs; David is a contractor through Insight Global, confirmed 2026-11-18). Cleared to describe in general terms.
+1. Calibration automation and live dashboard (Meta Reality Labs, contract through Insight Global ending December 18, 2026). Cleared to describe in general terms.
 2. Multi-agent orchestration layer (in progress).
 3. Hermes agents and the AI Dojo workspace.
 4. ATLAS, conversational agent.

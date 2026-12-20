@@ -6,7 +6,7 @@
 export const site = {
   name: 'David Kayne',
   domain: 'djkayne.com',
-  headline: 'Systems Integrator building AI automation and agent infrastructure',
+  headline: 'I build AI agents and the infrastructure they run on',
 
   /** Contact email shown across the site. */
   email: 'dkayne.vaca@gmail.com',
