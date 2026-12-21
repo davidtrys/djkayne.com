@@ -35,7 +35,7 @@ const skills = [
 <Base
   title="About and resume"
   current="about"
-  description="David Kayne's background in networking and IT, a BS in IT from WGU, cloud, operations and security certifications, the skills behind his projects, and the roles he is looking for."
+  description="David Kayne’s résumé, including his role as a Technical Support Specialist at Agility Robotics, previous work at Meta Reality Labs, and certifications."
 >
   <div class="wrap">
     <article class="sheet about" aria-labelledby="about-h">
@@ -43,12 +43,12 @@ const skills = [
         <h1 id="about-h">About</h1>
         <div class="about__bio">
           <p class="about__lede">
-            I’m a Systems Integrator who builds AI automation and agent infrastructure, and I come to it from networking and IT.
+            I’m a Technical Support Specialist at Agility Robotics with a background in networking, systems integration, and automation.
           </p>
           <p>
-            As a contractor through Insight Global, working as a Systems Integrator on a calibration team at Meta Reality Labs, I built automated systems that use
-            AI to run calibration software offline, collect the data into a live dashboard and format it for customers. I also
-            used agentic systems to trace which changes caused drift over time.
+            I worked on a calibration team at Meta Reality Labs through Insight Global. I automated offline calibration
+            and built a live dashboard so customers could see the results. When those results drifted over time,
+            I used AI agents to trace the drift back to specific changes.
           </p>
           <p>
             On my own time I run two Hermes agents, one on AWS Lightsail and one through Nous Cloud. The Lightsail agent
@@ -69,7 +69,7 @@ const skills = [
                   <p class="exp__org">
                     {e.org}{e.note && <span>, {e.note.charAt(0).toLowerCase() + e.note.slice(1)}</span>}{e.place && ri === 0 && <span> · {e.place}</span>}
                   </p>
-                  <ul class="exp__points">{r.points.map((pt) => <li>{pt}</li>)}</ul>
+                  {r.points.length > 0 && <ul class="exp__points">{r.points.map((pt) => <li>{pt}</li>)}</ul>}
                 </div>
               </li>
             )))}
